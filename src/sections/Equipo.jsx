@@ -23,7 +23,7 @@ export default function Equipo() {
     <>
       <section className="equipo tramo crema" id="equipo">
         <Rastro gira />
-        <Titulo lineas={[['NUESTRO', 'EQUIPO']]} e={11.62} em={5.28} wm={100} />
+        <Titulo lineas={[['NUESTRO', 'EQUIPO']]} e={11.62} em={5.28} wm={100} parte={0.72} parteMovil={0.88} />
         <div className="equipo-sub">
           <p className="grande">Dos profesionales. Un solo estándar.</p>
           <p className="etiqueta">Las Personas Detrás del Resultado</p>
@@ -32,7 +32,7 @@ export default function Equipo() {
           <article className={`persona persona-${p.clave}`} key={p.clave}>
             <div className="foto descubre"><Foto {...p.foto} sizes="(max-width: 960px) 100vw, 55vw" /></div>
             <div className="persona-texto">
-              <Titulo as="h3" lineas={p.nombre} e={6.65} em={4.75} wm={85} />
+              <Titulo as="h3" lineas={p.nombre} e={6.65} em={4.75} wm={85} parteMovil={0.72} />
               <p className="etiqueta">{p.cargo}</p>
               <p className="persona-bio">{p.bio}</p>
             </div>
@@ -42,8 +42,8 @@ export default function Equipo() {
       <section className="cita tramo">
         <Rastro lado="R" gira />
         <blockquote>
-          <Titulo as="p" lineas={['Un perro mal', 'entrenado no es', 'culpa del perro.']} e={[9.8, 12.4, 12.2]} em={[6.09, 7.63, 7.6]} wm={[75, 75, 75]} />
-          <Titulo as="p" className="cita-cierre" lineas={['Es responsabilidad', 'del entrenador.']} e={[14.25, 12.25]} em={[7.54, 7.63]} wm={[62, 75]} />
+          <Titulo as="p" lineas={['Un perro mal', 'entrenado no es', 'culpa del perro.']} e={[9.8, 12.4, 12.2]} em={[6.09, 7.63, 7.6]} wm={75} parte={0.56} parteMovil={0.8} />
+          <Titulo as="p" className="cita-cierre" lineas={['Es responsabilidad', 'del entrenador.']} e={[14.25, 12.25]} em={[7.54, 7.63]} wm={[62, 75]} parte={0.56} parteMovil={0.8} />
         </blockquote>
       </section>
     </>

@@ -10,7 +10,7 @@ export default function Contacto() {
       <div className="contacto-arriba tramo">
         <Rastro lado="L" gira />
         <p className="etiqueta">Contáctenos</p>
-        <Titulo lineas={['EMPIECE SU', 'ENTRENAMIENTO']} e={[7.86, 11.47]} em={[5.0, 6.06]} wm={[75, 62]} />
+        <Titulo lineas={['EMPIECE SU', 'ENTRENAMIENTO']} e={[7.86, 11.47]} em={[5.0, 6.06]} wm={[75, 62]} parte={0.62} parteMovil={0.88} />
         <div className="contacto-sub">
           <p className="grande">Háblenos de su perro. Evaluamos su caso y le decimos exactamente qué puede lograr.</p>
           <div className="contacto-tel">

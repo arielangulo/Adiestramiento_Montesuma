@@ -18,7 +18,7 @@ export default function Resultados() {
   return (
     <section className="resultados">
       <div className="resultados-escena">
-        <Titulo lineas={[['NUESTROS', 'RESULTADOS'], ['HABLAN POR', 'SÍ SOLOS']]} e={16.05} em={5.4} wm={75} />
+        <Titulo lineas={[['NUESTROS', 'RESULTADOS'], ['HABLAN POR', 'SÍ SOLOS']]} e={16.05} em={5.4} wm={75} parte={0.8} parteMovil={0.8} />
         <div className="resultados-marco" tabIndex={0} role="region" aria-label="Fotos de entrenamiento">
           <div className="resultados-fila">
             {fotos.map((f) => (

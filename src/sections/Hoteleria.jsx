@@ -32,7 +32,7 @@ export default function Hoteleria() {
       <div className="hotel-pasos">
         <div className="hotel-intro">
           <p className="hotel-sello"><strong>24/7</strong> <span>Supervisión<br />Garantizada</span></p>
-          <Titulo lineas={['HOTEL', 'CANINO', 'MONTESUMA']} e={8.7} em={5.53} wm={75} parte={0.74} />
+          <Titulo lineas={['HOTEL', 'CANINO', 'MONTESUMA']} e={8.7} em={5.53} wm={75} parte={0.58} parteMovil={0.9} />
           <div className="hotel-intro-texto">
             <p className="etiqueta">Servicio de Hotelería Canina</p>
             <p>

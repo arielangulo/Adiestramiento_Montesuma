@@ -38,7 +38,6 @@ function Servicio({ s, numero }) {
       <Rastro lado={s.lado} gira={numero > 1} />
       <div className="servicio-foto descubre" ref={foto}>{s.media}</div>
       <Titulo as="h3" lineas={[s.title]} e={s.e} em={s.em} wm={s.wm} />
-      <span className="num" aria-hidden="true">0{numero}</span>
       <div className="servicio-texto">
         {s.tagline && <p className="fuerte">{s.tagline}</p>}
         <p>{s.desc}</p>

@@ -23,7 +23,6 @@
 .inicio .etiqueta{font-size:16px;color:var(--dim)}
 .inicio .grande{font-size:clamp(22px,2.3vw,36px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:24ch}
 .inicio .fuerte{font-size:clamp(20px,1.6vw,25px);line-height:1.25;letter-spacing:-.01em}
-.num{font:900 clamp(130px,21vw,360px)/.74 var(--tit);font-stretch:125%;letter-spacing:-.06em;color:var(--green);pointer-events:none}
 .crema .btn:hover,.crema .btn:focus-visible{background:var(--black);color:var(--white)}
 .crema :focus-visible{outline-color:var(--black)}
 
@@ -57,8 +56,7 @@
 @media(max-width:960px){
   .inicio{--rx:calc(var(--g)*.46);--rt:6px;--ro:16px;--btn:58px;--arriba:78px;--escena:calc(100svh - var(--barra));--aire:96px;font-size:17px}
   .t{line-height:.92}
-  .t-linea{font-size:calc(var(--ancho)/var(--em));font-stretch:var(--wm,85%)}
+  .t-linea{font-size:calc(var(--ancho)*var(--parte-movil,1)/var(--em));font-stretch:var(--wm,85%)}
   .t-trozo{display:block}
-  .num{font-size:34vw}
   .servicio-foto img,.servicio-foto video{object-position:var(--pos-movil,var(--pos,50% 50%))}
 }
