@@ -1,7 +1,8 @@
-import { MdLocationOn } from 'react-icons/md'
+import { MdLocationOn, MdNorthEast } from 'react-icons/md'
 import Foto from '../components/Foto'
 import Rastro from '../components/Rastro'
 import Titulo from '../components/Titulo'
+import { MAPA } from '../data/contacto'
 import './Campo.css'
 
 const features = [
@@ -26,7 +27,6 @@ export default function Campo() {
         <Titulo lineas={['NUESTRO CAMPO', 'DE ENTRENAMIENTO']} e={13.47} em={[6.04, 7.06]} wm={62} parte={0.72} />
         <div className="campo-texto">
           <p className="etiqueta">Nuestras Instalaciones</p>
-          <p className="campo-lugar"><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
           <p>
             Ubicados en Cartago, contamos con instalaciones diseñadas específicamente
             para el adiestramiento canino profesional. El espacio, el equipamiento y el
@@ -37,6 +37,10 @@ export default function Campo() {
             Desde los conos de rastreo hasta la zona de protección, todo tiene un propósito
             técnico. Aquí los perros aprenden a trabajar en condiciones reales.
           </p>
+          <div className="campo-lugar">
+            <p><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
+            <a className="btn" href={MAPA} target="_blank" rel="noreferrer">Ver en Google Maps <MdNorthEast aria-hidden="true" /></a>
+          </div>
         </div>
         <div className="campo-filas">
           {features.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}

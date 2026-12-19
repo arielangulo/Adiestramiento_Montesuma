@@ -7,9 +7,13 @@
 .campo{padding:var(--aire) var(--g);display:grid;grid-template-columns:4fr 8fr;gap:clamp(48px,6vw,100px) clamp(40px,6vw,110px)}
 .campo>.t{grid-column:1/-1}
 .campo-texto{display:grid;gap:16px;align-content:start}
-.campo-lugar{display:flex;gap:6px;align-items:center;font-weight:600;font-size:22px;margin-left:-4px}
-.campo-lugar svg{font-size:26px;color:var(--green-bright)}
-.campo-texto p:not(.etiqueta,.campo-lugar),.campo-filas p{color:var(--dim)}
+/* Ubicación: lleva directo a Google Maps */
+.campo-lugar{margin-top:14px;padding:22px 24px 24px;background:var(--green-dark)}
+.campo-lugar p{display:flex;gap:8px;align-items:center;margin:0 0 18px -5px;font-weight:600;font-size:22px;letter-spacing:-.01em}
+.campo-lugar p svg{font-size:30px}
+.campo-lugar .btn{width:100%;background:var(--white);color:var(--black)}
+.campo-lugar .btn:hover{background:var(--green-bright)}
+.campo-texto>p:not(.etiqueta),.campo-filas p{color:var(--dim)}
 .campo-filas>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;padding:24px 0 34px;border-top:4px solid var(--white)}
 .campo-filas h3{font-size:clamp(26px,2.5vw,42px)}
 

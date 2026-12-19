@@ -15,7 +15,6 @@
 .contacto-datos .fuerte{font-size:20px}
 .contacto-datos .fuerte+p:not(.fuerte){margin-top:8px;max-width:42ch}
 .contacto-datos a{display:inline-block;padding:8px 0;font-weight:600;text-underline-offset:4px}
-.contacto-mapa{display:block;width:100%;height:clamp(340px,50svh,520px);border:0;filter:invert(92%) hue-rotate(180deg) brightness(.85) contrast(1.05) saturate(.85)}
 @media(max-width:960px){
   .contacto-arriba{padding-bottom:32px}
   .contacto-sub{display:grid;margin-top:26px;gap:26px}

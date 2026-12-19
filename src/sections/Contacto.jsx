@@ -1,7 +1,7 @@
 import { FaWhatsapp, FaFacebook } from 'react-icons/fa'
 import Rastro from '../components/Rastro'
 import Titulo from '../components/Titulo'
-import { FACEBOOK, MAPA, MAPA_EMBEBIDO, TELEFONO, TEL_HREF, WHATSAPP } from '../data/contacto'
+import { FACEBOOK, MAPA, TELEFONO, TEL_HREF, WHATSAPP } from '../data/contacto'
 import './Contacto.css'
 
 export default function Contacto() {
@@ -51,7 +51,6 @@ export default function Contacto() {
           <p>Hotelería Canina disponible</p>
         </div>
       </div>
-      <iframe className="contacto-mapa" src={MAPA_EMBEBIDO} title="Mapa de ubicación de Adiestramiento Montesuma" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
     </section>
   )
 }
