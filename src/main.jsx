@@ -1,16 +1,15 @@
-import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 
-const root = createRoot(document.getElementById('root'))
+const root = document.getElementById('root')
+const app = (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
 
-document.fonts.ready.then(() => {
-  document.getElementById('root').classList.add('app-ready')
-
-  root.render(
-    <HashRouter>
-      <App />
-    </HashRouter>
-  )
-})
+// En producción el HTML ya viene prerenderizado; en `npm run dev` no.
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

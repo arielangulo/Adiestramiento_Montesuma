@@ -1,17 +1,14 @@
 import ServicePageLayout from '../components/ServicePageLayout'
-import { MdOutlinePets, MdFamilyRestroom, MdOutlineEmojiEvents, MdTune } from 'react-icons/md'
-import { GiDogBowl } from 'react-icons/gi'
+import HeroVideo from '../components/HeroVideo'
 
 const data = {
   label: 'Servicio de Obediencia · Adiestramiento Montesuma',
-  heroVideo: '/images/video-obediencia.mp4',
-  heroImg: '/images/obediencia-blanco-sit.jpeg',
   titleLines: ['OBEDIENCIA', 'CANINA'],
   tagline: 'La base de todo perro de trabajo. Sin obediencia, no hay nada.',
 
   introLabel: 'Por qué la obediencia lo define todo',
   introTitle: 'UN PERRO SIN CONTROL ES UN PERRO SIN FORMAR.',
-  introImg: '/images/obediencia-blanco-heel.jpeg',
+  introImg: { n: 'obediencia-blanco-heel', alt: 'Perro blanco camina pegado a la pierna del adiestrador, mirándolo', pos: '50% 20%' },
   introBadge: { big: '100%', small: 'Resultados\nMedibles' },
   introParas: [
     'La obediencia no es un lujo — es el fundamento de todo. Un perro que no responde a comandos básicos en cualquier ambiente, con cualquier nivel de distracción, no está entrenado. Está condicionado solo en el salón de su casa.',
@@ -22,10 +19,10 @@ const data = {
   modalitiesLabel: 'Niveles y enfoques de obediencia',
   modalitiesTitle: 'NIVELES DE FORMACIÓN',
   modalities: [
-    { icon: <GiDogBowl size={30}/>, title: 'Obediencia Básica', desc: 'Sentado, quieto, echado, venga, no. Los comandos que todo perro debe dominar sin excepción. Punto de partida para cualquier formación más avanzada.' },
-    { icon: <MdFamilyRestroom size={30}/>, title: 'Obediencia para Convivencia', desc: 'Control en la vida cotidiana: no saltar, no jalar, respeto en espacios públicos, comportamiento con visitas y niños. Un perro que funciona en la vida real.' },
-    { icon: <MdTune size={30}/>, title: 'Obediencia Avanzada', desc: 'Talón libre sin correa, quieto a distancia larga, envíos, retorno al flanco, secuencias combinadas. Para quienes exigen el nivel más alto de control y precisión.' },
-    { icon: <MdOutlineEmojiEvents size={30}/>, title: 'Obediencia Deportiva IGP', desc: 'Fase B del reglamento IGP: 10 ejercicios de obediencia con precisión milimétrica. Formación para competición nacional e internacional bajo estándar FCI.' },
+    { title: 'Obediencia Básica', desc: 'Sentado, quieto, echado, venga, no. Los comandos que todo perro debe dominar sin excepción. Punto de partida para cualquier formación más avanzada.' },
+    { title: 'Obediencia para Convivencia', desc: 'Control en la vida cotidiana: no saltar, no jalar, respeto en espacios públicos, comportamiento con visitas y niños. Un perro que funciona en la vida real.' },
+    { title: 'Obediencia Avanzada', desc: 'Talón libre sin correa, quieto a distancia larga, envíos, retorno al flanco, secuencias combinadas. Para quienes exigen el nivel más alto de control y precisión.' },
+    { title: 'Obediencia Deportiva IGP', desc: 'Fase B del reglamento IGP: 10 ejercicios de obediencia con precisión milimétrica. Formación para competición nacional e internacional bajo estándar FCI.' },
   ],
 
   process: {
@@ -44,11 +41,16 @@ const data = {
   ctaSub: 'Contáctenos. Sin rodeos: le decimos qué necesita su perro y cómo lograrlo.',
 
   others: [
-    { href: '/rastreo', title: 'RASTREO', img: '/images/dog-tracking.jpeg' },
-    { href: '/proteccion', title: 'PROTECCIÓN', img: '/images/dog-proteccion.jpeg' },
+    { href: '/rastreo', title: 'RASTREO', img: { n: 'dog-tracking', pos: '58% 50%' } },
+    { href: '/proteccion', title: 'PROTECCIÓN', img: { n: 'dog-proteccion', pos: '50% 40%' } },
   ],
 }
 
 export default function Obediencia() {
-  return <ServicePageLayout service={data} />
+  return (
+    <ServicePageLayout
+      service={data}
+      media={<HeroVideo src="/video/obediencia.mp4" poster="poster-obediencia" alt="Adiestrador con un perro negro en posición de talón" pos="50% 10%" posMovil="56% 50%" />}
+    />
+  )
 }

@@ -1,0 +1,10 @@
+.cifras{display:flex;flex-wrap:wrap;gap:24px 72px;padding:56px var(--g) 0}
+.cifras p{display:flex;align-items:center;gap:16px;font:600 18px/1.25 var(--texto)}
+.cifras strong{font:400 84px/.8 var(--display);color:var(--green-bright)}
+.cifras span{max-width:min-content}
+@media(max-width:600px){
+  .cifras{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:34px var(--g) 0}
+  .cifras p{display:block;font-size:14px}
+  .cifras strong{display:block;font-size:clamp(44px,13vw,54px);margin-bottom:10px}
+  .cifras span{display:block;max-width:none}
+}

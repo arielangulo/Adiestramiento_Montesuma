@@ -1,17 +1,14 @@
 import ServicePageLayout from '../components/ServicePageLayout'
-import { MdShield, MdSecurity, MdOutlineCheckCircle } from 'react-icons/md'
-import { GiPoliceBadge } from 'react-icons/gi'
+import HeroVideo from '../components/HeroVideo'
 
 const data = {
   label: 'Servicio de Protección · Adiestramiento Montesuma',
-  heroVideo: '/images/video-proteccion.mp4',
-  heroImg: '/images/dog-security.jpeg',
   titleLines: ['PERRO DE', 'PROTECCIÓN'],
   tagline: '¿Quiere un perro que muerda, o un perro entrenado? La diferencia la define todo.',
 
   introLabel: 'Protección canina profesional',
   introTitle: 'CONTROL TOTAL. FUERZA REAL.',
-  introImg: '/images/dog-mad.jpeg',
+  introImg: { n: 'dog-mad', alt: 'Pastor alemán sentado de frente al ayudante, en guardia', pos: '50% 60%' },
   introBadge: { big: 'K9', small: 'Protección\nProfesional' },
   introParas: [
     'Un perro de protección sin metodología es un peligro. Un perro de protección bien formado es una herramienta de seguridad extraordinaria. En Adiestramiento Montesuma no formamos perros agresivos — formamos perros con control absoluto que pueden actuar cuando la situación lo exige.',
@@ -22,10 +19,10 @@ const data = {
   modalitiesLabel: 'Áreas de formación en protección',
   modalitiesTitle: 'MODALIDADES DE PROTECCIÓN',
   modalities: [
-    { icon: <MdShield size={30}/>, title: 'Protección Personal', desc: 'El perro detecta amenazas, alerta al dueño y actúa bajo comando directo. Formación para protección de personas en situaciones cotidianas de alto riesgo.' },
-    { icon: <MdSecurity size={30}/>, title: 'Guardia Perimetral', desc: 'Protección de propiedades, fincas y negocios. El perro patrulla, detecta intrusos y opera como disuasivo efectivo con criterio y control.' },
-    { icon: <GiPoliceBadge size={30}/>, title: 'Trabajo de Mordida IGP', desc: 'Disciplina deportiva internacional bajo reglamento FCI. Guarda, búsqueda, ataque y obediencia en secuencia. Exigencia técnica de alto nivel.' },
-    { icon: <MdOutlineCheckCircle size={30}/>, title: 'Control Bajo Presión', desc: 'El componente más importante. El perro suelta, obedece y se calma al instante bajo cualquier nivel de presión. Sin esto, no hay perro de protección — hay un problema.' },
+    { title: 'Protección Personal', desc: 'El perro detecta amenazas, alerta al dueño y actúa bajo comando directo. Formación para protección de personas en situaciones cotidianas de alto riesgo.' },
+    { title: 'Guardia Perimetral', desc: 'Protección de propiedades, fincas y negocios. El perro patrulla, detecta intrusos y opera como disuasivo efectivo con criterio y control.' },
+    { title: 'Trabajo de Mordida IGP', desc: 'Disciplina deportiva internacional bajo reglamento FCI. Guarda, búsqueda, ataque y obediencia en secuencia. Exigencia técnica de alto nivel.' },
+    { title: 'Control Bajo Presión', desc: 'El componente más importante. El perro suelta, obedece y se calma al instante bajo cualquier nivel de presión. Sin esto, no hay perro de protección — hay un problema.' },
   ],
 
   process: {
@@ -44,11 +41,16 @@ const data = {
   ctaSub: 'Hablemos. Le explicamos qué nivel de formación necesita su perro y qué puede esperar.',
 
   others: [
-    { href: '/rastreo', title: 'RASTREO', img: '/images/dog-tracking.jpeg' },
-    { href: '/obediencia', title: 'OBEDIENCIA', img: '/images/obediencia-dog.jpeg' },
+    { href: '/rastreo', title: 'RASTREO', img: { n: 'dog-tracking', pos: '58% 50%' } },
+    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'obediencia-dog' } },
   ],
 }
 
 export default function Proteccion() {
-  return <ServicePageLayout service={data} />
+  return (
+    <ServicePageLayout
+      service={data}
+      media={<HeroVideo src="/video/proteccion.mp4" poster="poster-proteccion" alt="Perro sobre una rampa frente al ayudante con manga de protección" pos="50% 20%" posMovil="70% 50%" />}
+    />
+  )
 }

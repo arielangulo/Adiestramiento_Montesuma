@@ -1,64 +1,12 @@
-.equipo{background:var(--black);position:relative;overflow:hidden}
-.equipo-watermark{position:absolute;top:3rem;right:-3rem;font-family:'Bebas Neue',sans-serif;font-size:22vw;color:rgba(255,255,255,.018);pointer-events:none;line-height:1;user-select:none}
-.equipo-container{max-width:1280px;margin:0 auto;padding:6rem 2rem;position:relative;z-index:1}
-.equipo-header{margin-bottom:4rem}
-.equipo-title{font-size:clamp(3rem,8vw,7rem);line-height:.9;color:var(--white);margin-bottom:1rem}
-.title-green{color:var(--green-bright)}
-.equipo-subtitle{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;color:var(--white-dim);letter-spacing:.1em}
-
-.equipo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-bottom:5rem}
-
-.equipo-card{background:var(--black-mid);position:relative;overflow:hidden;transition:transform .4s ease;border:1px solid rgba(255,255,255,.06)}
-.equipo-card:hover{transform:translateY(-5px)}
-
-/* ── Foto ── */
-.equipo-foto-wrap{
-  position:relative;
-  width:100%;
-  aspect-ratio:4/3;
-  overflow:hidden;
-}
-.equipo-foto{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center top;
-  display:block;
-  transition:transform .6s ease;
-}
-.equipo-card:hover .equipo-foto{transform:scale(1.04)}
-.equipo-foto-overlay{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,transparent 40%,rgba(8,8,8,0.85) 100%);
-  pointer-events:none;
-}
-
-/* ── Card body ── */
-.equipo-card-body{padding:1.75rem 2rem 2rem}
-
-.equipo-card-top{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.06)}
-.equipo-nombre{font-size:2rem;color:var(--white);margin-bottom:.3rem}
-.equipo-cargo{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green-bright)}
-.equipo-bio{font-size:.88rem;color:rgba(245,245,240,.55);line-height:1.8}
-
-.equipo-card-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);transform:scaleX(0);transition:transform .5s ease}
-.equipo-card:hover .equipo-card-line{transform:scaleX(1)}
-
-.equipo-quote{text-align:center;padding:3.5rem 2rem;border-top:1px solid rgba(45,122,79,.12)}
-.quote-marks{display:none}
-.equipo-quote blockquote{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);color:var(--white);line-height:1.1;margin-bottom:.75rem}
-.equipo-quote blockquote strong{color:var(--green-bright)}
-
-@media(max-width:768px){
-  .equipo-grid{grid-template-columns:1fr;gap:1.5rem;max-width:480px;margin-left:auto;margin-right:auto}
-  .equipo-container{padding:4rem 1.25rem}
-  .equipo-foto-wrap{aspect-ratio:3/2}
-  .equipo-card-body{padding:1.5rem 1.5rem 1.75rem}
-}
-
-@media(max-width:480px){
-  .equipo-foto-wrap{aspect-ratio:1/1}
-  .equipo-foto{object-position:center 20%}
-  .equipo-nombre{font-size:1.75rem}
+.persona{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:0 var(--g);margin-bottom:56px}
+.persona:nth-of-type(odd){grid-template-columns:7fr 5fr}
+.persona:nth-of-type(odd) .foto{order:2}
+.persona .foto{aspect-ratio:5/6;max-height:600px}
+.persona .etiqueta{margin-top:6px}
+.persona-bio{max-width:58ch;margin-top:18px;font-size:18px}
+.cita{padding:calc(var(--aire)*.7) var(--g) var(--aire);font-size:clamp(44px,7.2vw,112px);line-height:.95}
+.cita strong{display:block;font-weight:400;color:var(--green-bright)}
+@media(max-width:960px){
+  .persona,.persona:nth-of-type(odd){display:block}
+  .persona .foto{aspect-ratio:auto;height:clamp(380px,70vw,560px);margin-bottom:22px}
 }

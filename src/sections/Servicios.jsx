@@ -1,71 +1,73 @@
 import { Link } from 'react-router-dom'
+import { MdArrowForward } from 'react-icons/md'
+import Foto from '../components/Foto'
+import Rastro from '../components/Rastro'
 import './Servicios.css'
 
 const servicios = [
   {
     title: 'Rastreo', href: '/rastreo',
-    img: '/images/tracking-dog.jpeg',
+    foto: { n: 'dog-tracking', alt: 'Adiestrador guía a un perro negro que sigue un rastro sobre el zacate', pos: '58% 50%' },
     desc: 'Seguimiento de rastros olfativos en distintas superficies. Formación deportiva IGP, búsqueda y rescate, y trabajo policial.',
-    items: ['Rastreo en zacate y tierra','Búsqueda y rescate','Competencia IGP/IPO','Condiciones adversas'],
+    items: ['Rastreo en zacate y tierra', 'Búsqueda y rescate', 'Competencia IGP/IPO', 'Condiciones adversas'],
   },
   {
     title: 'Protección', href: '/proteccion',
-    img: '/images/security-dog.jpeg',
+    foto: { n: 'dog-proteccion', alt: 'Perro lanzándose desde una rampa contra el ayudante en una sesión de protección', pos: '50% 45%' },
     desc: '¿Quiere un perro que muerda, o un perro entrenado? Formamos perros de protección real: controlados, obedientes y capaces.',
-    items: ['Protección personal y familiar','Trabajo de mordida IGP','Control total bajo presión','Guardia perimetral'],
+    items: ['Protección personal y familiar', 'Trabajo de mordida IGP', 'Control total bajo presión', 'Guardia perimetral'],
     tagline: '¿Quiere un perro que muerda o un perro entrenado?',
   },
   {
     title: 'Obediencia', href: '/obediencia',
-    img: '/images/dog-resting.jpeg',
+    foto: { n: 'obediencia-blanco-heel', alt: 'Perro blanco camina pegado a la pierna del adiestrador, mirándolo', pos: '50% 4%' },
     desc: 'La base de todo gran perro. Construimos comunicación real entre dueño y perro, logrando respuestas confiables en cualquier ambiente.',
-    items: ['Obediencia básica y avanzada','Control de impulsos','Talón libre y distancia','Competencia deportiva'],
+    items: ['Obediencia básica y avanzada', 'Control de impulsos', 'Talón libre y distancia', 'Competencia deportiva'],
   },
+]
+
+const resultados = [
+  { n: 'dog-jump', alt: 'Perro salta una valla de madera con un aporte en la boca', sizes: '(max-width: 600px) 90vw, 40vw', pos: '50% 35%' },
+  { n: 'proteccion-ataque', alt: 'Pastor alemán muerde la manga del ayudante', sizes: '(max-width: 600px) 45vw, 25vw' },
+  { n: 'obediencia-negro-heel', alt: 'Perro negro marcha junto al adiestrador en ejercicio de talón', sizes: '(max-width: 600px) 45vw, 25vw', pos: '50% 30%' },
 ]
 
 export default function Servicios() {
   return (
-    <section className="servicios" id="servicios">
-      <div className="servicios-container">
-        <div className="servicios-header">
-          <span className="section-label">Nuestros Servicios de Entrenamiento</span>
-          <div className="accent-line" />
-          <h2 className="servicios-title">FORMACIÓN<br/><span className="title-green">PROFESIONAL</span></h2>
-          <p className="servicios-subtitle">Tres disciplinas. Un estándar. Resultados que transforman.</p>
+    <section id="servicios">
+      <div className="cabeza tramo">
+        <Rastro />
+        <h2>FORMACIÓN<br />PROFESIONAL</h2>
+        <div>
+          <p>Tres disciplinas. Un estándar. Resultados que transforman.</p>
+          <p className="etiqueta">Nuestros Servicios de Entrenamiento</p>
         </div>
-        <div className="servicios-grid">
-          {servicios.map(s => (
-            <Link to={s.href} key={s.title} className={`servicio-card ${s.highlight ? 'highlight' : ''}`}>
-              <div className="card-img-wrap">
-                <img src={s.img} alt={s.title} className="card-img" />
-                <div className="card-img-overlay" />
-              </div>
-              <div className="card-body">
-                <h3 className="card-title">{s.title}</h3>
-                {s.tagline && <p className="card-tagline">{s.tagline}</p>}
-                <p className="card-desc">{s.desc}</p>
-                <ul className="card-list">
-                  {s.items.map(item => <li key={item}><span className="list-dot"/>{item}</li>)}
-                </ul>
-                <div className="card-cta-btn">
-                  Ver servicio completo
-                  <span className="card-cta-arrow">→</span>
-                </div>
-              </div>
-              {s.highlight && <div className="highlight-border"/>}
-            </Link>
-          ))}
-        </div>
-        <div className="resultados-strip">
-          <div className="resultados-text">
-            <h3>NUESTROS RESULTADOS</h3>
-            <h3 className="text-green">HABLAN POR SÍ SOLOS</h3>
-          </div>
-          <div className="resultados-imgs">
-            <img src="/images/dog-jump.jpeg" alt="Perro en acción" />
-            <img src="/images/proteccion-ataque.jpeg" alt="Sesión de protección" />
-            <img src="/images/obediencia-negro-heel.jpeg" alt="Pastor alemán" />
-          </div>
+      </div>
+
+      {servicios.map((s, i) => {
+        const lado = i % 2 ? 'R' : 'L'
+        return (
+          <article className={`fila fila-${lado} servicio tramo`} key={s.href}>
+            <Rastro lado={lado} gira={i > 0} />
+            <div className="fila-texto">
+              <h3>{s.title}</h3>
+              {s.tagline && <p className="fuerte">{s.tagline}</p>}
+              <p className="tenue">{s.desc}</p>
+              <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+              <Link className="btn" to={s.href} aria-label={`Ver servicio completo: ${s.title}`}>
+                Ver servicio completo <MdArrowForward aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="foto"><Foto {...s.foto} sizes="(max-width: 960px) 92vw, 58vw" /></div>
+          </article>
+        )
+      })}
+
+      <div className="resultados tramo">
+        <Rastro lado="R" gira />
+        <h2>NUESTROS RESULTADOS<br />HABLAN POR SÍ SOLOS</h2>
+        <div className="resultados-fotos">
+          {resultados.map((f) => <div className="foto" key={f.n}><Foto {...f} /></div>)}
         </div>
       </div>
     </section>

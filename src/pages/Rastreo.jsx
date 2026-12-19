@@ -1,10 +1,8 @@
 import ServicePageLayout from '../components/ServicePageLayout'
-import { MdSearch, MdTerrain, MdOutlineGrass, MdOutlinePets } from 'react-icons/md'
+import Foto from '../components/Foto'
 
 const data = {
   label: 'Servicio de Rastreo · Adiestramiento Montesuma',
-  heroVideo: null,
-  heroImg: '/images/dog-tracking.jpeg',
   titleLines: ['RASTREO', 'CANINO'],
   tagline: 'El olfato más poderoso del mundo, llevado al límite de su capacidad.',
 
@@ -20,10 +18,10 @@ const data = {
   modalitiesLabel: 'Tipos de rastreo que trabajamos',
   modalitiesTitle: 'MODALIDADES DE RASTREO',
   modalities: [
-    { icon: <MdOutlineGrass size={30}/>, title: 'Rastreo en Zacate', desc: 'El punto de partida. El olor queda atrapado en la vegetación. Trabajamos ángulos, cruces, objetos y variaciones de ruta hasta lograr precisión constante.' },
-    { icon: <MdTerrain size={30}/>, title: 'Rastreo en Tierra', desc: 'Mayor dificultad técnica. El olor penetra el suelo y se dispersa diferente. Exige mayor concentración y paciencia del perro. Es donde se prueba el trabajo real.' },
-    { icon: <MdSearch size={30}/>, title: 'Búsqueda y Rescate', desc: 'Trabajo en área abierta para localizar personas desaparecidas. El perro utiliza viento y olfato para cubrir terreno de forma sistemática y eficiente.' },
-    { icon: <MdOutlinePets size={30}/>, title: 'Rastreo Deportivo IGP', desc: 'Competición internacional bajo reglamento FCI. Preparamos para niveles IGP 1, 2 y 3 con exigencia técnica y mental de alto rendimiento.' },
+    { title: 'Rastreo en Zacate', desc: 'El punto de partida. El olor queda atrapado en la vegetación. Trabajamos ángulos, cruces, objetos y variaciones de ruta hasta lograr precisión constante.' },
+    { title: 'Rastreo en Tierra', desc: 'Mayor dificultad técnica. El olor penetra el suelo y se dispersa diferente. Exige mayor concentración y paciencia del perro. Es donde se prueba el trabajo real.' },
+    { title: 'Búsqueda y Rescate', desc: 'Trabajo en área abierta para localizar personas desaparecidas. El perro utiliza viento y olfato para cubrir terreno de forma sistemática y eficiente.' },
+    { title: 'Rastreo Deportivo IGP', desc: 'Competición internacional bajo reglamento FCI. Preparamos para niveles IGP 1, 2 y 3 con exigencia técnica y mental de alto rendimiento.' },
   ],
 
   process: {
@@ -42,11 +40,16 @@ const data = {
   ctaSub: 'Contáctenos. Evaluamos su perro y le decimos exactamente qué puede lograr.',
 
   others: [
-    { href: '/proteccion', title: 'PROTECCIÓN', img: '/images/dog-proteccion.jpeg' },
-    { href: '/obediencia', title: 'OBEDIENCIA', img: '/images/obediencia-dog.jpeg' },
+    { href: '/proteccion', title: 'PROTECCIÓN', img: { n: 'dog-proteccion', pos: '50% 40%' } },
+    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'obediencia-dog' } },
   ],
 }
 
 export default function Rastreo() {
-  return <ServicePageLayout service={data} />
+  return (
+    <ServicePageLayout
+      service={data}
+      media={<Foto n="dog-tracking" alt="Adiestrador guía a un perro negro que sigue un rastro sobre el zacate" pos="50% 60%" posMovil="66% 50%" prioridad />}
+    />
+  )
 }
