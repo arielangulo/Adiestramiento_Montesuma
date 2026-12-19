@@ -3,7 +3,8 @@ import HeroVideo from '../components/HeroVideo'
 
 const data = {
   label: 'Servicio de Obediencia · Adiestramiento Montesuma',
-  titleLines: ['OBEDIENCIA', 'CANINA'],
+  forma: 'niveles',
+  titulo: { lineas: ['OBEDIENCIA', 'CANINA'], e: 8.02, em: 5.76, wm: 85, parte: 0.54, parteMovil: 0.9 },
   tagline: 'La base de todo perro de trabajo. Sin obediencia, no hay nada.',
 
   introLabel: 'Por qué la obediencia lo define todo',
@@ -28,6 +29,7 @@ const data = {
   process: {
     label: 'De cero a control absoluto',
     title: 'PROCESO DE ENTRENAMIENTO',
+    foto: { n: 'obediencia-blanco-sit', alt: 'Perro blanco sentado junto al adiestrador en el campo de entrenamiento' },
     steps: [
       { title: 'Evaluación conductual', desc: 'Observamos la relación actual entre perro y dueño, los problemas existentes y el nivel de respuesta real. Sin diagnóstico honesto no hay plan efectivo.' },
       { title: 'Comunicación antes que comandos', desc: 'Le enseñamos a usted a marcar, recompensar y comunicarse correctamente. Entrenar al perro es el 50%. El otro 50% es que usted sepa cómo manejarlo.' },

@@ -1,10 +1,3 @@
-@font-face{font-family:"Bebas Neue";src:url("/fonts/bebas-neue-v16-latin/bebas-neue-v16-latin-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Barlow";src:url("/fonts/barlow-v13-latin/barlow-v13-latin-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Barlow";src:url("/fonts/barlow-v13-latin/barlow-v13-latin-600.woff2") format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Barlow Condensed";src:url("/fonts/barlow-condensed-v13-latin/barlow-condensed-v13-latin-700.woff2") format("woff2");font-weight:700;font-display:swap}
-/* Respaldo con el ancho de Bebas: evita saltos mientras carga la fuente */
-@font-face{font-family:"Bebas respaldo";src:local("Arial Bold"),local("Arial");size-adjust:58%;ascent-override:155%;descent-override:52%}
-
 @font-face{font-family:"Archivo";src:url("/fonts/archivo/archivo-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Archivo";src:url("/fonts/archivo/archivo-600.woff2") format("woff2");font-weight:600;font-display:swap}
 /* Títulos: una sola fuente variable, de angosta (62%) a expandida (125%) */
@@ -15,95 +8,106 @@
 :root{
   --black:#0a0a0a;--black-rich:#111111;--black-mid:#1a1a1a;--black-light:#242424;
   --green:#2d7a4f;--green-bright:#3a9e65;--green-dark:#1e5435;
-  --white:#f5f5f0;--white-dim:rgba(245,245,240,.7);
+  --white:#f5f5f0;--white-dim:rgba(245,245,240,.74);
   --whatsapp:#25D366;
-  --display:"Bebas Neue","Bebas respaldo",sans-serif;
-  --cond:"Barlow Condensed",sans-serif;
-  --texto:"Barlow",sans-serif;
   --archivo:"Archivo",Arial,sans-serif;
   --tit:"Archivo Titulos","Respaldo ancho",sans-serif;
-  --g:clamp(30px,6.7vw,96px);      /* margen lateral */
-  --rx:calc(var(--g)*.46);         /* centro del rastro dentro del margen */
-  --rt:6px;--rh:8px;--ro:18px;     /* grosor, grosor en el hero, objeto */
+  --sb:0px;                        /* barra de desplazamiento del escritorio */
+  --g:max(clamp(22px,4.4vw,84px),calc((100vw - 1800px)/2)); /* margen lateral */
+  --ancho:calc(100vw - 2*var(--g) - var(--sb));
+  --rx:calc(var(--g)*.44);         /* centro del rastro dentro del margen */
+  --rt:10px;--ro:24px;             /* grosor del rastro y tamaño del objeto */
   --btn:60px;--barra:62px;
-  --aire:clamp(84px,9vw,130px);
+  --aire:clamp(96px,11vw,176px);
+  --arriba:104px;                  /* alto de la barra */
+  --escena:100svh;                 /* alto visible de la galería fija */
+  --dim:var(--white-dim);--raya:rgba(245,245,240,.32);
 }
+@media(hover:hover) and (pointer:fine){:root{--sb:16px}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:104px;scrollbar-color:var(--green) var(--black)}
-body{background:var(--black);color:var(--white);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--arriba);scrollbar-color:var(--green) var(--black)}
+body{background:var(--black);color:var(--white);font:400 17px/1.55 var(--archivo);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--green);color:var(--white)}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
 main:focus{outline:0}
 img{display:block;max-width:100%}
 a{color:inherit}
-ul{list-style:none}
+ul,ol{list-style:none}
 svg{flex:none}
-h1,h2,.titulo{font:400 clamp(60px,8.4vw,128px)/.9 var(--display);text-wrap:balance}
-h3{font:400 clamp(46px,5.4vw,84px)/.9 var(--display);text-wrap:balance}
 p{text-wrap:pretty}
 main{overflow:clip}
+.tramo{position:relative}
 
 .saltar{position:fixed;left:8px;top:-80px;z-index:30;background:var(--white);color:var(--black);padding:14px 20px;font-weight:600}
 .saltar:focus{top:8px}
 
+.crema{background:var(--white);color:var(--black);--dim:#454541;--raya:var(--black);--objeto:var(--black)}
+.crema :focus-visible{outline-color:var(--black)}
+
+/* Títulos que llenan el ancho (components/Titulo.jsx) */
+.t,.titulo,h3:not(.t){font-family:var(--tit);font-weight:900;text-transform:uppercase}
+.t{font-stretch:125%;line-height:.89;text-wrap:nowrap;position:relative;z-index:2}
+.t-linea{display:block;letter-spacing:-.03em;font-size:calc(var(--ancho)*var(--parte,1)/var(--e))}
+.t-trozo{clip-path:inset(-.14em -1em -.06em -1em)}
+.t-trozo>span{display:inline-block}
+/* Títulos largos: varias líneas equilibradas */
+.titulo{font-size:clamp(40px,4.9vw,90px);font-stretch:125%;line-height:.94;letter-spacing:-.03em;text-wrap:balance}
+h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;text-wrap:balance}
+.etiqueta{font-weight:600;font-size:16px;line-height:1.4;color:var(--dim)}
+.grande{font-size:clamp(22px,2.3vw,36px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:24ch}
+.fuerte{font-size:clamp(20px,1.6vw,25px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn);padding:0 28px;white-space:nowrap;border:0;background:var(--green);color:var(--white);font:600 17px/1 var(--archivo);text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
 .btn:hover{background:var(--white);color:var(--black)}
-.btn-linea{background:none;box-shadow:inset 0 0 0 2px var(--white)}
+.btn-linea{background:none;box-shadow:inset 0 0 0 2px currentColor}
 .btn-wa{background:var(--whatsapp);color:var(--black)}
 .btn-wa svg{font-size:26px}
+.crema .btn-linea{color:var(--black)}
+.crema .btn:hover,.crema .btn:focus-visible{background:var(--black);color:var(--white)}
 .acciones{display:flex;flex-wrap:wrap;gap:12px}
 
+/* Fotos: las destapa el rastro y responden secas al pasar el mouse */
 .foto{position:relative;overflow:clip;background:var(--black-mid)}
-.foto img,.hero-media img,.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
-.foto img{filter:saturate(.72) contrast(1.1) brightness(.86)}
+.foto.descubre{background:none}
+.foto :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:contrast(1.05) saturate(.92)}
+/* Entera: nunca se recorta */
+.foto-entera,.foto-entera.descubre>picture{aspect-ratio:var(--p)}
+.foto::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 10px var(--green-bright);opacity:0;pointer-events:none}
+@media(hover:hover){
+  .foto :is(img,video){transition:scale .22s cubic-bezier(.2,.9,.2,1)}
+  :is(.foto,.con-foto):hover :is(img,video){scale:1.04}
+  .foto:hover::before,.con-foto:hover .foto::before{opacity:1}
+}
+.marco-video{position:absolute;inset:0}
 .hero-video{opacity:0;transition:opacity .4s}
 .hero-video.listo{opacity:1}
-.marco-video{position:absolute;inset:0}
 .logo-crema{filter:brightness(0) invert(.965)}
 
-.tramo{position:relative}
-.etiqueta{font-weight:600;font-size:18px;line-height:1.4;color:var(--white-dim)}
-.tenue{color:var(--white-dim)}
-.fuerte{font-weight:600;font-size:22px;line-height:1.3}
-
-/* Título a la izquierda, contexto al lado */
-.cabeza{padding:var(--aire) var(--g) 80px;display:flex;flex-wrap:wrap;gap:22px 64px;align-items:flex-end}
-.cabeza p{font-size:21px;line-height:1.5}
-.cabeza .etiqueta{font-size:18px}
-.cabeza div{padding-bottom:8px}
-
-/* Mitad texto, mitad foto a sangre del lado contrario al rastro */
-.fila{display:grid;grid-template-columns:5fr 7fr;min-height:640px}
-.fila-R{grid-template-columns:7fr 5fr}
-.fila-texto{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:72px clamp(32px,4.4vw,64px) 72px var(--g)}
-.fila-R .fila-texto{order:2;padding:72px var(--g) 72px clamp(32px,4.4vw,64px)}
-.fila .btn{align-self:flex-start}
-
-.datos{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
-.datos h3{font:600 19px/1.3 var(--texto)}
-.datos p{font-size:16px;line-height:1.5;color:var(--white-dim);margin-top:4px}
-
-.sello{position:absolute;z-index:2;left:0;top:0;background:var(--green);padding:20px 26px;display:flex;gap:16px;align-items:center;font:600 18px/1.2 var(--texto);white-space:pre-line}
-.sello strong{font:400 68px/.8 var(--display)}
+@keyframes sube{from{transform:translateY(106%)}}
+@keyframes destapa{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes borde{from{left:0;opacity:0}2%,98%{opacity:1}to{left:100%;opacity:0}}
 
 @media(max-width:960px){
-  :root{--rt:5px;--rh:7px;--ro:14px;--btn:58px;--tit:"Archivo Titulos","Respaldo angosto",sans-serif}
-  html{scroll-padding-top:78px}
-  .foto img,.hero-media img,.hero-video{object-position:var(--pos-movil,var(--pos,50% 50%))}
-  .cabeza{display:block;padding-bottom:44px}
-  .cabeza div{padding:16px 0 0}
-  .cabeza p{font-size:19px}
-  .fila,.fila-R{display:flex;flex-direction:column;min-height:0;padding-bottom:64px}
-  .fila>.foto{order:-1;height:clamp(320px,56vw,520px);margin-left:var(--g)}
-  .fila-R>.foto{margin:0 var(--g) 0 0}
-  .fila .fila-texto{order:0;padding:28px var(--g) 0;gap:16px}
-  .fila .btn{align-self:stretch}
+  :root{--tit:"Archivo Titulos","Respaldo angosto",sans-serif;--rx:calc(var(--g)*.46);--rt:6px;--ro:16px;--btn:58px;--arriba:78px;--escena:calc(100svh - var(--barra));--aire:96px}
+  .t{line-height:.92}
+  .t-linea{font-size:calc(var(--ancho)*var(--parte-movil,1)/var(--em));font-stretch:var(--wm,85%)}
+  .t-trozo{display:block}
+  .titulo{font-size:min(10.6vw,64px);font-stretch:85%;line-height:.97}
+  .foto :is(img,video){object-position:var(--pos-movil,var(--pos,50% 50%))}
 }
-@media(max-width:600px){
-  .datos{grid-template-columns:1fr;gap:18px}
-  .acciones .btn{flex:1 1 100%}
+@media(max-width:600px){.acciones .btn{flex:1 1 100%}}
+
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .t-carga .t-trozo>span{animation:sube .75s calc(var(--i)*90ms) cubic-bezier(.16,1,.3,1) both}
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+    .t:not(.t-carga) .t-linea{view-timeline:--linea block}
+    .t:not(.t-carga) .t-trozo>span{animation:sube linear both;animation-timeline:--linea;animation-range:cover 4% cover 24%}
+    .descubre{view-timeline:--foto block}
+    .descubre>:is(picture,.marco-video){position:absolute;inset:0;animation:destapa linear both;animation-timeline:--foto;animation-range:cover 8% cover 42%}
+    .descubre::after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:12px;margin-left:-6px;background:var(--green-bright);animation:borde linear both;animation-timeline:--foto;animation-range:cover 8% cover 42%}
+  }
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
 /* Entre páginas: la foto del servicio crece hasta ser la portada (components/transicion.js) */

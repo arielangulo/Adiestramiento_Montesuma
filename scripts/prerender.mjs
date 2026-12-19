@@ -11,15 +11,9 @@ const plantilla = fs
   .readFileSync(path.join(dist, 'index.html'), 'utf8')
   .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf8').trim()}</style>`)
 
-for (const marca of ['<!--seo-->', '<!--fuentes-->', '<!--app-->', '<style>']) {
+for (const marca of ['<!--seo-->', '<!--app-->', '<style>']) {
   if (!plantilla.includes(marca)) throw new Error(`Falta ${marca} en dist/index.html`)
 }
-
-const ARCHIVO = ['archivo/archivo-titulos', 'archivo/archivo-400', 'archivo/archivo-600']
-const ANTERIORES = ['bebas-neue-v16-latin/bebas-neue-v16-latin-regular', 'barlow-v13-latin/barlow-v13-latin-regular', 'barlow-v13-latin/barlow-v13-latin-600', 'archivo/archivo-600']
-const fuentes = (ruta) => (ruta === '/' ? ARCHIVO : ANTERIORES)
-  .map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`)
-  .join('\n    ')
 
 function cabeza({ title, description }, ruta) {
   const t = escapar(title)
@@ -47,7 +41,6 @@ function cabeza({ title, description }, ruta) {
 const escribir = (archivo, seo, ruta) => {
   const html = plantilla
     .replace('<!--seo-->', () => cabeza(seo, ruta))
-    .replace('<!--fuentes-->', () => fuentes(ruta))
     .replace('<!--app-->', () => render(ruta ?? '/404'))
   fs.writeFileSync(path.join(dist, archivo), html)
   console.log(`${archivo.padEnd(18)} ${(html.length / 1024).toFixed(0)} KB`)

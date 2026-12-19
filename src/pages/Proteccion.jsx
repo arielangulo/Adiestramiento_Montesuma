@@ -3,7 +3,8 @@ import HeroVideo from '../components/HeroVideo'
 
 const data = {
   label: 'Servicio de Protección · Adiestramiento Montesuma',
-  titleLines: ['PERRO DE', 'PROTECCIÓN'],
+  forma: 'bloques',
+  titulo: { lineas: ['PERRO DE', 'PROTECCIÓN'], e: 8.55, em: 6.09, wm: 85, parte: 0.54, parteMovil: 0.9 },
   tagline: '¿Quiere un perro que muerda, o un perro entrenado? La diferencia la define todo.',
 
   introLabel: 'Protección canina profesional',
@@ -28,6 +29,7 @@ const data = {
   process: {
     label: 'El proceso de formación',
     title: 'CÓMO FORMAMOS UN PERRO DE PROTECCIÓN',
+    foto: { n: 'dog-security', alt: 'Perro muerde la manga del traje de protección del ayudante, arrodillado en el zacate' },
     steps: [
       { title: 'Evaluación de temperamento', desc: 'No todo perro sirve para protección. Evaluamos confianza, drive, nervio y estabilidad bajo presión. Si no pasa, lo decimos directo.' },
       { title: 'Obediencia primero', desc: 'Antes de cualquier trabajo de protección, el perro necesita obediencia sólida. Sin control básico impecable no avanzamos. Punto.' },
@@ -42,7 +44,7 @@ const data = {
 
   others: [
     { href: '/rastreo', title: 'RASTREO', img: { n: 'dog-tracking', pos: '58% 50%' } },
-    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'obediencia-dog' } },
+    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'obediencia-blanco-heel', pos: '50% 8%' } },
   ],
 }
 
@@ -50,7 +52,7 @@ export default function Proteccion() {
   return (
     <ServicePageLayout
       service={data}
-      media={<HeroVideo src="/video/proteccion.mp4" poster="poster-proteccion" alt="Perro sobre una rampa frente al ayudante con manga de protección" pos="50% 20%" posMovil="70% 50%" />}
+      media={<HeroVideo src="/video/proteccion.mp4" poster="poster-proteccion" alt="Perro sobre una rampa frente al ayudante con manga de protección" pos="50% 20%" posMovil="64% 50%" />}
     />
   )
 }

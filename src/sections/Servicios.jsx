@@ -34,9 +34,9 @@ function Servicio({ s, numero }) {
   const foto = useRef(null)
   const navigate = useNavigate()
   return (
-    <article className={`servicio servicio-${numero} tramo${numero === 2 ? ' crema' : ''}`}>
+    <article className={`servicio con-foto servicio-${numero} tramo${numero === 2 ? ' crema' : ''}`}>
       <Rastro lado={s.lado} gira={numero > 1} />
-      <div className="servicio-foto descubre" ref={foto}>{s.media}</div>
+      <div className="foto servicio-foto descubre" ref={foto}>{s.media}</div>
       <Titulo as="h3" lineas={[s.title]} e={s.e} em={s.em} wm={s.wm} />
       <div className="servicio-texto">
         {s.tagline && <p className="fuerte">{s.tagline}</p>}
@@ -44,7 +44,7 @@ function Servicio({ s, numero }) {
       </div>
       <div className="servicio-lista">
         <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
-        <Link className="btn" to={s.href} aria-label={`Ver servicio completo: ${s.title}`} onClick={(ev) => irConFoto(ev, navigate, s.href, foto.current)}>
+        <Link className="btn" to={s.href} aria-label={`Ver servicio completo: ${s.title}`} onClick={(ev) => { irConFoto(ev, navigate, s.href, foto.current) }}>
           Ver servicio completo <MdArrowForward aria-hidden="true" />
         </Link>
       </div>
