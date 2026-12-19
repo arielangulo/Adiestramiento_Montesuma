@@ -5,7 +5,7 @@ export default function Footer({ enlaces }) {
   return (
     <footer className="pie">
       <Link to="/" className="pie-marca">
-        <span className="placa"><img src="/img/logo-264.webp" alt="" width="264" height="261" loading="lazy" /></span>
+        <img className="logo-crema" src="/img/logo-264.webp" alt="" width="264" height="261" loading="lazy" />
         <span><strong>ADIESTRAMIENTO MONTESUMA</strong> Costa Rica</span>
       </Link>
       <nav className="pie-enlaces" aria-label="Pie de página">

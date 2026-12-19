@@ -53,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header className={bajo ? 'nav nav-bajo' : 'nav'}>
-      <Link to="/" className="placa nav-placa" onClick={alInicio}>
+      <Link to="/" className="nav-logo" onClick={alInicio}>
         <img src="/img/logo-264.webp" alt="Adiestramiento Montesuma, inicio" width="264" height="261" />
       </Link>
 
