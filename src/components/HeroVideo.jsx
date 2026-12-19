@@ -27,7 +27,7 @@ export default function HeroVideo({ src, poster, alt, pos, posMovil }) {
 
   return (
     <>
-      <Foto n={poster} alt={alt} pos={pos} posMovil={posMovil} prioridad />
+      <Foto n={poster} alt={alt} pos={pos} posMovil={posMovil} sizes="(max-width: 960px) 125vh, 100vw" prioridad />
       {montado && (
         <video
           ref={video} src={src} autoPlay muted loop playsInline aria-hidden="true"
