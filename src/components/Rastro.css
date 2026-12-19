@@ -1,13 +1,15 @@
 /* El rastro: la línea verde que baja por la página y termina en WhatsApp */
 .rastro,.rastro-hero{position:absolute;inset:0;pointer-events:none}
-.rastro i{position:absolute;display:block;z-index:3;pointer-events:none;background:var(--green-bright)}
+.rastro i{position:absolute;display:block;z-index:3;pointer-events:none;background:var(--rastro,var(--green-bright))}
 .rastro-baja{top:0;bottom:0;width:var(--rt);transform-origin:top}
 .rastro-L .rastro-baja{left:calc(var(--rx) - var(--rt)/2)}
 .rastro-R .rastro-baja{right:calc(var(--rx) - var(--rt)/2)}
 .rastro-cruza{top:calc(var(--rt)/-2);left:calc(var(--rx) - var(--rt)/2);right:calc(var(--rx) - var(--rt)/2);height:var(--rt)}
 .rastro-L .rastro-cruza{transform-origin:right}
 .rastro-R .rastro-cruza{transform-origin:left}
-.rastro i.rastro-objeto{top:calc(var(--ro)/-2);width:var(--ro);height:var(--ro);background:var(--white);z-index:4}
+.rastro i.rastro-objeto{top:calc(var(--ro)/-2);width:var(--ro);height:var(--ro);background:var(--objeto,var(--white));z-index:4}
+/* Primer tramo de la portada: entra desde el borde derecho */
+.rastro.rastro-entra .rastro-cruza{right:0;transform-origin:right}
 .rastro-L .rastro-objeto{right:calc(var(--rx) - var(--ro)/2)}
 .rastro-R .rastro-objeto{left:calc(var(--rx) - var(--ro)/2)}
 

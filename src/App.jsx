@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { SEO, NO_ENCONTRADA, canonica } from './data/seo'
+import { paginaLista } from './components/transicion'
 import Navbar from './components/Navbar'
 import BarraMovil from './components/BarraMovil'
 import Home from './pages/Home'
@@ -15,7 +16,7 @@ function useNavegacion(main) {
   const tipo = useNavigationType()
   const primera = useRef(true)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (primera.current) {
       primera.current = false
       return
@@ -25,13 +26,17 @@ function useNavegacion(main) {
     document.querySelector('meta[name=description]')?.setAttribute('content', seo.description)
     document.querySelector('link[rel=canonical]')?.setAttribute('href', canonica(pathname))
 
-    if (tipo === 'POP') return
+    if (tipo === 'POP') {
+      paginaLista()
+      return
+    }
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' })
       main.current?.focus({ preventScroll: true })
     }
+    paginaLista()
   }, [pathname, hash, key, tipo, main])
 }
 
