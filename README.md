@@ -82,10 +82,7 @@ Black background, full-color photography and very large condensed type.
 
 ### Typography
 
-- **Archivo** (variable width, 62–125%) — Home page titles, text, navigation and buttons
-- **Bebas Neue** — Display headings on the service pages
-- **Barlow Condensed** — Section headings on the service pages
-- **Barlow** — Body text on the service pages
+- **Archivo** (variable width, 62–125%, self-hosted) — All titles, text, navigation and buttons
 
 ---
 
