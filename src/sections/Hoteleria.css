@@ -16,8 +16,8 @@
 .hotel-lista p{max-width:48ch;margin-top:12px;color:var(--dim)}
 .hotel-lista .acciones{margin-top:12px}
 @media(max-width:960px){
-  .hotel-portada picture::after{background:linear-gradient(0deg,var(--black) 1%,transparent 26%)}
-  .hotel-sello{top:0;right:0;padding:9px 12px;font-size:13px;gap:9px}
+  .hotel-portada picture::after{background:linear-gradient(0deg,var(--black) 1%,transparent 22%)}
+  .hotel-sello{position:relative;top:0;right:0;width:fit-content;margin:0 var(--g) 18px;padding:9px 12px;font-size:13px;gap:9px}
   .hotel-sello strong{font-size:34px}
   .hotel-intro{margin-top:4px}
   .hotel-intro-texto{grid-template-columns:1fr;gap:12px;margin-top:18px}
