@@ -19,7 +19,7 @@ export default function Campo() {
         <p>EN NUESTRO CAMPO SE ENTRENA DE VERDAD</p>
       </div>
       <div className="campo">
-        <h2>NUESTRO CAMPO<br />DE ENTRENAMIENTO</h2>
+        <h2>NUESTRO CAMPO{' '}<br />DE ENTRENAMIENTO</h2>
         <div>
           <p className="etiqueta">Nuestras Instalaciones</p>
           <p className="campo-lugar"><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
