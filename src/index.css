@@ -5,6 +5,13 @@
 /* Respaldo con el ancho de Bebas: evita saltos mientras carga la fuente */
 @font-face{font-family:"Bebas respaldo";src:local("Arial Bold"),local("Arial");size-adjust:58%;ascent-override:155%;descent-override:52%}
 
+@font-face{font-family:"Archivo";src:url("/fonts/archivo/archivo-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Archivo";src:url("/fonts/archivo/archivo-600.woff2") format("woff2");font-weight:600;font-display:swap}
+/* Títulos: una sola fuente variable, de angosta (62%) a expandida (125%) */
+@font-face{font-family:"Archivo Titulos";src:url("/fonts/archivo/archivo-titulos.woff2") format("woff2");font-weight:900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Respaldo ancho";src:local("Arial Bold"),local("Arial");size-adjust:122%}
+@font-face{font-family:"Respaldo angosto";src:local("Arial Bold"),local("Arial");size-adjust:74%}
+
 :root{
   --black:#0a0a0a;--black-rich:#111111;--black-mid:#1a1a1a;--black-light:#242424;
   --green:#2d7a4f;--green-bright:#3a9e65;--green-dark:#1e5435;
@@ -13,6 +20,8 @@
   --display:"Bebas Neue","Bebas respaldo",sans-serif;
   --cond:"Barlow Condensed",sans-serif;
   --texto:"Barlow",sans-serif;
+  --archivo:"Archivo",Arial,sans-serif;
+  --tit:"Archivo Titulos","Respaldo ancho",sans-serif;
   --g:clamp(30px,6.7vw,96px);      /* margen lateral */
   --rx:calc(var(--g)*.46);         /* centro del rastro dentro del margen */
   --rt:6px;--rh:8px;--ro:18px;     /* grosor, grosor en el hero, objeto */
@@ -20,7 +29,7 @@
   --aire:clamp(84px,9vw,130px);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;scrollbar-color:var(--green) var(--black)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:104px;scrollbar-color:var(--green) var(--black)}
 body{background:var(--black);color:var(--white);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--green);color:var(--white)}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
@@ -37,7 +46,7 @@ main{overflow:clip}
 .saltar{position:fixed;left:8px;top:-80px;z-index:30;background:var(--white);color:var(--black);padding:14px 20px;font-weight:600}
 .saltar:focus{top:8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn);padding:0 28px;white-space:nowrap;border:0;background:var(--green);color:var(--white);font:700 20px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn);padding:0 28px;white-space:nowrap;border:0;background:var(--green);color:var(--white);font:600 17px/1 var(--archivo);text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
 .btn:hover{background:var(--white);color:var(--black)}
 .btn-linea{background:none;box-shadow:inset 0 0 0 2px var(--white)}
 .btn-wa{background:var(--whatsapp);color:var(--black)}
@@ -49,7 +58,8 @@ main{overflow:clip}
 .foto img{filter:saturate(.72) contrast(1.1) brightness(.86)}
 .hero-video{opacity:0;transition:opacity .4s}
 .hero-video.listo{opacity:1}
-.hero-pausa{position:absolute;z-index:4;right:var(--g);bottom:26px;width:48px;height:48px;display:grid;place-items:center;border:0;background:var(--black);color:var(--white);font-size:26px;cursor:pointer}
+.marco-video{position:absolute;inset:0}
+.logo-crema{filter:brightness(0) invert(.965)}
 
 .tramo{position:relative}
 .etiqueta{font-weight:600;font-size:18px;line-height:1.4;color:var(--white-dim)}
@@ -77,8 +87,8 @@ main{overflow:clip}
 .sello strong{font:400 68px/.8 var(--display)}
 
 @media(max-width:960px){
-  :root{--rt:5px;--rh:7px;--ro:14px;--btn:58px}
-  html{scroll-padding-top:84px}
+  :root{--rt:5px;--rh:7px;--ro:14px;--btn:58px;--tit:"Archivo Titulos","Respaldo angosto",sans-serif}
+  html{scroll-padding-top:78px}
   .foto img,.hero-media img,.hero-video{object-position:var(--pos-movil,var(--pos,50% 50%))}
   .cabeza{display:block;padding-bottom:44px}
   .cabeza div{padding:16px 0 0}
@@ -88,7 +98,6 @@ main{overflow:clip}
   .fila-R>.foto{margin:0 var(--g) 0 0}
   .fila .fila-texto{order:0;padding:28px var(--g) 0;gap:16px}
   .fila .btn{align-self:stretch}
-  .hero-pausa{right:14px;bottom:14px}
 }
 @media(max-width:600px){
   .datos{grid-template-columns:1fr;gap:18px}
@@ -96,3 +105,9 @@ main{overflow:clip}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Entre páginas: la foto del servicio crece hasta ser la portada (components/transicion.js) */
+.hero-media{view-transition-name:foto-servicio}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(foto-servicio),::view-transition-new(foto-servicio){height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
