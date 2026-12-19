@@ -1,4 +1,4 @@
-.nav{--g:max(clamp(22px,4.4vw,84px),calc((100vw - 1800px)/2));position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);height:104px;color:var(--white);font-family:var(--archivo);pointer-events:none;transition:color .2s}
+.nav{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);height:104px;color:var(--white);pointer-events:none;transition:color .2s}
 .nav>*{pointer-events:auto}
 /* Con scroll: barra crema. Borde y sombra la separan de las secciones crema. */
 .nav::before{content:"";position:absolute;inset:0;background:var(--white);border-bottom:1px solid rgba(10,10,10,.2);box-shadow:0 6px 22px rgba(10,10,10,.16);translate:0 -130%;transition:translate .3s cubic-bezier(.2,.9,.2,1)}
@@ -8,24 +8,25 @@
 .nav-logo img{display:block;width:100%;height:auto;filter:brightness(0) invert(.965);transition:filter .2s}
 .nav-bajo .nav-logo{transform:translateY(-8px) scale(.735)}
 .nav-bajo .nav-logo img{filter:none}
-.nav-enlaces{position:relative;display:flex;gap:clamp(20px,2.4vw,36px);align-items:center;font:600 16px/1 var(--archivo)}
-.nav-enlaces>a:not(.btn),.nav-servicios>button{display:flex;align-items:center;gap:4px;min-height:44px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.nav-enlaces{display:flex;gap:clamp(20px,2.4vw,36px);align-items:center;font:600 16px/1 var(--archivo)}
+.nav-enlaces>a:not(.btn),.nav-servicios>button{position:relative;display:flex;align-items:center;gap:4px;min-height:44px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
 .nav-enlaces>a:not(.btn):hover,.nav-servicios>button:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px;text-decoration-color:var(--green-bright)}
 .nav-servicios svg{font-size:22px;transition:transform .2s}
 .nav-servicios [aria-expanded=true] svg{transform:rotate(180deg)}
 .nav-enlaces>a.nav-tel:not(.btn){font-size:20px}
-.nav-enlaces .btn{min-height:50px;padding:0 24px}
+.nav-enlaces .btn{position:relative;min-height:50px;padding:0 24px}
 .nav-bajo .btn:hover{background:var(--black);color:var(--white)}
 .nav-bajo :focus-visible{outline-color:var(--black)}
-.nav-servicios{position:relative}
-.nav-lista{position:absolute;top:calc(100% + 18px);left:-24px;width:330px;background:var(--black);color:var(--white);border-top:6px solid var(--green-bright);padding:18px 0 8px}
-.nav-lista p{font:400 15px/1.3 var(--archivo);color:var(--white-dim);padding:0 24px 8px}
-.nav-lista a{display:block;padding:13px 24px;text-decoration:none}
-.nav-lista strong{display:block;font:900 24px/1.05 var(--tit);font-stretch:112%;letter-spacing:-.025em;text-transform:uppercase}
-.nav-lista span{font:400 15px/1.4 var(--archivo);color:var(--white-dim)}
-.nav-lista a:hover,.nav-lista a:focus-visible{background:var(--green)}
-.nav-lista a:focus-visible{outline-color:var(--white);outline-offset:-3px}
-.nav-lista a:hover span,.nav-lista a:focus-visible span{color:var(--white)}
+/* Servicios: panel a todo el ancho, una foto por disciplina */
+.nav-lista{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:minmax(120px,.42fr) repeat(3,1fr);gap:clamp(16px,1.8vw,32px);padding:34px var(--g) 38px;background:var(--white);color:var(--black);border-bottom:10px solid var(--green-bright);box-shadow:0 30px 50px rgba(10,10,10,.4);transition:clip-path .34s cubic-bezier(.16,1,.3,1);clip-path:inset(0 0 -90px)}
+@starting-style{.nav-lista{clip-path:inset(0 0 100%)}}
+.nav-lista[hidden]{display:none}
+.nav-lista p{font-size:16px;line-height:1.3;color:#454541}
+.nav-lista a{text-decoration:none}
+.nav-lista .foto{display:block;aspect-ratio:16/10;max-height:38svh;width:100%}
+.nav-lista strong{display:block;margin-top:18px;font:900 clamp(24px,2.35vw,42px)/1 var(--tit);font-stretch:118%;letter-spacing:-.03em;text-transform:uppercase}
+.nav-desc{display:block;margin-top:8px;font-weight:400;line-height:1.35;color:#454541}
+.nav-lista a:hover strong,.nav-lista a:focus-visible strong{color:var(--green)}
 .nav-hamburguesa{display:none;place-items:center;width:52px;height:52px;background:none;color:inherit;border:0;font-size:24px;cursor:pointer}
 
 .menu{border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--black);color:var(--white);padding:13px var(--g) 32px;overflow-y:auto}
@@ -35,7 +36,8 @@
 .menu-cabeza strong{display:block;font:900 20px/1 var(--tit);font-stretch:112%;letter-spacing:-.02em;color:var(--white)}
 .menu nav{margin-top:32px}
 .menu nav p{color:var(--white-dim);margin-bottom:8px}
-.menu nav a{display:block;font:900 clamp(34px,10.4vw,60px)/1 var(--tit);font-stretch:85%;letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;padding:9px 0}
+.menu nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;font:900 clamp(29px,8.8vw,56px)/1 var(--tit);font-stretch:85%;letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;padding:9px 0}
+.menu .foto{flex:none;width:96px;aspect-ratio:3/2}
 .menu nav a:active{color:var(--green-bright)}
 .menu hr{border:0;height:6px;background:var(--green-bright);margin:20px 0 14px calc(var(--g)*-1);width:calc(100% + var(--g))}
 

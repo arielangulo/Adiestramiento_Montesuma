@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { MdExpandMore } from 'react-icons/md'
+import Foto from './Foto'
+import { irConFoto } from './transicion'
 import { TELEFONO, TEL_HREF } from '../data/contacto'
 import './Navbar.css'
 
 const servicios = [
-  { label: 'Rastreo', href: '/rastreo', desc: 'Tracking & búsqueda' },
-  { label: 'Protección', href: '/proteccion', desc: 'Guardia y trabajo de mordida' },
-  { label: 'Obediencia', href: '/obediencia', desc: 'Control y comunicación' },
+  { label: 'Rastreo', href: '/rastreo', desc: 'Tracking & búsqueda', foto: { n: 'dog-tracking', pos: '66% 60%' } },
+  { label: 'Protección', href: '/proteccion', desc: 'Guardia y trabajo de mordida', foto: { n: 'dog-proteccion', pos: '50% 45%' } },
+  { label: 'Obediencia', href: '/obediencia', desc: 'Control y comunicación', foto: { n: 'obediencia-blanco-heel', pos: '50% 8%' } },
 ]
 
 const secciones = [
@@ -23,6 +25,7 @@ export default function Navbar() {
   const boton = useRef(null)
   const menu = useRef(null)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const alBajar = () => setBajo(window.scrollY > 60)
@@ -52,7 +55,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className={bajo ? 'nav nav-bajo' : 'nav'}>
+    <header className={bajo || abierto ? 'nav nav-bajo' : 'nav'}>
       <Link to="/" className="nav-logo" onClick={alInicio}>
         <img src="/img/logo-264.webp" alt="Adiestramiento Montesuma, inicio" width="264" height="261" />
       </Link>
@@ -65,8 +68,9 @@ export default function Navbar() {
           <div className="nav-lista" id="nav-lista" hidden={!abierto}>
             <p>Nuestros Servicios</p>
             {servicios.map((s) => (
-              <Link key={s.href} to={s.href} onClick={cerrar}>
-                <strong>{s.label}</strong> <span>{s.desc}</span>
+              <Link key={s.href} to={s.href} className="con-foto" onClick={(ev) => { if (!irConFoto(ev, navigate, s.href, ev.currentTarget.querySelector('.foto'), cerrar)) cerrar() }}>
+                <span className="foto"><Foto {...s.foto} alt="" sizes="30vw" /></span>
+                <strong>{s.label}</strong> <span className="nav-desc">{s.desc}</span>
               </Link>
             ))}
           </div>
@@ -87,7 +91,9 @@ export default function Navbar() {
         </div>
         <nav aria-label="Menú móvil">
           <p>Servicios de Entrenamiento</p>
-          {servicios.map((s) => <Link key={s.href} to={s.href} onClick={cerrar}>{s.label}</Link>)}
+          {servicios.map((s) => (
+            <Link key={s.href} to={s.href} onClick={cerrar}>{s.label} <span className="foto"><Foto {...s.foto} alt="" sizes="110px" /></span></Link>
+          ))}
           <hr />
           {secciones.map(([t, href]) => <Link key={href} to={href} onClick={cerrar}>{t}</Link>)}
           <Link to="/#contacto" onClick={cerrar}>Contáctenos</Link>
