@@ -17,13 +17,13 @@ export default function Campo() {
       <div className="panorama tramo">
         <Rastro lado="R" />
         <div className="panorama-escena">
-          <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" sizes="(max-width: 960px) 280vh, 160vw" />
+          <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" sizes="(max-width: 960px) 1000px, 100vw" />
           <p>EN NUESTRO CAMPO SE ENTRENA DE VERDAD</p>
         </div>
       </div>
       <div className="campo tramo">
         <Rastro lado="R" />
-        <Titulo lineas={['NUESTRO CAMPO', 'DE ENTRENAMIENTO']} e={13.47} em={[6.04, 7.06]} wm={62} />
+        <Titulo lineas={['NUESTRO CAMPO', 'DE ENTRENAMIENTO']} e={13.47} em={[6.04, 7.06]} wm={62} parte={0.72} />
         <div className="campo-texto">
           <p className="etiqueta">Nuestras Instalaciones</p>
           <p className="campo-lugar"><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
