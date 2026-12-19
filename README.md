@@ -8,73 +8,69 @@ Official website for **Adiestramiento Montesuma**, a Costa Rican company special
 
 ## Overview
 
-Adiestramiento Montesuma is a custom-designed corporate website built to strengthen the company's digital presence while reflecting the discipline, professionalism, and excellence of its training programs.
+Corporate website built to strengthen the company's digital presence and bring in enquiries by WhatsApp and phone, while reflecting the discipline of its training programs.
 
-The project combines a modern user experience, responsive layouts, immersive media, and reusable React components to create a fast and engaging website that showcases the company's services, facilities, and expertise.
+Every route is prerendered to static HTML at build time and hydrated by React in the browser, so each service page has its own title, description and canonical URL.
 
 ---
 
 ## Tech Stack
 
-- React 18
-- Vite
-- React Router v6
+- React 19
+- Vite 8
+- React Router 7
 - React Icons
-- CSS3 (Custom Styling)
+- CSS3 (custom styling)
 - Vercel
+
+---
+
+## Commands
+
+```bash
+npm install
+npm run dev      # development server
+npm run build    # client build + prerender of every route into dist/
+npm run lint
+```
+
+`npm run build` runs three steps: the client bundle, a server bundle in `build/ssr`, and `scripts/prerender.mjs`, which writes one HTML file per route plus `404.html` and `sitemap.xml`.
 
 ---
 
 ## Key Features
 
-- Modern responsive interface
-- Full-screen hero with Ken Burns animation
-- Animated desktop navigation and mobile drawer
-- Dedicated service pages for:
-  - Tracking
-  - Protection
-  - Obedience
-- Reusable page layout architecture
-- Video hero backgrounds
-- Facility gallery and panoramic training field section
-- Embedded Google Maps
-- WhatsApp integration with service-specific messages
-- Facebook integration
-- Smooth scrolling navigation
-- Performance-focused SPA architecture
+- Real routes for each service: `/rastreo`, `/proteccion`, `/obediencia` (old `/#/…` links are redirected)
+- "El rastro": a green line that draws itself as the page scrolls and ends at the WhatsApp button, built with CSS scroll-driven animations
+- Fixed WhatsApp and phone bar on mobile
+- Responsive AVIF/WebP images and short hero videos that load after the page, with a pause button
+- WhatsApp messages specific to each page
+- `prefers-reduced-motion` respected throughout
 
 ---
 
 ## Project Structure
 
 ```text
+originales/images/   Source photos and videos (not deployed)
+public/img, video    Optimized files served by the site
+scripts/prerender.mjs
 src/
-├── components/
-│   ├── Navbar
-│   └── ServicePageLayout
-│
-├── pages/
-│   ├── Home
-│   ├── Tracking
-│   ├── Protection
-│   └── Obedience
-│
-├── sections/
-│   ├── Hero
-│   ├── Services
-│   ├── Boarding
-│   ├── Team
-│   ├── Training Field
-│   └── Contact
-│
-└── index.css
+├── components/      Navbar, Hero, HeroVideo, Foto, Rastro, BarraMovil, Footer, ServicePageLayout
+├── data/            Contact details, SEO metadata, image sizes
+├── pages/           Home, Rastreo, Proteccion, Obediencia, NoEncontrada
+├── sections/        Portada, Servicios, Hoteleria, Equipo, Campo, Contacto
+├── entry-server.jsx
+└── main.jsx
 ```
+
+Page titles and descriptions live in `src/data/seo.js`; phone, location and links in `src/data/contacto.js`.
 
 ---
 
 ## Design
 
-The visual identity follows a premium dark aesthetic inspired by the brand, combining strong typography, immersive imagery, and subtle animations to deliver a professional experience across all devices.
+Black background, full-color photography and very large condensed type.
 
 ### Color Palette
 
@@ -89,19 +85,6 @@ The visual identity follows a premium dark aesthetic inspired by the brand, comb
 - **Bebas Neue** — Display headings
 - **Barlow Condensed** — Section headings
 - **Barlow** — Body text
-
----
-
-## Technical Highlights
-
-- Component-based architecture
-- Reusable layouts
-- Responsive-first development
-- Custom CSS animations
-- Video and image optimization
-- SPA navigation with React Router
-- Clean and maintainable codebase
-- Production-ready deployment
 
 ---
 
