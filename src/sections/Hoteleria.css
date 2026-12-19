@@ -1,8 +1,52 @@
-.hotel h2{font-size:clamp(60px,7.6vw,118px)}
-.hotel .fila-texto{padding-block:var(--aire)}
-.hotel-fotos{position:relative;display:grid;grid-template:1.7fr 1fr/1fr 1fr;gap:14px}
-.hotel-fotos .foto:first-child{grid-column:1/-1}
+/* Base: fotos en cuadrícula y texto debajo. La escena fija se activa con scroll-driven. */
+.hotel-escena{position:relative;display:grid;grid-template:1.6fr 1fr/repeat(3,1fr);gap:12px;height:min(100svh,900px)}
+.hotel-foto-1{grid-column:1/-1}
+.hotel-sello{position:absolute;z-index:3;right:var(--g);top:calc(var(--arriba) + 28px);display:flex;gap:14px;align-items:center;font-weight:600;font-size:19px;line-height:1.15;background:var(--green);padding:16px 20px}
+.hotel-sello strong{font:900 clamp(52px,6vw,96px)/.8 var(--tit);font-stretch:112%;letter-spacing:-.04em}
+.hotel-pasos{position:relative;z-index:2;padding:72px var(--g) var(--aire);display:grid;gap:56px}
+.hotel-intro-texto{display:grid;grid-template-columns:auto minmax(0,46ch) minmax(0,26ch);justify-content:space-between;gap:20px 48px;margin-top:30px;align-items:start}
+.hotel h3{--ws:85%;font-size:min(5.5vw,100px)}
+.hotel-paso p{font-size:clamp(17px,1.4vw,21px);max-width:38ch;margin-top:20px}
+.inicio .hotel-foto::before{display:none}
+@keyframes foto-sube{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (timeline-scope:none){
+    .hotel{timeline-scope:--h1,--h3,--h4;scroll-margin-top:calc(var(--arriba)*-1)}
+    .hotel-escena{display:block;position:sticky;top:0;height:var(--escena);min-height:560px;overflow:clip}
+    .hotel-escena .hotel-foto{position:absolute;inset:0}
+    .inicio .hotel-foto:hover img{scale:1}
+    .hotel-foto-1::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.6),transparent 55%),linear-gradient(0deg,rgba(10,10,10,.88) 8%,transparent 60%)}
+    .hotel-foto-1 img{object-position:50% 100%}
+    /* La foto nueva sube junto con su texto, para no quedar nunca detrás del anterior.
+       Pasos: texto sobre negro, la foto entera a la derecha */
+    .hotel-escena .hotel-foto:not(.hotel-foto-1){background:var(--black)}
+    .hotel-foto:not(.hotel-foto-1) img{left:auto;right:0;width:52%}
+    .hotel-pasos{margin-top:calc(var(--escena)*-1);display:block;padding:0 var(--g) 56px}
+    .hotel-intro{min-height:var(--escena);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:40px}
+    .hotel-paso{min-height:78svh;display:flex;flex-direction:column;justify-content:center;max-width:calc(48% - var(--g)*.5)}
+    .hotel-paso-1{view-timeline:--h1 block}
+    .hotel-paso-3{view-timeline:--h3 block}
+    .hotel-paso-4{view-timeline:--h4 block;min-height:70svh}
+    .hotel-foto-2,.hotel-foto-3,.hotel-foto-4{animation:foto-sube linear both;animation-range:cover 0svh cover 100svh}
+    .hotel-foto-2{animation-timeline:--h1}
+    .hotel-foto-3{animation-timeline:--h3}
+    .hotel-foto-4{animation-timeline:--h4}
+  }
+}
 @media(max-width:960px){
-  .hotel-fotos{order:-1;height:clamp(440px,90vw,760px);margin-left:var(--g);gap:10px}
-  .hotel .fila-texto{padding-top:36px}
+  .hotel-intro-texto{grid-template-columns:1fr;gap:12px;margin-top:18px}
+  .hotel h3{--ws:80%;font-size:min(13.4vw,90px)}
+  .hotel-sello{top:calc(var(--arriba) + 16px);padding:12px 14px;font-size:16px;gap:10px}
+}
+@media(max-width:960px) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (timeline-scope:none){
+    .hotel-escena .hotel-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.92) 12%,rgba(10,10,10,.5) 48%,transparent 72%)}
+    .hotel-foto:not(.hotel-foto-1) img{width:100%}
+    .hotel-foto-1 img{object-position:var(--pos-movil)}
+    .hotel-intro{padding-bottom:24px}
+    .hotel-paso{max-width:none;justify-content:flex-end;min-height:88svh}
+    .hotel-pasos{padding-bottom:36px}
+    .hotel-acciones{margin-top:36px}
+  }
 }

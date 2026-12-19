@@ -1,0 +1,64 @@
+/* Lenguaje de la portada. Cuando pase a las páginas de servicio, estos valores van a :root. */
+.inicio{
+  --sb:0px;
+  --g:max(clamp(22px,4.4vw,84px),calc((100vw - 1800px)/2));
+  --ancho:calc(100vw - 2*var(--g) - var(--sb));
+  --rx:calc(var(--g)*.44);--rt:10px;--ro:24px;--btn:60px;
+  --aire:clamp(96px,11vw,176px);
+  --arriba:104px;                  /* alto de la barra */
+  --escena:100svh;                 /* alto visible de las escenas fijas */
+  --dim:rgba(245,245,240,.74);--raya:rgba(245,245,240,.32);
+  font:400 17px/1.55 var(--archivo);
+}
+@media(hover:hover) and (pointer:fine){.inicio{--sb:16px}}
+.crema{background:var(--white);color:var(--black);--dim:#454541;--raya:var(--black);--objeto:var(--black)}
+
+/* Títulos que llenan el ancho */
+.t{font-family:var(--tit);font-weight:900;font-stretch:125%;line-height:.89;text-transform:uppercase;text-wrap:nowrap;position:relative;z-index:2}
+.t-linea{display:block;letter-spacing:-.03em;font-size:calc(var(--ancho)*var(--parte,1)/var(--e))}
+.t-trozo{clip-path:inset(-.14em -1em -.06em -1em)}
+.t-trozo>span{display:inline-block}
+
+.inicio h3:not(.t){font-family:var(--tit);font-weight:900;font-stretch:var(--ws,112%);letter-spacing:-.025em;text-transform:uppercase;line-height:.94}
+.inicio .etiqueta{font-size:16px;color:var(--dim)}
+.inicio .grande{font-size:clamp(22px,2.3vw,36px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:24ch}
+.inicio .fuerte{font-size:clamp(20px,1.6vw,25px);line-height:1.25;letter-spacing:-.01em}
+.num{font:900 clamp(130px,21vw,360px)/.74 var(--tit);font-stretch:125%;letter-spacing:-.06em;color:var(--green);pointer-events:none}
+.crema .btn:hover,.crema .btn:focus-visible{background:var(--black);color:var(--white)}
+.crema :focus-visible{outline-color:var(--black)}
+
+/* Fotos: las destapa el rastro y responden secas al pasar el mouse */
+.inicio .foto img,.servicio-foto img,.servicio-foto video{filter:contrast(1.05) saturate(.92)}
+.inicio .descubre{background:none}
+.servicio-foto{overflow:clip}
+.servicio-foto img,.servicio-foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.inicio .foto::before,.servicio-foto::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 10px var(--green-bright);opacity:0;pointer-events:none}
+@media(hover:hover){
+  .inicio .foto img,.servicio-foto img,.servicio-foto video{transition:scale .22s cubic-bezier(.2,.9,.2,1)}
+  .inicio .foto:hover img,.servicio:hover .servicio-foto :is(img,video){scale:1.04}
+  .inicio .foto:hover::before,.servicio:hover .servicio-foto::before{opacity:1}
+}
+
+@keyframes sube{from{transform:translateY(106%)}}
+@keyframes destapa{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes borde{from{left:0;opacity:0}2%,98%{opacity:1}to{left:100%;opacity:0}}
+
+@media(prefers-reduced-motion:no-preference){
+  .t-carga .t-trozo>span{animation:sube .75s calc(var(--i)*90ms) cubic-bezier(.16,1,.3,1) both}
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+    .t:not(.t-carga) .t-linea{view-timeline:--linea block}
+    .t:not(.t-carga) .t-trozo>span{animation:sube linear both;animation-timeline:--linea;animation-range:cover 4% cover 24%}
+    .descubre{view-timeline:--foto block}
+    .descubre>:is(picture,.marco-video){position:absolute;inset:0;animation:destapa linear both;animation-timeline:--foto;animation-range:cover 8% cover 42%}
+    .descubre::after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:12px;margin-left:-6px;background:var(--green-bright);animation:borde linear both;animation-timeline:--foto;animation-range:cover 8% cover 42%}
+  }
+}
+
+@media(max-width:960px){
+  .inicio{--rx:calc(var(--g)*.46);--rt:6px;--ro:16px;--btn:58px;--arriba:78px;--escena:calc(100svh - var(--barra));--aire:96px;font-size:17px}
+  .t{line-height:.92}
+  .t-linea{font-size:calc(var(--ancho)/var(--em));font-stretch:var(--wm,85%)}
+  .t-trozo{display:block}
+  .num{font-size:34vw}
+  .servicio-foto img,.servicio-foto video{object-position:var(--pos-movil,var(--pos,50% 50%))}
+}

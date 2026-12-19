@@ -1,12 +1,23 @@
-.persona{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:0 var(--g);margin-bottom:56px}
-.persona:nth-of-type(odd){grid-template-columns:7fr 5fr}
-.persona:nth-of-type(odd) .foto{order:2}
-.persona .foto{aspect-ratio:5/6;max-height:600px}
-.persona .etiqueta{margin-top:6px}
-.persona-bio{max-width:58ch;margin-top:18px;font-size:18px}
-.cita{padding:calc(var(--aire)*.7) var(--g) var(--aire);font-size:clamp(44px,7.2vw,112px);line-height:.95}
-.cita strong{display:block;font-weight:400;color:var(--green-bright)}
+.equipo{padding:var(--aire) var(--g)}
+.equipo-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-top:32px}
+.equipo .grande{max-width:none}
+.persona{--parte:.52;display:grid;gap:clamp(32px,4.4vw,80px);align-items:end}
+.persona .etiqueta{margin-top:16px}
+.persona-bio{max-width:52ch;margin-top:14px;font-size:18px}
+.persona-john{grid-template-columns:36% minmax(0,1fr);margin-top:clamp(64px,8vw,130px)}
+.persona-john .foto{aspect-ratio:515/600}
+.persona-steven{grid-template-columns:minmax(0,1fr) 46%;margin-top:clamp(56px,6vw,100px)}
+.persona-steven .foto{order:2;aspect-ratio:960/1000;margin-right:calc(var(--g)*-1)}
+
+.cita{background:var(--green);--rastro:var(--white);--objeto:var(--black);padding:calc(var(--aire)*.8) var(--g)}
+.cita-cierre{color:var(--black)}
+
 @media(max-width:960px){
-  .persona,.persona:nth-of-type(odd){display:block}
-  .persona .foto{aspect-ratio:auto;height:clamp(380px,70vw,560px);margin-bottom:22px}
+  .equipo-sub{display:grid;margin-top:20px;gap:10px}
+  .persona{display:block;margin-top:64px}
+  .persona-john .foto{margin-right:18vw}
+  .persona-steven .foto{margin-left:14vw}
+  .persona .t{margin-top:22px}
+  .persona-bio{font-size:17px}
+  .cita{padding-block:96px 100px}
 }

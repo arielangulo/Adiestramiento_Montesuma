@@ -1,11 +1,59 @@
-.servicio li{padding:11px 0;border-top:1px solid rgba(245,245,240,.18);font-weight:600}
-.servicio .btn{margin-top:4px}
-.resultados{padding:var(--aire) var(--g);display:grid;gap:56px}
-.resultados-fotos{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:14px}
-.resultados-fotos .foto{height:clamp(320px,39vw,600px)}
-@media(max-width:600px){
-  .resultados{gap:28px}
-  .resultados-fotos{grid-template-columns:1fr 1fr}
-  .resultados-fotos .foto{height:250px}
-  .resultados-fotos .foto:first-child{grid-column:1/-1;height:230px}
+.servicios-cabeza{padding:var(--aire) var(--g)}
+.servicios-cabeza>div{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px}
+.servicio-texto{position:relative;z-index:2;display:grid;gap:16px;align-content:start;max-width:44ch}
+.servicio-lista{position:relative;z-index:2}
+.servicio li{padding:13px 0 12px;border-top:3px solid var(--raya);font:900 clamp(18px,1.75vw,29px)/1 var(--tit);font-stretch:108%;letter-spacing:-.02em;text-transform:uppercase}
+.servicio .btn{margin-top:20px}
+.servicio .num{position:absolute;z-index:2}
+
+/* 01: a sangre; el texto sobre el zacate y el nombre pisando el suelo */
+.servicio-1{display:grid;grid-template-columns:minmax(0,25%) minmax(0,28%) 1fr;grid-template-rows:auto 1fr auto;gap:28px clamp(28px,2.8vw,50px);min-height:min(100svh,1080px);padding:calc(var(--arriba) + 28px) var(--g) 30px;--raya:rgba(245,245,240,.6)}
+.servicio-1 .servicio-foto{position:absolute;inset:0}
+.servicio-1 picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.8),rgba(10,10,10,.5) 45%,transparent 66%),linear-gradient(0deg,rgba(10,10,10,.6),transparent 40%)}
+.servicio-1 li{padding:11px 0 10px;font-size:min(1.45vw,24px);font-stretch:100%}
+.servicio-1 h3{grid-area:3/1/4/4}
+.servicio-1 .num{position:relative;grid-area:1/1/2/4;font-size:min(19vw,26svh,320px);margin-left:-.04em;color:var(--white)}
+
+/* 02: sobre crema, la foto muerde el nombre */
+.servicio-2{--fs:calc(var(--ancho)/8.55);--corte:calc(var(--arriba) + 30px + var(--fs)*.62);padding:calc(var(--arriba) + 30px) var(--g) 84px;min-height:min(108svh,1180px);display:flex;flex-direction:column}
+.servicio-2 .servicio-foto{position:absolute;right:0;top:var(--corte);bottom:0;width:58%}
+.servicio-2 .servicio-texto,.servicio-2 .servicio-lista{width:31%}
+.servicio-2 .servicio-texto{margin-top:auto;padding-top:64px}
+.servicio-2 .servicio-lista{margin-top:28px}
+.servicio-2 .num{right:calc(var(--g)*1.1);bottom:.02em}
+.servicio-2 li{font-size:clamp(17px,1.55vw,26px)}
+
+/* 03: video a sangre arriba, el nombre lo cierra */
+.servicio-3{padding-bottom:var(--aire);display:grid;grid-template-columns:5fr 7fr;gap:0 clamp(40px,6vw,110px)}
+.servicio-3 .servicio-foto{position:relative;grid-column:1/-1;height:min(54vw,92svh)}
+.servicio-3 .marco-video::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--black) 2%,transparent 45%),linear-gradient(90deg,rgba(10,10,10,.45),transparent 40%)}
+.servicio-3 h3{grid-column:1/-1;margin:-.62em var(--g) 44px}
+.servicio-3 .num{left:var(--g);top:calc(var(--arriba) + 30px);color:var(--white)}
+.servicio-3 .servicio-texto{padding-left:var(--g);font-size:20px}
+.servicio-3 .servicio-lista{padding-right:var(--g)}
+
+@media(max-width:960px){
+  .servicios-cabeza{padding-block:104px 72px}
+  .servicios-cabeza>div{display:grid;gap:14px;margin-top:24px}
+  .servicio-1,.servicio-2,.servicio-3{display:block;min-height:0;padding:0 var(--g) 84px}
+  .servicio .servicio-foto{position:relative;inset:auto;width:auto;margin:0 calc(var(--g)*-1)}
+  .servicio .servicio-texto,.servicio .servicio-lista{width:auto;max-width:none;padding:0;font-size:17px}
+  .servicio .servicio-texto{margin-top:24px}
+  .servicio .servicio-lista{margin-top:26px}
+  .servicio-1 li,.servicio-2 li,.servicio-3 li{padding:13px 0 12px;font-size:21px;font-stretch:92%}
+  .servicio .btn{width:100%;margin-top:14px}
+  .servicio-1 .servicio-foto{height:min(128vw,66svh)}
+  .servicio-1 picture::after{background:linear-gradient(0deg,var(--black) 1%,transparent 42%),linear-gradient(180deg,rgba(10,10,10,.4),transparent 40%)}
+  .servicio-1 h3{margin-top:calc(var(--ancho)/5.16*-.74)}
+  .servicio-1 .num{position:absolute;font-size:34vw;margin:0;left:calc(var(--g) - 4px);top:calc(var(--arriba) + 20px)}
+  .servicio-2{--fm:calc(var(--ancho)/6.09);display:flex;padding-top:84px}
+  .servicio-2 h3{order:-1}
+  .servicio .servicio-foto{z-index:1}
+  .servicio-2 .servicio-foto{height:92vw;margin-top:calc(var(--fm)*-.2)}
+  .servicio-2 .num{top:calc(84px + var(--fm)*1.7 + 92vw - 18vw);bottom:auto;right:18px}
+  .servicio-2 .servicio-texto{margin-top:26px}
+  .servicio-2 .fuerte{padding-right:46vw}
+  .servicio-3 .servicio-foto{height:96vw}
+  .servicio-3 h3{margin:calc(var(--ancho)/5.76*-.66) 0 0}
+  .servicio-3 .num{left:calc(var(--g) - 4px);top:calc(var(--arriba) + 10px)}
 }

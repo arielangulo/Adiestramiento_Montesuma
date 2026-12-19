@@ -1,6 +1,7 @@
 import { MdLocationOn } from 'react-icons/md'
 import Foto from '../components/Foto'
 import Rastro from '../components/Rastro'
+import Titulo from '../components/Titulo'
 import './Campo.css'
 
 const features = [
@@ -12,29 +13,32 @@ const features = [
 
 export default function Campo() {
   return (
-    <section className="tramo" id="campo">
-      <Rastro gira />
-      <div className="foto panorama">
-        <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" />
-        <p>EN NUESTRO CAMPO SE ENTRENA DE VERDAD</p>
+    <section id="campo">
+      <div className="panorama tramo">
+        <Rastro lado="R" />
+        <div className="panorama-escena">
+          <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" sizes="(max-width: 960px) 280vh, 160vw" />
+          <p>EN NUESTRO CAMPO SE ENTRENA DE VERDAD</p>
+        </div>
       </div>
-      <div className="campo">
-        <h2>NUESTRO CAMPO{' '}<br />DE ENTRENAMIENTO</h2>
-        <div>
+      <div className="campo tramo">
+        <Rastro lado="R" />
+        <Titulo lineas={[['NUESTRO', 'CAMPO'], ['DE', 'ENTRENAMIENTO']]} e={13.47} em={7.23} wm={75} />
+        <div className="campo-texto">
           <p className="etiqueta">Nuestras Instalaciones</p>
           <p className="campo-lugar"><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
-          <p className="tenue">
+          <p>
             Ubicados en Cartago, contamos con instalaciones diseñadas específicamente
             para el adiestramiento canino profesional. El espacio, el equipamiento y el
             terreno están pensados para trabajar — no para aparentar.
           </p>
-          <p className="tenue">
+          <p>
             Más de 30 años de experiencia respaldan cada decisión de diseño del campo.
             Desde los conos de rastreo hasta la zona de protección, todo tiene un propósito
             técnico. Aquí los perros aprenden a trabajar en condiciones reales.
           </p>
         </div>
-        <div className="datos">
+        <div className="campo-filas">
           {features.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}
         </div>
       </div>

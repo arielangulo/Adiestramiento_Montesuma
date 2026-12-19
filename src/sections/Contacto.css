@@ -1,22 +1,28 @@
-.contacto{background:var(--green-dark);display:grid;grid-template-columns:7fr 5fr}
-.contacto .etiqueta{color:rgba(245,245,240,.85)}
-.contacto-arriba{padding:var(--aire) 0 30px var(--g)}
-.contacto-arriba h2{margin:10px 0 24px}
-.contacto-sub{font-size:21px;line-height:1.5;max-width:46ch;margin-bottom:30px}
-.contacto-tel{display:inline-block;font:400 clamp(64px,6.4vw,92px)/1 var(--display);text-decoration:none;margin-top:4px}
-.contacto-tel:hover{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
-.contacto-fin{padding:0 0 var(--aire) var(--g)}
-.contacto-fin p{margin-top:18px}
-.contacto-datos{display:grid;gap:30px;align-content:center;padding:var(--aire) var(--g) var(--aire) clamp(24px,4vw,64px)}
-.contacto-datos h3{font-size:44px;margin-bottom:12px}
-.contacto-datos .fuerte{font-size:21px}
-.contacto-datos .fuerte+p:not(.fuerte){margin-top:6px}
+.contacto{background:var(--green-dark);--dim:rgba(245,245,240,.86)}
+.contacto-arriba{padding:var(--aire) var(--g) 48px}
+.contacto-arriba>.etiqueta{margin-bottom:18px;font-size:18px}
+.contacto-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px;margin-top:44px}
+.contacto-sub .grande{max-width:30ch}
+.contacto-tel{flex:none}
+.contacto-tel a{display:inline-block;font:900 clamp(38px,3.7vw,60px)/1.1 var(--tit);font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
+.contacto-tel a:hover{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
+.contacto-accion{padding:0 var(--g) var(--aire)}
+.contacto .btn-wa{padding-inline:38px}
+.contacto-nota{margin-top:18px}
+.contacto-datos{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px clamp(28px,3.4vw,60px);margin:0 var(--g);padding:40px 0 72px;border-top:4px solid var(--white)}
+.contacto-datos h3{font-size:clamp(34px,3.3vw,54px);margin-bottom:16px}
+.contacto-datos .etiqueta{margin-bottom:8px}
+.contacto-datos .fuerte{font-size:20px}
+.contacto-datos .fuerte+p:not(.fuerte){margin-top:8px;max-width:42ch}
 .contacto-datos a{display:inline-block;padding:8px 0;font-weight:600;text-underline-offset:4px}
+.contacto-mapa{display:block;width:100%;height:clamp(340px,50svh,520px);border:0;filter:invert(92%) hue-rotate(180deg) brightness(.85) contrast(1.05) saturate(.85)}
 @media(max-width:960px){
-  .contacto{display:block}
-  .contacto-arriba{padding-right:var(--g)}
-  .contacto-arriba h2{font-size:min(14.4vw,100px)}
-  .contacto-tel{font-size:clamp(64px,19vw,92px)}
-  .contacto-fin{padding:0 var(--g) 48px}
-  .contacto-datos{padding:0 var(--g) 72px}
+  .contacto-arriba{padding-bottom:32px}
+  .contacto-sub{display:grid;margin-top:26px;gap:26px}
+  .contacto-tel a{font-size:44px;font-stretch:100%}
+  .contacto-accion{padding-bottom:64px}
+  .contacto .btn{width:100%;max-width:520px;padding-inline:12px}
+  .contacto-datos{grid-template-columns:1fr 1fr;padding-bottom:56px}
+  .contacto-datos>:is(:first-child,:last-child){grid-column:1/-1}
+  .contacto-datos h3{--ws:92%;font-size:min(11vw,60px)}
 }

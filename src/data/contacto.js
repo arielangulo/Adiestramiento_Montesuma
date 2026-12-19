@@ -4,6 +4,7 @@ export const TELEFONO = '8845-5565'
 export const TEL_HREF = 'tel:+50688455565'
 export const FACEBOOK = 'https://www.facebook.com/criadero.montesuma/'
 export const MAPA = "https://www.google.com/maps/place/9%C2%B054'09.9%22N+83%C2%B056'12.3%22W/@9.9027582,-83.9393234,17z"
+export const MAPA_EMBEBIDO = 'https://maps.google.com/maps?q=9.9027582,-83.9367485&z=16&output=embed&hl=es&disableDefaultUI=1'
 
 // Cada botón conserva el mensaje que ya tenía el sitio
 export const WHATSAPP = {

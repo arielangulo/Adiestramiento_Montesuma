@@ -43,7 +43,7 @@ npm run lint
 - Real routes for each service: `/rastreo`, `/proteccion`, `/obediencia` (old `/#/…` links are redirected)
 - "El rastro": a green line that draws itself as the page scrolls and ends at the WhatsApp button, built with CSS scroll-driven animations
 - Fixed WhatsApp and phone bar on mobile
-- Responsive AVIF/WebP images and short hero videos that load after the page, with a pause button
+- Responsive AVIF/WebP images and clips under 5 seconds that load after the page, play once and pause off screen
 - WhatsApp messages specific to each page
 - `prefers-reduced-motion` respected throughout
 
@@ -82,9 +82,10 @@ Black background, full-color photography and very large condensed type.
 
 ### Typography
 
-- **Bebas Neue** — Display headings
-- **Barlow Condensed** — Section headings
-- **Barlow** — Body text
+- **Archivo** (variable width, 62–125%) — Home page titles, text, navigation and buttons
+- **Bebas Neue** — Display headings on the service pages
+- **Barlow Condensed** — Section headings on the service pages
+- **Barlow** — Body text on the service pages
 
 ---
 
