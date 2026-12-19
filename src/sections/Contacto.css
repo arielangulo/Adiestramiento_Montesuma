@@ -22,7 +22,8 @@
   .contacto-tel a{font-size:44px;font-stretch:100%}
   .contacto-accion{padding-bottom:64px}
   .contacto .btn{width:100%;max-width:520px;padding-inline:12px}
-  .contacto-datos{grid-template-columns:1fr 1fr;padding-bottom:56px}
+  .contacto-datos{grid-template-columns:auto 1fr;padding-bottom:56px}
+  .contacto-datos .fuerte{font-size:18px}
   .contacto-datos>:is(:first-child,:last-child){grid-column:1/-1}
   .contacto-datos h3{--ws:92%;font-size:min(11vw,60px)}
 }

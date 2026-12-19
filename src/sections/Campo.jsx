@@ -23,7 +23,7 @@ export default function Campo() {
       </div>
       <div className="campo tramo">
         <Rastro lado="R" />
-        <Titulo lineas={[['NUESTRO', 'CAMPO'], ['DE', 'ENTRENAMIENTO']]} e={13.47} em={7.23} wm={75} />
+        <Titulo lineas={['NUESTRO CAMPO', 'DE ENTRENAMIENTO']} e={13.47} em={[6.04, 7.06]} wm={62} />
         <div className="campo-texto">
           <p className="etiqueta">Nuestras Instalaciones</p>
           <p className="campo-lugar"><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
