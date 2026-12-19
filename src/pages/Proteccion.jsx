@@ -44,7 +44,7 @@ const data = {
 
   others: [
     { href: '/rastreo', title: 'RASTREO', img: { n: 'dog-tracking', pos: '58% 50%' } },
-    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'obediencia-blanco-heel', pos: '50% 8%' } },
+    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'poster-obediencia' } },
   ],
 }
 

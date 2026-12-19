@@ -10,7 +10,7 @@ import './Navbar.css'
 const servicios = [
   { label: 'Rastreo', href: '/rastreo', desc: 'Tracking & búsqueda', foto: { n: 'dog-tracking', pos: '66% 60%' } },
   { label: 'Protección', href: '/proteccion', desc: 'Guardia y trabajo de mordida', foto: { n: 'dog-proteccion', pos: '50% 45%' } },
-  { label: 'Obediencia', href: '/obediencia', desc: 'Control y comunicación', foto: { n: 'obediencia-blanco-heel', pos: '50% 8%' } },
+  { label: 'Obediencia', href: '/obediencia', desc: 'Control y comunicación', foto: { n: 'poster-obediencia' } },
 ]
 
 const secciones = [

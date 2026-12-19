@@ -44,7 +44,7 @@ const data = {
 
   others: [
     { href: '/proteccion', title: 'PROTECCIÓN', img: { n: 'dog-proteccion', pos: '50% 40%' } },
-    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'obediencia-blanco-heel', pos: '50% 8%' } },
+    { href: '/obediencia', title: 'OBEDIENCIA', img: { n: 'poster-obediencia' } },
   ],
 }
 
