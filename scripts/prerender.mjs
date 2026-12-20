@@ -47,7 +47,8 @@ function precargaPortada(app) {
   const conMovil = avif.some((s) => dato(s, 'media'))
   return avif.map((s) => {
     const media = dato(s, 'media') ?? (conMovil ? '(min-width: 601px)' : null)
-    return `<link rel="preload" as="image" type="image/avif" fetchpriority="high"${media ? ` media="${media}"` : ''} imagesrcset="${dato(s, 'srcset')}" imagesizes="${dato(s, 'sizes')}" />`
+    const fuente = dato(s, 'sizes') ? `imagesrcset="${dato(s, 'srcset')}" imagesizes="${dato(s, 'sizes')}"` : `href="${dato(s, 'srcset')}"`
+    return `<link rel="preload" as="image" type="image/avif" fetchpriority="high"${media ? ` media="${media}"` : ''} ${fuente} />`
   }).join('\n    ')
 }
 

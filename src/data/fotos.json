@@ -17,7 +17,7 @@
 "poster-obediencia":{"w":1024,"h":576,"ws":[400,640,1024],"lq":"data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQCACdASpAACQAPqVCmUqmJCKhurzIAMAUiWUAwN9T3URFq9cA4jFuU/HUKGJxENK/sHFIb1MaGWiSPq9g3/hB/h2edQ/pbQFbCJ8KAAD+0yZiiwTDEbhPB8vFLGDabdQp6khb4XpuRDJY2t5pvdbOeHscwTPwwSH6Uzz/bzRPMWoCNgWYS8YiUe2bIJX/ozxe10Uv3s/iX9OqH7WZaYe0v+gwsEh+Tndlk2DoP3SO4kr2Ik3GUmD1x8AAAA==","color":"#5b6060"},
 "malinois-salto":{"w":442,"h":676,"ws":[400,442]},
 "security-dog":{"w":800,"h":577,"ws":[400,640,800]},
-"dog-hero":{"w":1280,"h":853,"ws":[640,960,1280],"lq":"data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAAAQCgCdASpAACsAPq1KnEqmJKMht/VdUMAViWUAskxNbDLewscIAFwaRLL+YR3iramT+Be63ZdLRPIfUvpfCJ749P9pSYOyhg2yIjHjrp8JzY6HcgJ9/MBl4AD+os9XGqmYj7ZUOzx2wzVvgEKmghph1qMLm3FHinbuw7O9xrqZI11xPUjcgP/N/8wGz2CCp0DYIU60FjXpe8zXN86JIMzYlal+KLYRx2qcfQnzfzsS+ibVmUF5kuWQCBjxY2bmSmDW5l8e4WZGwzT/Ho99iq2ylx13lARjBG2CWE01Ylv+vyrggAA=","color":"#695b42"},
+"dog-hero":{"w":1280,"h":853,"ws":[1280],"lq":"data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAACQBgCdASoqABwAPxFys1IsJqSisBVaqYAiCUAWnQTunHx+v8JViDwHA3skjdw1m8k5cTZ4aBrU0yRCCB7AAP6+NEvxXfblLervPkeFjoJM3OfAs6XvfTfGqBwHevQiQq1RtCYN9AV1sZspYXcTVuoSdD+PE7D+lgd7043i1gvlhX7KL4am8i7WqzNZlysmrXubE5+Q3eE8VsprRO1PtIHHuu2IKj6fIvko6RCN/Kv2QqU5/Gc9149Ttu0GCNmM4x2tghhuSge4TiQcTL6e4KsZvTRKhEG5Idzy0eme/cF2iY/W+L/omOi5qBq9I5zUyX+mc7bJrQ+CszE58USBXbzam5VuYjKpYmr4wAAA","color":"#695b42"},
 "cachorro-aporte":{"w":1600,"h":1066,"ws":[400,640,960,1280,1600]},
 "dog-resting":{"w":1280,"h":853,"ws":[400,640,960,1280]},
 "tracking-dog":{"w":480,"h":320,"ws":[400,480]},

@@ -1,11 +1,13 @@
 import fotos from '../data/fotos.json'
 
-const conjunto = (n, ext) => fotos[n].ws.map((w) => `/img/${n}-${w}.${ext} ${w}w`).join(', ')
+const archivo = (n, ext, w) => `/img/${n}-${w}.${ext}`
+const conjunto = (n, ext) => fotos[n].ws.map((w) => `${archivo(n, ext, w)} ${w}w`).join(', ')
 
-// Foto responsive AVIF/WebP
+// Foto responsive AVIF/WebP. Con un solo tamaño va el archivo directo: el navegador no elige ni corrige la medida
 export default function Foto({ n, alt, sizes = '100vw', pos, prioridad = false }) {
   const { w, h, ws } = fotos[n]
   const medio = ws.find((x) => x >= 640) ?? ws.at(-1)
+  const unica = ws.length === 1
   const style = {
     '--pos': pos,
     '--color': prioridad ? fotos[n].color : undefined,
@@ -13,11 +15,11 @@ export default function Foto({ n, alt, sizes = '100vw', pos, prioridad = false }
   }
   return (
     <picture>
-      <source type="image/avif" srcSet={conjunto(n, 'avif')} sizes={sizes} />
+      <source type="image/avif" srcSet={unica ? archivo(n, 'avif', medio) : conjunto(n, 'avif')} sizes={unica ? undefined : sizes} />
       <img
-        src={`/img/${n}-${medio}.webp`}
-        srcSet={conjunto(n, 'webp')}
-        sizes={sizes}
+        src={archivo(n, 'webp', medio)}
+        srcSet={unica ? undefined : conjunto(n, 'webp')}
+        sizes={unica ? undefined : sizes}
         width={w}
         height={h}
         alt={alt}

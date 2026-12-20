@@ -14,8 +14,8 @@ export default function Hero({ titulo, rotulo, texto, media, cierre, className =
             {children && <div className="acciones">{children}</div>}
           </div>
         )}
-        {cierre}
       </div>
+      {cierre}
     </section>
   )
 }
