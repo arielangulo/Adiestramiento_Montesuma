@@ -13,7 +13,7 @@ const features = [
 
 export default function Hoteleria() {
   return (
-    <section className="bloque hotel diferida" style={{ '--alto': '1623px' }} id="hoteleria">
+    <section className="bloque hotel diferida" style={{ '--alto': '1545px' }} id="hoteleria">
       <div className="hotel-arriba grilla">
         <div className="hotel-foto foto" data-entra><Foto n="dog-resting" alt="Pastor alemán echado sobre el zacate, atento" sizes="(max-width: 820px) 100vw, 62vw" /></div>
         <div className="hotel-texto" data-entra style={{ '--i': 1 }}>

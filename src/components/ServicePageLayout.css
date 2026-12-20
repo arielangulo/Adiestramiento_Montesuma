@@ -20,13 +20,12 @@
 .sv-cierre .lema{margin:var(--e3) 0 var(--e4)}
 .sv-otros h2{font-size:26px;margin-bottom:var(--e3)}
 .sv-otros>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--medianil)}
-/* Como las tarjetas de la portada: el nombre descansa sobre los arcos del logo */
+/* Como las tarjetas de la portada: el nombre va sobre la foto */
 .sv-otros a{position:relative;display:block}
 .sv-otros .foto{aspect-ratio:3/2}
 .sv-otros .foto::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(10,10,10,.8),rgba(10,10,10,0))}
-.sv-otros h3{position:absolute;z-index:1;left:var(--e3);bottom:38px;margin:0;color:var(--crema);font-size:clamp(34px,3.6cqw,60px);line-height:1.1}
-.sv-otros .arcos{position:absolute;z-index:1;left:var(--e3);bottom:18px;width:calc(100% - 2*var(--e3));height:20px;margin:0;stroke:var(--crema);opacity:.55;transition:stroke .4s,opacity .4s}
-@media(hover:hover){.sv-otros a:hover .arcos{stroke:var(--verde-claro);opacity:1}.sv-otros a:hover .sv-ver{color:var(--verde)}}
+.sv-otros h3{position:absolute;z-index:1;left:var(--e3);bottom:var(--e3);margin:0;color:var(--crema);font-size:clamp(34px,3.6cqw,60px);line-height:1.1}
+@media(hover:hover){.sv-otros a:hover .sv-ver{color:var(--verde)}}
 .sv-ver{display:inline-flex;align-items:center;gap:8px;margin-top:var(--e2);transition:color .25s}
 .marco-video{position:absolute;inset:0}
 .marco-video>.hero-video{opacity:0;transition:opacity .6s}

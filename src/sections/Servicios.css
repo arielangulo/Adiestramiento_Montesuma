@@ -4,10 +4,7 @@
 .tarjeta{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:var(--e3)}
 .tarjeta-foto{aspect-ratio:4/5}
 .tarjeta-foto::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(0deg,rgba(10,10,10,.82),rgba(10,10,10,0))}
-.tarjeta-foto h3{position:absolute;z-index:1;left:var(--e3);right:var(--e1);bottom:42px;color:var(--crema);font-size:clamp(36px,4.5cqw,80px);line-height:1.1}
-/* El nombre descansa sobre los arcos del logo */
-.tarjeta-foto .arcos{position:absolute;z-index:1;left:var(--e3);bottom:20px;width:calc(100% - 2*var(--e3));height:22px;margin:0;stroke:var(--crema);opacity:.55;transition:stroke .4s,opacity .4s}
-@media(hover:hover){.tarjeta:hover .arcos{stroke:var(--verde-claro);opacity:1}}
+.tarjeta-foto h3{position:absolute;z-index:1;left:var(--e3);right:var(--e1);bottom:var(--e3);color:var(--crema);font-size:clamp(36px,4.5cqw,80px);line-height:1.1}
 .tarjeta ul{padding-top:var(--e2);border-top:1px solid var(--raya);font-size:17px;line-height:1.75;color:var(--tenue)}
 /* Toda la tarjeta lleva al servicio */
 .tarjeta .enlace::after{content:"";position:absolute;inset:0}

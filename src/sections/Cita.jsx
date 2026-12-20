@@ -1,4 +1,3 @@
-import { Arcos } from '../components/Marca'
 import './Cita.css'
 
 export default function Cita() {
@@ -7,7 +6,6 @@ export default function Cita() {
       <blockquote data-entra>
         <p>Un perro mal entrenado no es culpa del perro.</p>
         <p className="cita-cierre">Es responsabilidad del entrenador.</p>
-        <Arcos />
       </blockquote>
     </section>
   )

@@ -6,7 +6,7 @@ import fotos from '../data/fotos.json'
 import Footer from './Footer'
 import Foto from './Foto'
 import Hero from './Hero'
-import { Separador, Silueta } from './Marca'
+import { Silueta } from './Marca'
 import './ServicePageLayout.css'
 
 function FotoEntera({ foto, sizes, children }) {
@@ -86,7 +86,6 @@ export default function ServicePageLayout({ service, media, foto }) {
             <Link to={o.href} key={o.href}>
               <div className="foto">
                 <Foto {...o.img} alt="" sizes="(max-width: 960px) 100vw, 50vw" />
-                <Separador />
                 <h3>{o.title}</h3>
               </div>
               <span className="sv-ver">Ver servicio <MdArrowForward aria-hidden="true" /></span>

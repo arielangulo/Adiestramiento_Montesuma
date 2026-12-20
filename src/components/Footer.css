@@ -10,8 +10,7 @@
 .pie-contacto a{display:block;width:fit-content;padding:5px 0;line-height:1.4;transition:color .2s}
 .pie-contacto p{margin-top:5px;line-height:1.5;color:var(--tenue)}
 @media(hover:hover){.pie :is(.pie-lista,.pie-contacto) a:hover{color:var(--verde)}}
-.pie .separador{margin-top:var(--e5)}
-.pie-creditos{margin-top:var(--e2);text-align:center;font-size:16px;color:var(--tenue)}
+.pie-creditos{margin-top:var(--e5);padding-top:var(--e4);border-top:1px solid var(--raya);text-align:center;font-size:16px;color:var(--tenue)}
 .pie-creditos p+p{margin-top:var(--e1)}
 .pie-creditos a{padding-block:4px 2px;color:var(--negro)}
 .pie-contacto p{white-space:nowrap}

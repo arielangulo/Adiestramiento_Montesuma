@@ -22,6 +22,7 @@ export default function Navbar() {
   const boton = useRef(null)
   const menu = useRef(null)
   const { pathname } = useLocation()
+  const enPortada = pathname === '/'
 
   useEffect(() => {
     const alBajar = () => setBajo(window.scrollY > 40)
@@ -57,6 +58,7 @@ export default function Navbar() {
       </Link>
 
       <nav className="nav-enlaces" aria-label="Principal">
+        {!enPortada && <Link to="/">Inicio</Link>}
         <div className="nav-servicios" ref={desplegable}>
           <button type="button" ref={boton} aria-expanded={abierto} aria-controls="nav-lista" onClick={() => setAbierto(!abierto)}>
             Servicios <MdExpandMore aria-hidden="true" />
@@ -81,6 +83,7 @@ export default function Navbar() {
           <button type="button" className="nav-menu nav-cerrar" aria-label="Cerrar menú" onClick={cerrar}><i /><i /></button>
         </div>
         <nav aria-label="Menú móvil">
+          {!enPortada && <><Link to="/" onClick={cerrar}>Inicio</Link><hr /></>}
           <p>Servicios de Entrenamiento</p>
           {servicios.map(([nombre, href]) => <Link key={href} to={href} onClick={cerrar}>{nombre}</Link>)}
           <hr />
