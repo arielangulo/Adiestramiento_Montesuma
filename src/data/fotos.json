@@ -24,5 +24,12 @@
 "tracking-dog":{"w":480,"h":320,"ws":[400,480]},
 "rastreo-herramienta":{"w":1280,"h":853,"ws":[400,640,960,1280]},
 "obediencia-blanco-sit":{"w":958,"h":1280,"ws":[400,640,958]},
-"dog-security":{"w":1070,"h":633,"ws":[400,640,960,1070]}
+"dog-security":{"w":1070,"h":633,"ws":[400,640,960,1070]},
+"retrato-john":{"w":490,"h":613,"ws":[400,490]},
+"portada-rastreo":{"w":640,"h":800,"ws":[400,640]},
+"portada-proteccion":{"w":640,"h":800,"ws":[400,640]},
+"portada-obediencia":{"w":712,"h":890,"ws":[400,640,712]},
+"retrato-steven":{"w":709,"h":886,"ws":[400,640,709]},
+"galeria-malinois":{"w":424,"h":522,"ws":[424]},
+"galeria-proteccion":{"w":740,"h":638,"ws":[400,640,740]}
 }

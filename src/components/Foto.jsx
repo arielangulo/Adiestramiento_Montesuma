@@ -3,12 +3,11 @@ import fotos from '../data/fotos.json'
 const conjunto = (n, ext) => fotos[n].ws.map((w) => `/img/${n}-${w}.${ext} ${w}w`).join(', ')
 
 // Foto responsive AVIF/WebP. `movil` = recorte alterno para pantallas angostas.
-export default function Foto({ n, alt, sizes = '100vw', pos, posMovil, prioridad = false, movil }) {
+export default function Foto({ n, alt, sizes = '100vw', pos, prioridad = false, movil }) {
   const { w, h, ws } = fotos[n]
   const medio = ws.find((x) => x >= 640) ?? ws.at(-1)
   const style = {
     '--pos': pos,
-    '--pos-movil': posMovil ?? pos,
     '--color': prioridad ? fotos[n].color : undefined,
     '--lq': prioridad ? `url("${fotos[n].lq}")` : undefined,
     '--lq-movil': prioridad && movil ? `url("${fotos[movil].lq}")` : undefined,
@@ -28,7 +27,7 @@ export default function Foto({ n, alt, sizes = '100vw', pos, posMovil, prioridad
         style={style}
         loading={prioridad ? undefined : 'lazy'}
         fetchPriority={prioridad ? 'high' : undefined}
-        decoding="sync" // que ninguna foto entre a la pantalla antes de estar lista
+        decoding="sync" // que ninguna foto aparezca en blanco al entrar
         className={prioridad ? 'foto-lq' : undefined}
       />
     </picture>
