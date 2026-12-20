@@ -1,7 +1,6 @@
-import Cifra from '../components/Cifra'
+import { Link } from 'react-router-dom'
 import Foto from '../components/Foto'
 import Hero from '../components/Hero'
-import Rastro from '../components/Rastro'
 import './Portada.css'
 
 const cifras = [
@@ -14,13 +13,16 @@ export default function Portada() {
   return (
     <>
       <Hero
-        titulo={{ lineas: ['ADIESTRAMIENTO', 'MONTESUMA'], e: 11.72, em: [6.3, 5.53], wm: [62, 75] }}
-        media={<Foto n="dog-hero" movil="dog-hero-movil" alt="Pastor alemán de perfil, firme y atento, en el campo de entrenamiento" pos="50% 6%" posMovil="42% 0" prioridad />}
+        titulo="Adiestramiento Montesuma"
         texto="Transformamos perros en compañeros extraordinarios. Metodología profesional. Resultados reales. Desde Costa Rica para el mundo."
-      />
-      <div className="cifras tramo crema">
-        <Rastro entra />
-        {cifras.map(([n, t]) => <p key={t}><Cifra valor={n} /> <span>{t}</span></p>)}
+        media={<Foto n="dog-hero" movil="dog-hero-movil" alt="Pastor alemán de perfil, firme y atento, en el campo de entrenamiento" prioridad />}
+        className="hero-inicio"
+      >
+        <Link className="btn" to="/#servicios">Ver Servicios</Link>
+        <Link className="btn btn-linea" to="/#contacto">Contáctenos</Link>
+      </Hero>
+      <div className="bloque cifras grilla">
+        {cifras.map(([n, t]) => <p key={t}><strong>{n}</strong> <span>{t}</span></p>)}
       </div>
     </>
   )

@@ -1,8 +1,6 @@
-import { MdLocationOn, MdNorthEast } from 'react-icons/md'
 import Foto from '../components/Foto'
-import Rastro from '../components/Rastro'
-import Titulo from '../components/Titulo'
-import { MAPA } from '../data/contacto'
+import Puntos from '../components/Puntos'
+import { MAPA, MAPA_INCRUSTADO } from '../data/contacto'
 import './Campo.css'
 
 const features = [
@@ -15,36 +13,32 @@ const features = [
 export default function Campo() {
   return (
     <section id="campo">
-      <div className="panorama tramo">
-        <Rastro lado="R" />
-        <div className="panorama-escena">
-          <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" sizes="(max-width: 960px) 1000px, 100vw" />
-          <p>EN NUESTRO CAMPO SE ENTRENA DE VERDAD</p>
-        </div>
+      <div className="panorama">
+        <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" sizes="(max-width: 820px) 1000px, 100vw" />
+        <p data-entra>En nuestro campo se entrena de verdad</p>
       </div>
-      <div className="campo tramo">
-        <Rastro lado="R" />
-        <Titulo lineas={['NUESTRO CAMPO', 'DE ENTRENAMIENTO']} e={13.47} em={[6.04, 7.06]} wm={62} parte={0.72} />
-        <div className="campo-texto">
-          <p className="etiqueta">Nuestras Instalaciones</p>
-          <p>
-            Ubicados en Cartago, contamos con instalaciones diseñadas específicamente
-            para el adiestramiento canino profesional. El espacio, el equipamiento y el
-            terreno están pensados para trabajar — no para aparentar.
-          </p>
-          <p>
-            Más de 30 años de experiencia respaldan cada decisión de diseño del campo.
-            Desde los conos de rastreo hasta la zona de protección, todo tiene un propósito
-            técnico. Aquí los perros aprenden a trabajar en condiciones reales.
-          </p>
-          <div className="campo-lugar">
-            <p><MdLocationOn aria-hidden="true" /> Cartago, Costa Rica</p>
-            <a className="btn" href={MAPA} target="_blank" rel="noreferrer">Ver en Google Maps <MdNorthEast aria-hidden="true" /></a>
+      <div className="bloque campo">
+        <div className="grilla">
+          <div className="campo-texto" data-entra>
+            <p className="etiqueta">Nuestras Instalaciones</p>
+            <h2 className="titulo">Nuestro Campo de Entrenamiento</h2>
+            <p>
+              Ubicados en Cartago, contamos con instalaciones diseñadas específicamente
+              para el adiestramiento canino profesional. El espacio, el equipamiento y el
+              terreno están pensados para trabajar — no para aparentar.
+            </p>
+            <p>
+              Más de 30 años de experiencia respaldan cada decisión de diseño del campo.
+              Desde los conos de rastreo hasta la zona de protección, todo tiene un propósito
+              técnico. Aquí los perros aprenden a trabajar en condiciones reales.
+            </p>
+          </div>
+          <div className="campo-mapa" data-entra style={{ '--i': 1 }}>
+            <iframe src={MAPA_INCRUSTADO} title="Ubicación Adiestramiento Montesuma" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <p>Cartago, Costa Rica <a className="enlace" href={MAPA} target="_blank" rel="noreferrer">Ver en Google Maps</a></p>
           </div>
         </div>
-        <div className="campo-filas">
-          {features.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}
-        </div>
+        <Puntos lista={features} />
       </div>
     </section>
   )

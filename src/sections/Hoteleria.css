@@ -1,28 +1,16 @@
-/* La foto principal entra completa en la pantalla, debajo de la barra y sin recorte */
-.hotel-portada{position:relative;width:min(100%,calc((100svh - var(--arriba))*1.5));margin-left:auto}
-.hotel-portada img{width:100%;height:auto;filter:contrast(1.05)}
-.hotel-portada picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--black),transparent 24%),linear-gradient(0deg,var(--black) 1%,transparent 34%)}
-.hotel-sello{position:absolute;z-index:3;right:var(--g);top:32px;display:flex;gap:14px;align-items:center;font-weight:600;font-size:19px;line-height:1.15;background:var(--green);padding:16px 20px}
-.hotel-sello strong{font:900 clamp(48px,4.6cqw,80px)/.8 var(--tit);font-stretch:112%;letter-spacing:-.04em}
-.hotel-intro{position:relative;z-index:2;padding:0 var(--g);margin-top:clamp(-190px,-11cqw,-90px)}
-.hotel-intro-texto{display:grid;grid-template-columns:auto minmax(0,50ch) minmax(0,28ch);justify-content:space-between;gap:20px 48px;margin-top:34px;align-items:start}
-.hotel-cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5.4cqw,100px);align-items:center;padding:clamp(72px,8cqw,130px) var(--g) var(--aire)}
-/* Tres fotos enteras: una sola arriba y dos a la misma altura abajo */
-.hotel-fotos{display:flex;flex-wrap:wrap;gap:12px}
-.hotel-fotos .foto{flex:var(--p) 1 0;min-width:0}
-.hotel-fotos .foto:first-child{flex:0 0 100%}
-.hotel-lista>div:not(.acciones){padding:24px 0 28px;border-top:4px solid var(--white)}
-.hotel h3{font-size:clamp(28px,2.9cqw,50px)}
-.hotel-lista p{max-width:48ch;margin-top:12px;color:var(--dim)}
-.hotel-lista .acciones{margin-top:12px}
-@media(max-width:960px){
-  .hotel-portada picture::after{background:linear-gradient(0deg,var(--black) 1%,transparent 22%)}
-  .hotel-sello{position:relative;top:0;right:0;width:fit-content;margin:0 var(--g) 18px;padding:9px 12px;font-size:13px;gap:9px}
-  .hotel-sello strong{font-size:34px}
-  .hotel-intro{margin-top:4px}
-  .hotel-intro-texto{grid-template-columns:1fr;gap:12px;margin-top:18px}
-  .hotel-cuerpo{display:block;padding-block:48px 96px}
-  .hotel-lista{margin-top:44px}
-  .hotel h3{--ws:100%;font-size:min(7.6cqw,44px)}
-  .hotel-lista>div:not(.acciones){padding:18px 0 24px}
+.hotel-arriba{align-items:center}
+/* La foto sale hasta el borde izquierdo de la pantalla y nunca se recorta */
+.hotel-foto{grid-column:1/8;margin-left:calc(var(--m)*-1);aspect-ratio:3/2}
+.hotel-texto{grid-column:8/13;padding-left:var(--medianil)}
+.hotel-texto .titulo{margin:var(--e1) 0 var(--e3)}
+.hotel-texto .lema{margin-bottom:var(--e2)}
+.hotel-sello{display:flex;align-items:center;gap:var(--e2);margin:var(--e3) 0 var(--e4);line-height:1.3}
+.hotel-sello strong{font:500 clamp(44px,4cqw,64px)/1 var(--tit);letter-spacing:-.04em;color:var(--verde)}
+.hotel .btn{padding-inline:24px}
+.hotel .btn-linea:hover{background:var(--negro);border-color:var(--negro);color:var(--crema)}
+@media(max-width:1100px){
+  .hotel{padding-top:0}
+  .hotel-foto{grid-column:1/-1;margin-right:calc(var(--m)*-1)}
+  .hotel-texto{grid-column:1/11;padding:var(--e5) 0 0}
 }
+@media(max-width:820px){.hotel-texto{grid-column:1/-1}}

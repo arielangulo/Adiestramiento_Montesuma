@@ -12,3 +12,4 @@ export const WHATSAPP = {
   consulta: `${WA}?text=Hola%20Adiestramiento%20Montesuma!%20Me%20interesa%20saber%20m%C3%A1s%20sobre%20sus%20servicios.`,
   informacion: `${WA}?text=Hola%20Adiestramiento%20Montesuma!%20Quiero%20informaci%C3%B3n%20sobre%20sus%20servicios.`,
 }
+export const MAPA_INCRUSTADO = 'https://maps.google.com/maps?q=9.9027582,-83.9367485&z=16&output=embed&hl=es&disableDefaultUI=1'

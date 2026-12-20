@@ -1,68 +1,21 @@
-.servicios-cabeza{padding:var(--aire) var(--g)}
-.servicios-cabeza>div{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px}
-
-/* Cada disciplina: la foto queda fija a pantalla completa y el nombre y el texto avanzan encima.
-   La ventana mide lo que mide el artículo, así la siguiente entra como un telón. */
-.servicio{--alto-foto:100svh;--fs:calc(var(--ancho)/var(--e-nombre));padding:0 var(--g)}
-.servicio-1{--e-nombre:6.3}.servicio-2{--e-nombre:8.55}.servicio-3{--e-nombre:8.02}
-.servicio-ventana{position:absolute;inset:0;overflow:clip;background:var(--black)}
-.servicio-fija{position:sticky;top:0;height:var(--alto-foto);overflow:clip}
-.servicio .servicio-foto{position:absolute;inset:0;background:none}
-.servicio .servicio-foto::before{display:none}
-.servicio h3{z-index:3;padding-top:calc(100svh - var(--fs)*.89 - 40px)}
-.servicio-cuerpo{position:relative;z-index:2;display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6cqw,110px);align-items:start;padding:56px 0 34svh}
-/* Sombra que sube con el texto para que se lea sobre cualquier foto */
-.servicio-cuerpo::before{content:"";position:absolute;z-index:-1;inset:-62svh calc(var(--g)*-1) 0;background:linear-gradient(180deg,transparent,rgba(10,10,10,.42) 34svh,rgba(10,10,10,.72) 66svh);pointer-events:none}
-.servicio-texto{display:grid;gap:18px;max-width:34ch;font-size:clamp(19px,1.75cqw,28px);line-height:1.42;letter-spacing:-.01em}
-.servicio li{padding:17px 0 15px;border-top:4px solid var(--white);font:900 clamp(20px,2.1cqw,36px)/1 var(--tit);font-stretch:112%;letter-spacing:-.025em;text-transform:uppercase}
-.servicio .btn{margin-top:22px}
-
-/* Protección respira sobre crema: foto fija a la derecha, texto a la izquierda.
-   El borde de la foto cae entre la T y la E: negro sobre crema, crema sobre la foto. */
-.servicio-2 .servicio-ventana{background:var(--white)}
-.servicio-2 .servicio-foto{left:calc(var(--g) + var(--ancho)*.4185)}
-.servicio-2 .letra:nth-child(n+5){color:var(--white)}
-.servicio-2 .servicio-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.5),rgba(10,10,10,.22) 45%,transparent)}
-.servicio-2 h3{padding-top:calc(var(--arriba) + 34px)}
-.servicio-2 .servicio-cuerpo{grid-template-columns:34%;gap:44px;padding:38svh 0 30svh}
-.servicio-2 .servicio-cuerpo::before{display:none}
-.servicio-2 .servicio-texto{font-size:clamp(17px,1.35cqw,22px)}
-.servicio-2 li{border-color:var(--black);font-size:clamp(18px,1.65cqw,28px)}
-
-@keyframes queda{entry 0%{transform:translateY(-100%)}entry 100%,exit 0%{transform:none}exit 100%{transform:translateY(100%)}}
-@keyframes acerca{from{transform:scale(1.28)}to{transform:scale(1)}}
-@keyframes aleja{from{transform:scale(1)}to{transform:scale(1.26)}}
-
-@media(max-width:960px){
-  .servicios-cabeza{padding-block:104px 72px}
-  .servicios-cabeza>div{display:grid;gap:14px;margin-top:24px}
-  .servicio{--alto-foto:100lvh}
-  .servicio-1{--e-nombre:5.16}.servicio-2{--e-nombre:6.09}.servicio-3{--e-nombre:5.76}
-  .servicio h3,.servicio-2 h3{padding-top:calc(100svh - var(--fs)*.92 - var(--barra) - 30px)}
-  .servicio .servicio-cuerpo{display:block;padding:26px 0 30svh}
-  .servicio .servicio-texto{font-size:18px;max-width:none}
-  .servicio .servicio-lista{margin-top:30px}
-  .servicio li{padding:14px 0 13px;font-size:22px;font-stretch:92%}
-  .servicio .btn{width:100%}
-  /* En el celular la foto ocupa todo: el texto de Protección va claro sobre ella */
-  .servicio-2{color:var(--white);--dim:var(--white-dim);--objeto:var(--white)}
-  .servicio-2 .servicio-ventana{background:var(--black)}
-  .servicio-2 .servicio-foto{left:0}
-  .servicio-2 li{border-color:var(--white)}
-  .servicio-2 .servicio-cuerpo::before{display:block}
-  .servicio-2 .servicio-foto::after{display:none}
+.servicios{border-top:1px solid var(--raya)}
+/* subgrid: textos, listas y enlaces de las tres quedan a la misma altura */
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:var(--medianil)}
+.tarjeta{position:relative;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:var(--e3)}
+.tarjeta-foto{aspect-ratio:4/5}
+.tarjeta-foto::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(0deg,rgba(10,10,10,.82),rgba(10,10,10,0))}
+.tarjeta-foto h3{position:absolute;z-index:1;left:var(--e3);right:var(--e1);bottom:22px;color:var(--crema);font-size:clamp(34px,4.3cqw,74px);line-height:1;letter-spacing:-.032em}
+.tarjeta-texto{display:grid;gap:12px;align-content:start}
+.tarjeta-texto .lema{font-size:21px;line-height:1.35}
+.tarjeta ul{padding-top:var(--e2);border-top:1px solid var(--raya);font-size:17px;line-height:1.75;color:var(--tenue)}
+/* Toda la tarjeta lleva al servicio */
+.tarjeta .enlace::after{content:"";position:absolute;inset:0}
+@media(hover:hover){.tarjeta:hover .enlace{color:var(--acento)}}
+@media(max-width:820px){
+  .tarjetas{display:block}
+  .tarjeta{display:block}
+  .tarjeta+.tarjeta{margin-top:var(--e8)}
+  .tarjeta-foto h3{font-size:clamp(44px,13cqw,84px)}
+  .tarjeta-texto{margin:var(--e3) 0 var(--e2)}
+  .tarjeta ul{margin-bottom:12px}
 }
-
-@media(prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
-    .servicio{view-timeline:--disciplina block;view-timeline-inset:0}
-    /* Al entrar y al salir la foto no se mueve: solo se abre y se cierra su ventana */
-    .servicio-fija{animation:queda linear both;animation-timeline:--disciplina}
-    .servicio-foto>:is(picture,.marco-video){position:absolute;inset:0;animation:acerca linear both;animation-timeline:--disciplina;animation-range:cover 0% cover 75%}
-    .servicio-1 .servicio-foto>*{transform-origin:72% 60%}
-    .servicio-2 .servicio-foto>*{transform-origin:50% 55%;animation-name:aleja;animation-range:cover 15% cover 100%}
-    .servicio-3 .servicio-foto>*{transform-origin:50% 45%}
-  }
-}
-/* Con movimiento reducido no hay fotos fijas: cada una abre su disciplina y el texto va debajo */
-@media(prefers-reduced-motion:reduce){.servicio-fija{position:absolute;inset:0 0 auto}}
