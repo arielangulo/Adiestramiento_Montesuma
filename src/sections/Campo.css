@@ -12,7 +12,7 @@
 .campo-lugar p{display:flex;gap:8px;align-items:center;margin:0 0 18px -5px;font-weight:600;font-size:22px;letter-spacing:-.01em}
 .campo-lugar p svg{font-size:30px}
 .campo-lugar .btn{width:100%;background:var(--white);color:var(--black)}
-.campo-lugar .btn:hover{background:var(--green-bright)}
+.campo-lugar .btn{--relleno:var(--green-bright)}
 .campo-texto>p:not(.etiqueta),.campo-filas p{color:var(--dim)}
 .campo-filas>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;padding:24px 0 34px;border-top:4px solid var(--white)}
 .campo-filas h3{font-size:clamp(26px,2.5cqw,42px)}

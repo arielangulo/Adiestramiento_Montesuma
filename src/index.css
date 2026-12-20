@@ -48,7 +48,11 @@ main{overflow:clip;container-type:inline-size}
 .t{font-stretch:125%;line-height:.89;text-wrap:nowrap;position:relative;z-index:2}
 .t-linea{display:block;letter-spacing:-.03em;font-size:calc(var(--ancho)*var(--parte,1)/var(--e))}
 .t-trozo{clip-path:inset(-.14em -1em -.06em -1em)}
-.t-trozo>span{display:inline-block}
+.t-trozo>span,.letra,.palabra,.palabra>span{display:inline-block}
+.palabra{clip-path:inset(-.16em -.12em -.07em)}
+/* Entrada de títulos (components/entrada.js): por línea, por palabra o letra por letra */
+.espera:not(.t-letras) .t-trozo>span,.espera .letra,.espera .palabra>span{transform:translateY(118%)}
+.entra :is(.t-trozo>span,.letra,.palabra>span){transform:none!important;transition:transform .95s cubic-bezier(.16,1,.3,1) calc(var(--l,0)*38ms + var(--i,0)*110ms + var(--j,0)*70ms)}
 /* Títulos largos: varias líneas equilibradas */
 .titulo{font-size:clamp(40px,4.9cqw,90px);font-stretch:125%;line-height:.94;letter-spacing:-.03em;text-wrap:balance}
 h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;text-wrap:balance}
@@ -56,13 +60,16 @@ h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;te
 .grande{font-size:clamp(22px,2.3cqw,36px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:24ch}
 .fuerte{font-size:clamp(20px,1.6cqw,25px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn);padding:0 28px;white-space:nowrap;border:0;background:var(--green);color:var(--white);font:600 17px/1 var(--archivo);text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
-.btn:hover{background:var(--white);color:var(--black)}
+.btn{--relleno:var(--white);--sobre:var(--black);position:relative;isolation:isolate;overflow:clip;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn);padding:0 28px;white-space:nowrap;border:0;background:var(--green);color:var(--white);font:600 17px/1 var(--archivo);text-decoration:none;transition:color .2s .06s,translate .35s cubic-bezier(.2,.8,.2,1)}
+/* El relleno cruza el botón como el rastro: entra por la izquierda y sale por la derecha */
+.btn::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--relleno);transform:scaleX(0);transform-origin:right;transition:transform .38s cubic-bezier(.65,0,.15,1)}
+.btn:is(:hover,:focus-visible){color:var(--sobre)}
+.btn:is(:hover,:focus-visible)::before{transform:none;transform-origin:left}
 .btn-linea{background:none;box-shadow:inset 0 0 0 2px currentColor}
 .btn-wa{background:var(--whatsapp);color:var(--black)}
 .btn-wa svg{font-size:26px}
 .crema .btn-linea{color:var(--black)}
-.crema .btn:hover,.crema .btn:focus-visible{background:var(--black);color:var(--white)}
+.crema .btn{--relleno:var(--black);--sobre:var(--white)}
 .acciones{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Fotos: las destapa el rastro y responden secas al pasar el mouse */
@@ -73,20 +80,23 @@ h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;te
 .foto-entera,.foto-entera.descubre>picture{aspect-ratio:var(--p)}
 .foto::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 10px var(--green-bright);opacity:0;pointer-events:none}
 @media(hover:hover){
-  .foto :is(img,video){transition:scale .22s cubic-bezier(.2,.9,.2,1)}
+  .foto :is(img,video){transition:scale .22s cubic-bezier(.2,.9,.2,1),translate .7s cubic-bezier(.2,.8,.2,1)}
+  /* Profundidad leve al mover el mouse (components/puntero.js) */
+  .portada-foto :is(img,video){transition:translate .9s cubic-bezier(.2,.8,.2,1)}
+  :is(.portada-foto,.servicio-foto) :is(img,video){scale:1.035}
+  .con-foto .foto :is(img,video),.resultados-fila .foto :is(img,video),.persona .foto :is(img,video),:is(.portada-foto,.servicio-foto) :is(img,video){translate:calc(var(--mx,0)*-1.5%) calc(var(--my,0)*-1.5%)}
   :is(.foto,.con-foto):hover :is(img,video){scale:1.04}
   .foto:hover::before,.con-foto:hover .foto::before{opacity:1}
 }
 .marco-video{position:absolute;inset:0}
-.hero-video{opacity:0;transition:opacity .4s}
-.hero-video.listo{opacity:1}
+.marco-video>.hero-video{opacity:0;transition:opacity .6s,translate .9s cubic-bezier(.2,.8,.2,1)}
+.marco-video>.hero-video.listo{opacity:1}
 /* Miniatura borrosa de la foto mientras llega la de verdad */
 .foto-lq{background:var(--color) var(--lq) var(--pos,50% 50%)/cover no-repeat}
 @media(max-width:960px){.foto-lq{background-position:var(--pos-movil,var(--pos,50% 50%))}}
 @media(max-width:600px){.foto-lq{background-image:var(--lq-movil,var(--lq))}}
 .logo-crema{filter:brightness(0) invert(.965)}
 
-@keyframes sube{from{transform:translateY(106%)}}
 @keyframes destapa-titulo{from{clip-path:inset(-.14em 100% -.06em 0)}to{clip-path:inset(-.14em -.1em -.06em -.1em)}}
 @keyframes destapa{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes borde{from{left:0;opacity:0}2%,98%{opacity:1}to{left:100%;opacity:0}}
@@ -102,18 +112,24 @@ h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;te
 @media(max-width:600px){.acciones .btn{flex:1 1 100%}}
 
 @media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
+  html:not(.lenis){scroll-behavior:smooth}
   /* Al cargar se destapa de izquierda a derecha, sin moverse: nunca pisa el párrafo */
   .t-carga .t-linea{animation:destapa-titulo .7s calc(var(--i)*110ms) cubic-bezier(.65,0,.15,1) both}
   @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
-    .t:not(.t-carga) .t-linea{view-timeline:--linea block}
-    .t:not(.t-carga) .t-trozo>span{animation:sube linear both;animation-timeline:--linea;animation-range:cover 4% cover 24%}
     .descubre{view-timeline:--foto block}
     .descubre>:is(picture,.marco-video){position:absolute;inset:0;animation:destapa linear both;animation-timeline:--foto;animation-range:cover 8% cover 42%}
     .descubre::after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:12px;margin-left:-6px;background:var(--green-bright);animation:borde linear both;animation-timeline:--foto;animation-range:cover 8% cover 42%}
   }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Grano de película: puntos claros, se notan en fotos y negros y no ensucian el crema.
+   Es una sola capa fija; cambia con el scroll, así que quieta no gasta nada. */
+body::after{content:"";position:fixed;z-index:14;inset:-120px;pointer-events:none;opacity:.34;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .97 1.5 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+@keyframes grano{0%{transform:none}25%{transform:translate(-70px,48px)}50%{transform:translate(56px,-92px)}75%{transform:translate(-38px,-60px)}100%{transform:translate(84px,74px)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){body::after{animation:grano steps(1) 60;animation-timeline:scroll(root)}}
+}
 
 /* Entre páginas: la foto del servicio crece hasta ser la portada (components/transicion.js) */
 .hero-media{view-transition-name:foto-servicio}
