@@ -3,7 +3,7 @@
 .sv-intro{display:grid;grid-template-columns:7fr 5fr;gap:var(--e6);align-items:center}
 .sv-intro .titulo{grid-column:1/-1}
 .sv-sello{display:flex;align-items:center;gap:var(--e2);margin-top:var(--e2);line-height:1.3;white-space:pre-line}
-.sv-sello strong{font:500 48px/1 var(--tit);color:var(--verde)}
+.sv-sello strong{font:400 44px/1 var(--tit);color:var(--verde)}
 .sv-intro-texto{display:grid;gap:var(--e2)}
 .sv-cabeza{margin-bottom:var(--e6)}
 .sv-lista{display:grid;grid-template-columns:1fr 1fr;gap:var(--e5) var(--e6)}
@@ -13,7 +13,7 @@
 .sv-proceso{display:grid;grid-template-columns:5fr 6fr;gap:var(--e8)}
 .sv-proceso .etiqueta{margin:var(--e2) 0 var(--e4)}
 .sv-proceso li{display:grid;grid-template-columns:64px 1fr;padding:var(--e3) 0 var(--e4);border-top:1px solid var(--raya)}
-.sv-num{font:500 22px/1.5 var(--tit);color:var(--verde)}
+.sv-num{font:400 20px/1.6 var(--tit);color:var(--verde)}
 .sv-cierre .titulo{white-space:pre-line}
 .sv-cierre .lema{margin:var(--e3) 0 var(--e4)}
 .sv-otros h2{font-size:26px;margin-bottom:var(--e3)}

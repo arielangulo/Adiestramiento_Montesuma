@@ -11,10 +11,10 @@
 .nav-bajo .nav-logo{width:62px}
 .nav-bajo .nav-logo img{filter:none}
 
-.nav-enlaces{position:relative;display:flex;align-items:center;gap:clamp(24px,2.9vw,44px);font-size:18px;line-height:1}
-.nav-enlaces>a,.nav-servicios>button{display:flex;align-items:center;gap:2px;min-height:44px;border:0;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px)/0 1px no-repeat;color:inherit;font:inherit;cursor:pointer;transition:background-size .3s ease-out}
+.nav-enlaces{position:relative;display:flex;align-items:center;gap:clamp(24px,2.9vw,44px);font:600 17px/1 var(--con);letter-spacing:.1em;text-transform:uppercase}
+.nav-enlaces>a,.nav-servicios>button{display:flex;align-items:center;gap:2px;min-height:44px;border:0;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px)/0 1px no-repeat;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:background-size .3s ease-out}
 .nav-enlaces>a:hover,.nav-servicios>button:hover{background-size:100% 1px}
-.nav-enlaces>.nav-cta{background-image:linear-gradient(var(--verde-claro),var(--verde-claro));background-size:100% 1px;font-weight:500}
+.nav-enlaces>.nav-cta{background-image:linear-gradient(var(--verde-claro),var(--verde-claro));background-size:100% 1px}
 .nav-enlaces>.nav-cta:hover{background-size:0 1px;background-position:100% calc(50% + 14px)}
 .nav-servicios{position:relative}
 .nav-servicios svg{font-size:20px;margin:-2px -4px 0 0;transition:transform .25s}
@@ -23,10 +23,10 @@
 .nav-lista{position:absolute;top:calc(100% + 16px);left:-32px;width:360px;padding:var(--e3) var(--e4) var(--e2);background:var(--crema);color:var(--negro);border:1px solid rgba(10,10,10,.12);box-shadow:0 16px 40px rgba(10,10,10,.14);transition:opacity .25s ease-out,transform .25s ease-out}
 .nav-lista[hidden]{display:none}
 @starting-style{.nav-lista:not([hidden]){opacity:0;transform:translateY(-8px)}}
-.nav-lista p{padding-bottom:var(--e2);font-size:16px;line-height:1.3;color:#50504b}
+.nav-lista p{padding-bottom:var(--e2);font:600 14px/1.3 var(--con);letter-spacing:.2em;color:var(--verde)}
 .nav-lista a{display:block;padding:14px 0 16px;border-top:1px solid rgba(10,10,10,.14)}
-.nav-lista strong{display:block;font:500 24px/1.2 var(--tit);letter-spacing:-.018em;transition:color .2s}
-.nav-lista span{display:block;margin-top:4px;font-size:16px;line-height:1.35;color:#50504b}
+.nav-lista strong{display:block;font:400 23px/1.25 var(--tit);letter-spacing:.01em;transition:color .2s}
+.nav-lista span{display:block;margin-top:4px;font:400 16px/1.35 var(--txt);letter-spacing:0;text-transform:none;color:#50504b}
 .nav-lista a:is(:hover,:focus-visible) strong{color:var(--verde)}
 
 .nav-menu{display:none;position:relative;place-content:center;gap:8px;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:inherit;cursor:pointer}
@@ -39,10 +39,10 @@
 .menu{width:100%;height:100%;max-width:none;max-height:none;padding:0 var(--m) var(--e4);border:0;background:var(--crema);color:var(--negro);overflow-y:auto}
 .menu-cabeza{display:flex;align-items:center;justify-content:space-between;height:var(--nav)}
 .menu-cabeza p{font-size:16px;line-height:1.3;color:#50504b}
-.menu-cabeza strong{display:block;font:500 22px/1.15 var(--tit);letter-spacing:-.018em;color:var(--negro)}
+.menu-cabeza strong{display:block;font:400 21px/1.25 var(--tit);letter-spacing:.01em;text-transform:uppercase;color:var(--negro)}
 .menu nav{margin-top:var(--e3)}
-.menu nav p{margin-bottom:var(--e1);font-size:17px;color:#50504b}
-.menu nav a{display:block;padding:8px 0;font:500 clamp(32px,9.4vw,52px)/1.15 var(--tit);letter-spacing:-.026em}
+.menu nav p{margin-bottom:var(--e1);font:600 14px/1.4 var(--con);letter-spacing:.2em;text-transform:uppercase;color:var(--verde)}
+.menu nav a{display:block;padding:8px 0;font:400 clamp(32px,9.4vw,52px)/1.2 var(--tit);text-transform:uppercase}
 .menu nav a:active{color:var(--verde)}
 .menu hr{height:1px;margin:var(--e2) 0;border:0;background:rgba(10,10,10,.18)}
 .menu{transition:opacity .3s ease-out,display .3s allow-discrete,overlay .3s allow-discrete;opacity:0}
