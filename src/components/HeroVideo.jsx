@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Foto from './Foto'
 
 // Video corto sin controles: dura menos de 5 segundos, se reproduce una vez al entrar
-// en pantalla y queda quieto (por eso no necesita botón de pausa, WCAG 2.2.2).
+// en pantalla y se desvanece a la foto fija (por eso no necesita botón de pausa, WCAG 2.2.2).
 // Se pausa al salir, y no existe si la persona pidió menos movimiento o ahorro de datos.
 export default function HeroVideo({ src, poster, alt, pos, posMovil, prioridad = true }) {
   const marco = useRef(null)
@@ -43,6 +43,7 @@ export default function HeroVideo({ src, poster, alt, pos, posMovil, prioridad =
           className={listo ? 'hero-video listo' : 'hero-video'}
           style={{ '--pos': pos, '--pos-movil': posMovil ?? pos }}
           onPlaying={() => setListo(true)}
+          onEnded={() => setListo(false)}
         />
       )}
     </div>

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import Foto from '../components/Foto'
 import Titulo from '../components/Titulo'
 import './Resultados.css'
@@ -15,8 +16,20 @@ const fotos = [
 // La galería se mueve de lado con el scroll. Sin soporte o con movimiento reducido
 // es una fila que se desliza a mano.
 export default function Resultados() {
+  const seccion = useRef(null)
+  // La fila avanza de lado: sus fotos se piden juntas al acercarse, para que ninguna entre vacía
+  useEffect(() => {
+    const ojo = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      ojo.disconnect()
+      e.target.querySelectorAll('img').forEach((img) => { img.loading = 'eager' })
+    }, { rootMargin: '100% 0px' })
+    ojo.observe(seccion.current)
+    return () => ojo.disconnect()
+  }, [])
+
   return (
-    <section className="resultados">
+    <section className="resultados" ref={seccion}>
       <div className="resultados-escena">
         <Titulo lineas={[['NUESTROS', 'RESULTADOS'], ['HABLAN POR', 'SÍ SOLOS']]} e={16.05} em={5.4} wm={75} parte={0.8} parteMovil={0.8} />
         <div className="resultados-marco" tabIndex={0} role="region" aria-label="Fotos de entrenamiento">
