@@ -28,7 +28,7 @@ export default function Foto({ n, alt, sizes = '100vw', pos, posMovil, prioridad
         style={style}
         loading={prioridad ? undefined : 'lazy'}
         fetchPriority={prioridad ? 'high' : undefined}
-        decoding={prioridad ? 'sync' : 'async'}
+        decoding="sync" // que ninguna foto entre a la pantalla antes de estar lista
         className={prioridad ? 'foto-lq' : undefined}
       />
     </picture>
