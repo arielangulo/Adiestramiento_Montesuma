@@ -3,7 +3,7 @@ const NEGOCIO_ID = `${SITIO}/#negocio`
 
 export const SEO = {
   '/': {
-    title: 'Adiestramiento canino en Cartago, Costa Rica | Montesuma',
+    title: 'Adiestramiento Montesuma | Adiestramiento canino en Costa Rica',
     description:
       'Más de 30 años de experiencia en adiestramiento canino en Cartago, Costa Rica: rastreo, protección, obediencia y hotelería canina. Tel. 8845-5565.',
   },
