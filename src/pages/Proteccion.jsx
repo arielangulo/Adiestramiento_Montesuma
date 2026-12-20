@@ -52,6 +52,7 @@ export default function Proteccion() {
   return (
     <ServicePageLayout
       service={data}
+      foto="poster-proteccion"
       media={<HeroVideo src="/video/proteccion.mp4" poster="poster-proteccion" alt="Perro sobre una rampa frente al ayudante con manga de protección" pos="50% 20%" posMovil="64% 50%" />}
     />
   )

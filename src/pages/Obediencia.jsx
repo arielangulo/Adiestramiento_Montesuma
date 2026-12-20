@@ -52,6 +52,7 @@ export default function Obediencia() {
   return (
     <ServicePageLayout
       service={data}
+      foto="poster-obediencia"
       media={<HeroVideo src="/video/obediencia.mp4" poster="poster-obediencia" alt="Adiestrador con un perro negro en posición de talón" pos="50% 10%" posMovil="56% 50%" />}
     />
   )

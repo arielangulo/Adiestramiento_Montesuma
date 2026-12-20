@@ -52,6 +52,7 @@ export default function Rastreo() {
   return (
     <ServicePageLayout
       service={data}
+      foto="dog-tracking"
       media={<Foto n="dog-tracking" alt="Adiestrador guía a un perro negro que sigue un rastro sobre el zacate" pos="50% 60%" posMovil="68% 50%" prioridad />}
     />
   )

@@ -36,7 +36,7 @@ export default function HeroVideo({ src, poster, alt, pos, posMovil, prioridad =
 
   return (
     <div className="marco-video" ref={marco}>
-      <Foto n={poster} alt={alt} pos={pos} posMovil={posMovil} sizes="(max-width: 960px) 125vh, 100vw" prioridad={prioridad} />
+      <Foto n={poster} alt={alt} pos={pos} posMovil={posMovil} sizes="100vw" prioridad={prioridad} />
       {cerca && (
         <video
           src={src} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1}

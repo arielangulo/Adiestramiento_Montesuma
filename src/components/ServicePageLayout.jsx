@@ -6,6 +6,7 @@ import fotos from '../data/fotos.json'
 import Footer from './Footer'
 import Foto from './Foto'
 import Hero from './Hero'
+import { Separador, Silueta } from './Marca'
 import './ServicePageLayout.css'
 
 function FotoEntera({ foto, sizes, children }) {
@@ -13,18 +14,18 @@ function FotoEntera({ foto, sizes, children }) {
   return <div className="foto foto-entera" style={{ '--p': w / h }}><Foto {...foto} sizes={sizes} />{children}</div>
 }
 
-export default function ServicePageLayout({ service, media }) {
+// `foto`: la foto o el póster del hero, para que el alto siga su proporción
+export default function ServicePageLayout({ service, media, foto }) {
+  const [arriba, abajo] = service.titulo.lineas
+  // "Servicio de … · Adiestramiento Montesuma": si no cabe en una línea, corta en el punto y no lo deja colgando
+  const [servicio, marca] = service.label.split(' · ')
+  const rotulo = <><span>{servicio}</span><span className="hero-punto"> · </span><span>{marca}</span></>
   return (
     <div className={`sv sv-${service.forma}`}>
-      <Hero titulo={service.titulo.lineas.join(' ')} media={media} texto={service.tagline} />
-
-      <div className="bloque sv-barra">
-        <p className="etiqueta">{service.label}</p>
-        <div className="acciones">
-          <a className="btn" href={WHATSAPP.consulta} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Consultar ahora</a>
-          <a className="btn btn-linea" href="#mas-info">Ver más info</a>
-        </div>
-      </div>
+      <Hero titulo={<>{arriba} <span>{abajo}</span></>} rotulo={rotulo} texto={service.tagline} media={media} proporcion={fotos[foto].h / fotos[foto].w}>
+        <a className="btn" href={WHATSAPP.consulta} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Consultar ahora</a>
+        <a className="btn btn-linea" href="#mas-info">Ver más info</a>
+      </Hero>
 
       <section className="bloque sv-intro" id="mas-info">
         <h2 className="titulo">{service.introTitle}</h2>
@@ -65,6 +66,7 @@ export default function ServicePageLayout({ service, media }) {
       </section>
 
       <section className="bloque negro sv-cierre">
+        <Silueta />
         <div className="sv-cierre-texto">
           <h2 className="titulo">{service.ctaTitle}</h2>
           <p className="lema">{service.ctaSub}</p>
@@ -82,8 +84,11 @@ export default function ServicePageLayout({ service, media }) {
         <div>
           {service.others.map((o) => (
             <Link to={o.href} key={o.href}>
-              <div className="foto"><Foto {...o.img} alt="" sizes="(max-width: 960px) 100vw, 50vw" /></div>
-              <h3>{o.title}</h3>
+              <div className="foto">
+                <Foto {...o.img} alt="" sizes="(max-width: 960px) 100vw, 50vw" />
+                <Separador />
+                <h3>{o.title}</h3>
+              </div>
               <span className="sv-ver">Ver servicio <MdArrowForward aria-hidden="true" /></span>
             </Link>
           ))}

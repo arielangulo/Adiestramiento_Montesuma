@@ -1,9 +1,10 @@
 import './Hero.css'
 
-// Foto a pantalla completa con el título encima. `children` son los botones; `rotulo` y `cierre`, solo de la portada.
-export default function Hero({ titulo, rotulo, texto, media, cierre, className = '', children }) {
+// Foto de borde a borde con el texto a la izquierda. El alto sigue la proporción de la foto
+// (`proporcion` = alto / ancho), para no recortarla ni estirarla de más. `children` son los botones.
+export default function Hero({ titulo, rotulo, texto, media, cierre, proporcion, className = '', children }) {
   return (
-    <section className={`hero ${className}`}>
+    <section className={`hero ${className}`} style={proporcion ? { '--prop': proporcion } : undefined}>
       <div className="hero-foto">{media}</div>
       <div className="hero-texto">
         <h1>{titulo}</h1>

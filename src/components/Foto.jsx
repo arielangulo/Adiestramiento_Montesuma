@@ -4,12 +4,13 @@ const archivo = (n, ext, w) => `/img/${n}-${w}.${ext}`
 const conjunto = (n, ext) => fotos[n].ws.map((w) => `${archivo(n, ext, w)} ${w}w`).join(', ')
 
 // Foto responsive AVIF/WebP. Con un solo tamaño va el archivo directo: el navegador no elige ni corrige la medida
-export default function Foto({ n, alt, sizes = '100vw', pos, prioridad = false }) {
+export default function Foto({ n, alt, sizes = '100vw', pos, posMovil, prioridad = false }) {
   const { w, h, ws } = fotos[n]
   const medio = ws.find((x) => x >= 640) ?? ws.at(-1)
   const unica = ws.length === 1
   const style = {
     '--pos': pos,
+    '--pos-movil': posMovil,
     '--color': prioridad ? fotos[n].color : undefined,
     '--lq': prioridad ? `url("${fotos[n].lq}")` : undefined,
   }
