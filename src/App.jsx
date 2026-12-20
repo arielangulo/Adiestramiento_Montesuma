@@ -1,8 +1,7 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { SEO, NO_ENCONTRADA, canonica } from './data/seo'
-import { paginaLista } from './components/transicion'
-import { desplazar, iniciarMovimiento, saltar } from './components/movimiento'
+import { useEntradas } from './components/entradas'
 import Navbar from './components/Navbar'
 import BarraMovil from './components/BarraMovil'
 import Home from './pages/Home'
@@ -30,25 +29,20 @@ function useNavegacion(main) {
     document.querySelector('meta[name=description]')?.setAttribute('content', seo.description)
     document.querySelector('link[rel=canonical]')?.setAttribute('href', canonica(pathname))
 
-    if (tipo === 'POP') {
-      paginaLista()
-      return
-    }
+    if (tipo === 'POP') return
     if (hash) {
-      const destino = document.getElementById(hash.slice(1))
-      if (destino) (mismaPagina ? desplazar : saltar)(destino)
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: mismaPagina ? 'auto' : 'instant' })
     } else {
-      saltar()
+      window.scrollTo({ top: 0, behavior: 'instant' })
       main.current?.focus({ preventScroll: true })
     }
-    paginaLista()
   }, [pathname, hash, key, tipo, main])
 }
 
 export default function App() {
   const main = useRef(null)
   useNavegacion(main)
-  useEffect(() => { iniciarMovimiento() }, [])
+  useEntradas(useLocation().pathname)
 
   return (
     <>

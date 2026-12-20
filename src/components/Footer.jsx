@@ -17,16 +17,16 @@ const secciones = [
 
 export default function Footer() {
   return (
-    <footer className="pie">
-      <div className="pie-arriba">
+    <footer className="bloque pie">
+      <div className="pie-arriba grilla">
         <Link to="/" className="pie-marca">
-          <img className="logo-crema" src="/img/logo-264.webp" alt="" width="264" height="261" loading="lazy" />
-          <span><strong>ADIESTRAMIENTO MONTESUMA</strong> Costa Rica</span>
+          <img src="/img/logo-264.webp" alt="" width="264" height="261" loading="lazy" />
+          <span><strong>Adiestramiento Montesuma</strong> Costa Rica</span>
         </Link>
-        <nav className="pie-servicios" aria-label="Servicios">
+        <nav className="pie-lista" aria-label="Servicios">
           {servicios.map(([texto, href]) => <Link key={href} to={href}>{texto}</Link>)}
         </nav>
-        <nav className="pie-enlaces" aria-label="Pie de página">
+        <nav className="pie-lista" aria-label="Pie de página">
           {secciones.map(([texto, href]) => <Link key={href} to={href}>{texto}</Link>)}
         </nav>
         <div className="pie-contacto">
@@ -36,7 +36,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="pie-creditos">
-        <p>Diseñado y desarrollado por <a href="https://www.arielangulo.com">Ariel Angulo Méndez</a></p>
+        <p>Diseñado y desarrollado por <a className="enlace" href="https://www.arielangulo.com">Ariel Angulo Méndez</a></p>
         <p>© 2026 Adiestramiento Montesuma. Todos los derechos reservados.</p>
       </div>
     </footer>

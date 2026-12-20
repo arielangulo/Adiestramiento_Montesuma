@@ -1,17 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { FaBars, FaTimes } from 'react-icons/fa'
+import { Link, useLocation } from 'react-router-dom'
 import { MdExpandMore } from 'react-icons/md'
-import Foto from './Foto'
-import { desplazar } from './movimiento'
-import { irConFoto } from './transicion'
 import { TELEFONO, TEL_HREF } from '../data/contacto'
 import './Navbar.css'
 
 const servicios = [
-  { label: 'Rastreo', href: '/rastreo', desc: 'Tracking & búsqueda', foto: { n: 'dog-tracking', pos: '66% 60%' } },
-  { label: 'Protección', href: '/proteccion', desc: 'Guardia y trabajo de mordida', foto: { n: 'dog-proteccion', pos: '50% 45%' } },
-  { label: 'Obediencia', href: '/obediencia', desc: 'Control y comunicación', foto: { n: 'poster-obediencia' } },
+  ['Rastreo', '/rastreo', 'Tracking & búsqueda'],
+  ['Protección', '/proteccion', 'Guardia y trabajo de mordida'],
+  ['Obediencia', '/obediencia', 'Control y comunicación'],
 ]
 
 const secciones = [
@@ -26,10 +22,9 @@ export default function Navbar() {
   const boton = useRef(null)
   const menu = useRef(null)
   const { pathname } = useLocation()
-  const navigate = useNavigate()
 
   useEffect(() => {
-    const alBajar = () => setBajo(window.scrollY > 60)
+    const alBajar = () => setBajo(window.scrollY > 40)
     alBajar()
     addEventListener('scroll', alBajar, { passive: true })
     return () => removeEventListener('scroll', alBajar)
@@ -52,11 +47,11 @@ export default function Navbar() {
   const cerrar = () => { setAbierto(false); menu.current?.close() }
   const alInicio = () => {
     cerrar()
-    if (pathname === '/') desplazar(0)
+    if (pathname === '/') window.scrollTo({ top: 0 })
   }
 
   return (
-    <header className={bajo || abierto ? 'nav nav-bajo' : 'nav'}>
+    <header className={bajo ? 'nav nav-bajo' : 'nav'}>
       <Link to="/" className="nav-logo" onClick={alInicio}>
         <img src="/img/logo-264.webp" alt="Adiestramiento Montesuma, inicio" width="264" height="261" />
       </Link>
@@ -68,33 +63,26 @@ export default function Navbar() {
           </button>
           <div className="nav-lista" id="nav-lista" hidden={!abierto}>
             <p>Nuestros Servicios</p>
-            {servicios.map((s, i) => (
-              <Link key={s.href} to={s.href} className="con-foto" style={{ '--i': i }} onClick={(ev) => { if (!irConFoto(ev, navigate, s.href, ev.currentTarget.querySelector('.foto'), cerrar)) cerrar() }}>
-                <span className="foto"><Foto {...s.foto} alt="" sizes="30vw" /></span>
-                <strong>{s.label}</strong> <span className="nav-desc">{s.desc}</span>
-              </Link>
+            {servicios.map(([nombre, href, desc]) => (
+              <Link key={href} to={href} onClick={cerrar}><strong>{nombre}</strong> <span>{desc}</span></Link>
             ))}
           </div>
         </div>
         {secciones.map(([t, href]) => <Link key={href} to={href}>{t}</Link>)}
-        <a className="nav-tel" href={TEL_HREF}>{TELEFONO}</a>
-        <Link className="btn" to="/#contacto">Contáctenos</Link>
+        <a href={TEL_HREF}>{TELEFONO}</a>
+        <Link className="nav-cta" to="/#contacto">Contáctenos</Link>
       </nav>
 
-      <button type="button" className="nav-hamburguesa" aria-label="Menú" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
-        <FaBars aria-hidden="true" />
-      </button>
+      <button type="button" className="nav-menu" aria-label="Menú" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><i /><i /></button>
 
       <dialog className="menu" ref={menu} aria-label="Menú">
         <div className="menu-cabeza">
-          <p><strong>MONTESUMA</strong> Costa Rica</p>
-          <button type="button" className="nav-hamburguesa" aria-label="Cerrar menú" onClick={cerrar}><FaTimes aria-hidden="true" /></button>
+          <p><strong>Montesuma</strong> Costa Rica</p>
+          <button type="button" className="nav-menu nav-cerrar" aria-label="Cerrar menú" onClick={cerrar}><i /><i /></button>
         </div>
         <nav aria-label="Menú móvil">
           <p>Servicios de Entrenamiento</p>
-          {servicios.map((s) => (
-            <Link key={s.href} to={s.href} onClick={cerrar}>{s.label} <span className="foto"><Foto {...s.foto} alt="" sizes="110px" /></span></Link>
-          ))}
+          {servicios.map(([nombre, href]) => <Link key={href} to={href} onClick={cerrar}>{nombre}</Link>)}
           <hr />
           {secciones.map(([t, href]) => <Link key={href} to={href} onClick={cerrar}>{t}</Link>)}
           <Link to="/#contacto" onClick={cerrar}>Contáctenos</Link>

@@ -1,14 +1,19 @@
-import Titulo from './Titulo'
 import './Hero.css'
 
-// Portada a pantalla completa. `titulo` son las props de Titulo. En los servicios,
-// `servicio` marca la foto que recibe la transición entre páginas.
-export default function Hero({ titulo, media, texto, servicio }) {
+// Foto a pantalla completa con el título encima. `children` son los botones.
+export default function Hero({ titulo, texto, media, className = '', children }) {
   return (
-    <section className={servicio ? 'portada' : 'portada portada-inicio'}>
-      <div className={servicio ? 'portada-foto hero-media' : 'portada-foto'}>{media}</div>
-      <Titulo as="h1" carga {...titulo} />
-      {texto && <p className="portada-desc">{texto}</p>}
+    <section className={`hero ${className}`}>
+      <div className="hero-foto">{media}</div>
+      <div className="hero-texto">
+        <h1>{titulo}</h1>
+        {(texto || children) && (
+          <div className="hero-pie">
+            {texto && <p>{texto}</p>}
+            {children && <div className="acciones">{children}</div>}
+          </div>
+        )}
+      </div>
     </section>
   )
 }

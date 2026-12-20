@@ -1,5 +1,0 @@
-/* Las tres disciplinas en letra gigante, de lado a lado */
-.tira{position:relative;overflow:clip;padding:clamp(34px,4.6cqw,84px) 0 clamp(30px,4.2cqw,76px)}
-.tira-fila{display:flex;width:max-content;font:900 clamp(84px,15.5cqw,300px)/.8 var(--tit);font-stretch:125%;letter-spacing:-.03em;white-space:pre;text-transform:uppercase;will-change:transform}
-.tira-fila i{font-style:normal;color:var(--green)}
-@media(max-width:960px){.tira-fila{font-size:24cqw;font-stretch:100%}}
