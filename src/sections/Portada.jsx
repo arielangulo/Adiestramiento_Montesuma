@@ -1,6 +1,7 @@
 import Cifra from '../components/Cifra'
 import Foto from '../components/Foto'
 import Hero from '../components/Hero'
+import Rastro from '../components/Rastro'
 import './Portada.css'
 
 const cifras = [
@@ -18,7 +19,7 @@ export default function Portada() {
         texto="Transformamos perros en compañeros extraordinarios. Metodología profesional. Resultados reales. Desde Costa Rica para el mundo."
       />
       <div className="cifras tramo crema">
-        <span className="rastro rastro-L rastro-entra" aria-hidden="true"><i className="rastro-cruza" /><i className="rastro-baja" /></span>
+        <Rastro entra />
         {cifras.map(([n, t]) => <p key={t}><Cifra valor={n} /> <span>{t}</span></p>)}
       </div>
     </>

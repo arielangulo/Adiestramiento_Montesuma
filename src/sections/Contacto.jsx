@@ -20,7 +20,7 @@ export default function Contacto() {
         </div>
       </div>
       <div className="contacto-accion tramo">
-        <span className="rastro rastro-L rastro-fin" aria-hidden="true"><i className="rastro-baja" /><i className="rastro-cruza" /></span>
+        <Rastro fin />
         <div className="acciones">
           <a className="btn btn-wa" href={WHATSAPP.contacto} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Escribir por WhatsApp</a>
           <a className="btn btn-linea" href={FACEBOOK} target="_blank" rel="noreferrer"><FaFacebook aria-hidden="true" /> Visitar en Facebook</a>

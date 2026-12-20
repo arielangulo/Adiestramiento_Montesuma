@@ -1,34 +1,52 @@
-/* El rastro: la línea verde que baja por la página y termina en WhatsApp */
+/* El rastro: la línea verde que baja por la página y termina en WhatsApp.
+   Cada tramo es una ventana (i) y la línea (b) se desliza adentro, con la punta adelante. */
 .rastro{position:absolute;inset:0;pointer-events:none}
-.rastro i{position:absolute;display:block;z-index:3;pointer-events:none;background:var(--rastro,var(--green-bright))}
-.rastro-baja{top:0;bottom:0;width:var(--rt);transform-origin:top}
-.rastro-L .rastro-baja{left:calc(var(--rx) - var(--rt)/2)}
-.rastro-R .rastro-baja{right:calc(var(--rx) - var(--rt)/2)}
-.rastro-cruza{top:calc(var(--rt)/-2);left:calc(var(--rx) - var(--rt)/2);right:calc(var(--rx) - var(--rt)/2);height:var(--rt)}
-.rastro-L .rastro-cruza{transform-origin:right}
-.rastro-R .rastro-cruza{transform-origin:left}
+.rastro i{position:absolute;display:block;z-index:3;overflow:clip}
+.rastro b{position:absolute;background:var(--rastro,var(--green-bright))}
+.rastro b::after{content:"";position:absolute;width:var(--ro);height:var(--ro);background:var(--objeto,var(--white));opacity:0}
+
+.rastro-baja{top:0;bottom:0;width:var(--ro)}
+.rastro-baja b{inset:0 auto 0 calc((var(--ro) - var(--rt))/2);width:var(--rt)}
+.rastro-baja b::after{bottom:0;left:calc((var(--rt) - var(--ro))/2)}
+.rastro-L .rastro-baja{left:calc(var(--rx) - var(--ro)/2)}
+.rastro-R .rastro-baja{right:calc(var(--rx) - var(--ro)/2)}
+
+.rastro-cruza{top:calc(var(--ro)/-2);left:calc(var(--rx) - var(--rt)/2);right:calc(var(--rx) - var(--rt)/2);height:var(--ro)}
+.rastro-cruza b{inset:calc((var(--ro) - var(--rt))/2) 0 auto;height:var(--rt)}
+.rastro-cruza b::after{top:calc((var(--rt) - var(--ro))/2);left:0}
+.rastro-R .rastro-cruza b::after{left:auto;right:0}
+.rastro-entra .rastro-cruza{right:0}
+
 .rastro i.rastro-objeto{top:calc(var(--ro)/-2);width:var(--ro);height:var(--ro);background:var(--objeto,var(--white));z-index:4}
-/* Primer tramo de la portada: entra desde el borde derecho */
-.rastro.rastro-entra .rastro-cruza{right:0;transform-origin:right}
 .rastro-L .rastro-objeto{right:calc(var(--rx) - var(--ro)/2)}
 .rastro-R .rastro-objeto{left:calc(var(--rx) - var(--ro)/2)}
 
 /* Tramo final: medio tramo hacia abajo y entra al botón */
-.rastro-fin i{position:absolute;display:block;z-index:3;pointer-events:none;background:var(--green-bright)}
-.rastro-fin .rastro-baja{left:calc(var(--rx) - var(--rt)/2);bottom:auto;height:calc(var(--btn)/2 + var(--rt)/2)}
-.rastro-fin .rastro-cruza{left:calc(var(--rx) - var(--rt)/2);right:auto;width:calc(var(--g) - var(--rx) + var(--rt)/2);top:calc(var(--btn)/2 - var(--rt)/2);transform-origin:left}
+.rastro-fin .rastro-baja{bottom:auto;height:calc(var(--btn)/2 + var(--rt)/2)}
+.rastro-fin .rastro-cruza{left:calc(var(--rx) - var(--rt)/2);right:auto;width:calc(var(--g) - var(--rx) + var(--rt)/2);top:calc(var(--btn)/2 - var(--ro)/2)}
 
 @keyframes traza-y{from{transform:scaleY(0)}}
 @keyframes traza-x{from{transform:scaleX(0)}}
+@keyframes rastrea-y{from{transform:translateY(-100%)}}
+@keyframes rastrea-izq{from{transform:translateX(100%)}}
+@keyframes rastrea-der{from{transform:translateX(-100%)}}
+@keyframes punta{0%,97%{opacity:1}100%{opacity:0}}
 @keyframes aparece{from{transform:scale(0)}}
 
 @media(prefers-reduced-motion:no-preference){
-  /* Se traza con el scroll; sin soporte queda dibujado completo */
+  /* La punta va siempre a la misma altura de la pantalla; sin soporte queda dibujado completo */
   @supports (animation-timeline:view()) and (animation-range:entry-crossing 0% entry-crossing 100%){
-    .rastro .rastro-baja{animation:traza-y linear both;animation-timeline:view(block 0 25%);animation-range:entry-crossing 0% entry-crossing 100%}
-    .rastro-gira .rastro-baja{animation-range-start:entry-crossing 16vh}
-    .rastro .rastro-cruza{animation:traza-x linear both;animation-timeline:view(block 0 25%);animation-range:cover 0vh cover 16vh}
-    .rastro .rastro-objeto{animation:aparece linear both;animation-timeline:view(block 0 25%);animation-range:cover 0vh cover 6vh}
-    .rastro-fin .rastro-cruza{animation-range:cover 4vh cover 12vh}
+    .rastro{--cruce:30vh}
+    .rastro-baja{view-timeline:--baja block;view-timeline-inset:0 30%}
+    .rastro-cruza{view-timeline:--cruza block;view-timeline-inset:0 30%}
+    .rastro-baja b{animation:rastrea-y linear both;animation-timeline:--baja;animation-range:entry-crossing 0% entry-crossing 100%}
+    .rastro-baja b::after{animation:punta linear both;animation-timeline:--baja;animation-range:entry-crossing 0% entry-crossing 100%}
+    .rastro-gira .rastro-baja b,.rastro-gira .rastro-baja b::after{animation-range-start:entry-crossing var(--cruce)}
+    .rastro-cruza b{animation:rastrea-izq linear both;animation-timeline:--cruza;animation-range:cover 0vh cover var(--cruce)}
+    .rastro-R .rastro-cruza b,.rastro-fin .rastro-cruza b{animation-name:rastrea-der}
+    .rastro-cruza b::after{animation:punta linear both;animation-timeline:--cruza;animation-range:cover 0vh cover var(--cruce)}
+    .rastro .rastro-objeto{animation:aparece linear both;animation-timeline:view(block 0 30%);animation-range:cover 0vh cover 5vh}
+    .rastro-fin .rastro-cruza b{animation-range:cover 4vh cover 12vh}
+    .rastro-fin b::after{display:none}
   }
 }
