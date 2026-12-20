@@ -1,12 +1,13 @@
 /* Fija y fuera de main: aquí el margen se mide en % de la ventana visible */
 .nav,.menu{--m:max(clamp(22px,6.1%,96px),calc((100% - 1560px)/2))}
-.nav{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;height:var(--nav);padding:0 var(--m);color:var(--crema);transition:height .35s ease-out,color .3s}
-.nav::before{content:"";position:absolute;inset:0;background:var(--crema);border-bottom:1px solid rgba(10,10,10,.12);box-shadow:0 4px 24px rgba(10,10,10,.06);opacity:0;transition:opacity .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;height:var(--nav);padding:0 var(--m);color:var(--crema);transition:height .35s ease-out}
+.nav::before{content:"";position:absolute;inset:0;background:var(--crema);border-bottom:1px solid rgba(10,10,10,.12);box-shadow:0 4px 24px rgba(10,10,10,.06);opacity:0}
 .nav-bajo{height:var(--nav-bajo);color:var(--negro)}
 .nav-bajo::before{opacity:1}
-/* Un solo archivo de logo: en crema sobre la foto, en su verde con la barra crema */
+/* Un solo archivo de logo: en crema sobre la foto, en su verde con la barra crema.
+   Fondo, logo y letras cambian en el mismo cuadro, sin transición: nunca crema sobre crema */
 .nav-logo{position:relative;width:84px;transition:width .35s ease-out}
-.nav-logo img{width:100%;height:auto;filter:brightness(0) invert(.965);transition:filter .3s}
+.nav-logo img{width:100%;height:auto;filter:brightness(0) invert(.965)}
 .nav-bajo .nav-logo{width:62px}
 .nav-bajo .nav-logo img{filter:none}
 
