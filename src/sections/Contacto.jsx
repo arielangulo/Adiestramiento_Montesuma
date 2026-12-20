@@ -1,10 +1,12 @@
 import { FaWhatsapp, FaFacebook } from 'react-icons/fa'
 import { FACEBOOK, MAPA, TELEFONO, TEL_HREF, WHATSAPP } from '../data/contacto'
+import { Silueta } from '../components/Marca'
 import './Contacto.css'
 
 export default function Contacto() {
   return (
-    <section className="bloque negro contacto diferida" style={{ '--alto': '978px' }} id="contacto">
+    <section className="bloque negro contacto diferida" style={{ '--alto': '1022px' }} id="contacto">
+      <Silueta />
       <div className="contacto-cabeza" data-entra>
         <div>
           <p className="etiqueta">Contáctenos</p>
@@ -18,7 +20,7 @@ export default function Contacto() {
             <a className="btn" href={WHATSAPP.contacto} target="_blank" rel="noreferrer"><FaWhatsapp aria-hidden="true" /> Escribir por WhatsApp</a>
             <a className="btn btn-linea" href={FACEBOOK} target="_blank" rel="noreferrer"><FaFacebook aria-hidden="true" /> Visitar en Facebook</a>
           </div>
-          <p className="etiqueta">También podés llamar directamente al mismo número</p>
+          <p className="tenue">También podés llamar directamente al mismo número</p>
         </div>
       </div>
 

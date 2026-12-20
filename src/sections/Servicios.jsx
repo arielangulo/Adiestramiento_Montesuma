@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Foto from '../components/Foto'
+import { Separador } from '../components/Marca'
 import './Servicios.css'
 
 const servicios = [
@@ -25,7 +26,7 @@ const servicios = [
 
 export default function Servicios() {
   return (
-    <section className="bloque servicios diferida" style={{ '--alto': '2610px' }} id="servicios">
+    <section className="bloque servicios diferida" style={{ '--alto': '2626px' }} id="servicios">
       <div className="cabeza grilla" data-entra>
         <h2 className="titulo">Formación Profesional</h2>
         <div className="cabeza-apoyo">
@@ -38,6 +39,7 @@ export default function Servicios() {
           <article className="tarjeta" key={s.href} data-entra style={{ '--i': i }}>
             <div className="foto tarjeta-foto">
               <Foto {...s.foto} sizes="(max-width: 820px) 100vw, 30vw" />
+              <Separador />
               <h3>{s.title}</h3>
             </div>
             <div className="tarjeta-texto">

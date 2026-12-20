@@ -12,7 +12,7 @@ const features = [
 
 export default function Campo() {
   return (
-    <section className="diferida" id="campo" style={{ '--alto': '2088px' }}>
+    <section className="diferida" id="campo" style={{ '--alto': '2100px' }}>
       <div className="panorama">
         <Foto n="campo-panorama" alt="Vista panorámica del campo de entrenamiento en Cartago, con conos, vallas y rampa" sizes="(max-width: 820px) 780px, 100vw" />
         <p data-entra>En nuestro campo se entrena de verdad</p>

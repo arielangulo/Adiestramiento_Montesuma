@@ -1,7 +1,7 @@
 .panorama{position:relative;color:var(--crema);background:var(--negro)}
 .panorama img{width:100%;height:auto;min-height:400px;max-height:min(34cqw,680px);object-fit:cover}
 .panorama::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(10,10,10,.78),rgba(10,10,10,0))}
-.panorama p{position:absolute;z-index:1;left:var(--m);right:var(--m);bottom:var(--e5);font:500 clamp(28px,3.4cqw,56px)/1.1 var(--tit);letter-spacing:-.026em;text-wrap:balance}
+.panorama p{position:absolute;z-index:1;left:var(--m);right:var(--m);bottom:var(--e5);font:400 clamp(30px,3.9cqw,68px)/1.15 var(--tit);text-transform:uppercase;text-wrap:balance}
 .campo-texto{grid-column:1/8}
 .campo-texto .titulo{margin:var(--e1) 0 var(--e4)}
 .campo-texto p:not(.etiqueta){max-width:62ch}

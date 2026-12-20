@@ -2,7 +2,7 @@
 .equipo-cabeza .lema{margin:var(--e3) 0 var(--e1)}
 .persona{grid-column:span 4}
 .persona .foto{aspect-ratio:4/5}
-.persona h3{margin-top:var(--e3);font-size:clamp(28px,2.4cqw,40px);line-height:1.1;letter-spacing:-.024em}
+.persona h3{margin-top:var(--e3);font-size:clamp(28px,2.5cqw,42px);line-height:1.2}
 .persona .etiqueta{margin:6px 0 var(--e2)}
 @media(max-width:820px){
   .equipo{display:block}
@@ -11,6 +11,6 @@
   /* Retrato al tamaño que la foto aguanta nítida; nombre al lado, biografía debajo */
   .persona{display:grid;grid-template-columns:44% 1fr;column-gap:20px;align-items:end}
   .persona-bio{grid-column:1/-1;margin-top:var(--e3)}
-  .persona .etiqueta{margin-bottom:0}
+  .persona .etiqueta{margin-bottom:0;letter-spacing:.08em;line-height:1.35}
   .persona+.persona{margin-top:var(--e6)}
 }

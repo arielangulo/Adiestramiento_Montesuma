@@ -18,7 +18,7 @@ const equipo = [
 
 export default function Equipo() {
   return (
-    <section className="bloque equipo grilla diferida" style={{ '--alto': '1008px' }} id="equipo">
+    <section className="bloque equipo grilla diferida" style={{ '--alto': '1016px' }} id="equipo">
       <div className="equipo-cabeza" data-entra>
         <h2 className="titulo">Nuestro Equipo</h2>
         <p className="lema">Dos profesionales. Un solo estándar.</p>

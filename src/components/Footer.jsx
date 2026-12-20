@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { TELEFONO, TEL_HREF } from '../data/contacto'
+import { Separador } from './Marca'
 import './Footer.css'
 
 const servicios = [
@@ -35,6 +36,7 @@ export default function Footer() {
           <p>Cartago, Costa Rica</p>
         </div>
       </div>
+      <Separador />
       <div className="pie-creditos">
         <p>Diseñado y desarrollado por <a className="enlace" href="https://www.arielangulo.com">Ariel Angulo Méndez</a></p>
         <p>© 2026 Adiestramiento Montesuma. Todos los derechos reservados.</p>
