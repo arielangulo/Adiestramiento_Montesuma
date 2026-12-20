@@ -14,7 +14,6 @@ const servicios = [
     foto: { n: 'portada-proteccion', alt: 'Pastor alemán muerde la manga del ayudante' },
     desc: '¿Quiere un perro que muerda, o un perro entrenado? Formamos perros de protección real: controlados, obedientes y capaces.',
     items: ['Protección personal y familiar', 'Trabajo de mordida IGP', 'Control total bajo presión', 'Guardia perimetral'],
-    tagline: '¿Quiere un perro que muerda o un perro entrenado?',
   },
   {
     title: 'Obediencia', href: '/obediencia',
@@ -26,7 +25,7 @@ const servicios = [
 
 export default function Servicios() {
   return (
-    <section className="bloque servicios" id="servicios">
+    <section className="bloque servicios diferida" style={{ '--alto': '2610px' }} id="servicios">
       <div className="cabeza grilla" data-entra>
         <h2 className="titulo">Formación Profesional</h2>
         <div className="cabeza-apoyo">
@@ -42,7 +41,6 @@ export default function Servicios() {
               <h3>{s.title}</h3>
             </div>
             <div className="tarjeta-texto">
-              {s.tagline && <p className="lema">{s.tagline}</p>}
               <p>{s.desc}</p>
             </div>
             <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
