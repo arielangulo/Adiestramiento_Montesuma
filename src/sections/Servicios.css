@@ -1,53 +1,68 @@
 .servicios-cabeza{padding:var(--aire) var(--g)}
 .servicios-cabeza>div{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px}
-.servicio-texto{position:relative;z-index:2;display:grid;gap:16px;align-content:start;max-width:44ch}
-.servicio-lista{position:relative;z-index:2}
-.servicio li{padding:13px 0 12px;border-top:3px solid var(--raya);font:900 clamp(18px,1.75cqw,29px)/1 var(--tit);font-stretch:108%;letter-spacing:-.02em;text-transform:uppercase}
-.servicio .btn{margin-top:20px}
 
-/* 01: a sangre; el texto sobre el zacate y el nombre pisando el suelo */
-.servicio-1{display:grid;grid-template-columns:minmax(0,25%) minmax(0,28%) 1fr;grid-template-rows:1fr auto auto;gap:40px clamp(28px,2.8cqw,50px);min-height:min(100svh,1080px);padding:calc(var(--arriba) + 28px) var(--g) 30px;--raya:rgba(245,245,240,.6)}
-.servicio-1 .servicio-foto{position:absolute;inset:0}
-.servicio-1 picture::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.8),rgba(10,10,10,.5) 45%,transparent 66%),linear-gradient(0deg,rgba(10,10,10,.6),transparent 40%)}
-.servicio-1 li{padding:11px 0 10px;font-size:min(1.45cqw,24px);font-stretch:100%}
-.servicio-1 h3{grid-area:3/1/4/4}
-.servicio-1 .servicio-texto{grid-area:2/1}
-.servicio-1 .servicio-lista{grid-area:2/2}
+/* Cada disciplina: la foto queda fija a pantalla completa y el nombre y el texto avanzan encima.
+   La ventana mide lo que mide el artículo, así la siguiente entra como un telón. */
+.servicio{--alto-foto:100svh;--fs:calc(var(--ancho)/var(--e-nombre));padding:0 var(--g)}
+.servicio-1{--e-nombre:6.3}.servicio-2{--e-nombre:8.55}.servicio-3{--e-nombre:8.02}
+.servicio-ventana{position:absolute;inset:0;overflow:clip;background:var(--black)}
+.servicio-fija{position:sticky;top:0;height:var(--alto-foto);overflow:clip}
+.servicio .servicio-foto{position:absolute;inset:0;background:none}
+.servicio .servicio-foto::before{display:none}
+.servicio h3{z-index:3;padding-top:calc(100svh - var(--fs)*.89 - 40px)}
+.servicio-cuerpo{position:relative;z-index:2;display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6cqw,110px);align-items:start;padding:56px 0 34svh}
+/* Sombra que sube con el texto para que se lea sobre cualquier foto */
+.servicio-cuerpo::before{content:"";position:absolute;z-index:-1;inset:-62svh calc(var(--g)*-1) 0;background:linear-gradient(180deg,transparent,rgba(10,10,10,.42) 34svh,rgba(10,10,10,.72) 66svh);pointer-events:none}
+.servicio-texto{display:grid;gap:18px;max-width:34ch;font-size:clamp(19px,1.75cqw,28px);line-height:1.42;letter-spacing:-.01em}
+.servicio li{padding:17px 0 15px;border-top:4px solid var(--white);font:900 clamp(20px,2.1cqw,36px)/1 var(--tit);font-stretch:112%;letter-spacing:-.025em;text-transform:uppercase}
+.servicio .btn{margin-top:22px}
 
-/* 02: sobre crema, la foto muerde el nombre */
-.servicio-2{--fs:calc(var(--ancho)/8.55);--corte:calc(var(--arriba) + 30px + var(--fs)*.62);padding:calc(var(--arriba) + 30px) var(--g) 84px;min-height:min(108svh,1180px);display:flex;flex-direction:column}
-.servicio-2 .servicio-foto{position:absolute;right:0;top:var(--corte);bottom:0;width:58%}
-.servicio-2 .servicio-texto,.servicio-2 .servicio-lista{width:31%}
-.servicio-2 .servicio-texto{margin-top:auto;padding-top:64px}
-.servicio-2 .servicio-lista{margin-top:28px}
-.servicio-2 li{font-size:clamp(17px,1.55cqw,26px)}
+/* Protección respira sobre crema: foto fija a la derecha, texto a la izquierda.
+   El borde de la foto cae entre la T y la E: negro sobre crema, crema sobre la foto. */
+.servicio-2 .servicio-ventana{background:var(--white)}
+.servicio-2 .servicio-foto{left:calc(var(--g) + var(--ancho)*.4185)}
+.servicio-2 .letra:nth-child(n+5){color:var(--white)}
+.servicio-2 .servicio-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.5),rgba(10,10,10,.22) 45%,transparent)}
+.servicio-2 h3{padding-top:calc(var(--arriba) + 34px)}
+.servicio-2 .servicio-cuerpo{grid-template-columns:34%;gap:44px;padding:38svh 0 30svh}
+.servicio-2 .servicio-cuerpo::before{display:none}
+.servicio-2 .servicio-texto{font-size:clamp(17px,1.35cqw,22px)}
+.servicio-2 li{border-color:var(--black);font-size:clamp(18px,1.65cqw,28px)}
 
-/* 03: video a sangre arriba, el nombre lo cierra */
-.servicio-3{padding-bottom:var(--aire);display:grid;grid-template-columns:5fr 7fr;gap:0 clamp(40px,6cqw,110px)}
-.servicio-3 .servicio-foto{position:relative;grid-column:1/-1;height:min(54cqw,92svh)}
-.servicio-3 .marco-video::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--black) 2%,transparent 45%),linear-gradient(90deg,rgba(10,10,10,.45),transparent 40%)}
-.servicio-3 h3{grid-column:1/-1;margin:-.62em var(--g) 44px}
-.servicio-3 .servicio-texto{padding-left:var(--g);font-size:20px}
-.servicio-3 .servicio-lista{padding-right:var(--g)}
+@keyframes queda{entry 0%{transform:translateY(-100%)}entry 100%,exit 0%{transform:none}exit 100%{transform:translateY(100%)}}
+@keyframes acerca{from{transform:scale(1.28)}to{transform:scale(1)}}
+@keyframes aleja{from{transform:scale(1)}to{transform:scale(1.26)}}
 
 @media(max-width:960px){
   .servicios-cabeza{padding-block:104px 72px}
   .servicios-cabeza>div{display:grid;gap:14px;margin-top:24px}
-  .servicio-1,.servicio-2,.servicio-3{display:block;min-height:0;padding:0 var(--g) 84px}
-  .servicio .servicio-foto{position:relative;inset:auto;width:auto;margin:0 calc(var(--g)*-1)}
-  .servicio .servicio-texto,.servicio .servicio-lista{width:auto;max-width:none;padding:0;font-size:17px}
-  .servicio .servicio-texto{margin-top:24px}
-  .servicio .servicio-lista{margin-top:26px}
-  .servicio-1 li,.servicio-2 li,.servicio-3 li{padding:13px 0 12px;font-size:21px;font-stretch:92%}
-  .servicio .btn{width:100%;margin-top:14px}
-  .servicio-1 .servicio-foto{height:min(128cqw,66svh)}
-  .servicio-1 picture::after{background:linear-gradient(0deg,var(--black) 1%,transparent 42%),linear-gradient(180deg,rgba(10,10,10,.4),transparent 40%)}
-  .servicio-1 h3{margin-top:calc(var(--ancho)/5.16*-.74)}
-  .servicio-2{--fm:calc(var(--ancho)/6.09);display:flex;padding-top:84px}
-  .servicio-2 h3{order:-1}
-  .servicio .servicio-foto{z-index:1}
-  .servicio-2 .servicio-foto{height:92cqw;margin-top:calc(var(--fm)*-.2)}
-  .servicio-2 .servicio-texto{margin-top:26px}
-  .servicio-3 .servicio-foto{height:96cqw}
-  .servicio-3 h3{margin:calc(var(--ancho)/5.76*-.66) 0 0}
+  .servicio{--alto-foto:100lvh}
+  .servicio-1{--e-nombre:5.16}.servicio-2{--e-nombre:6.09}.servicio-3{--e-nombre:5.76}
+  .servicio h3,.servicio-2 h3{padding-top:calc(100svh - var(--fs)*.92 - var(--barra) - 30px)}
+  .servicio .servicio-cuerpo{display:block;padding:26px 0 30svh}
+  .servicio .servicio-texto{font-size:18px;max-width:none}
+  .servicio .servicio-lista{margin-top:30px}
+  .servicio li{padding:14px 0 13px;font-size:22px;font-stretch:92%}
+  .servicio .btn{width:100%}
+  /* En el celular la foto ocupa todo: el texto de Protección va claro sobre ella */
+  .servicio-2{color:var(--white);--dim:var(--white-dim);--objeto:var(--white)}
+  .servicio-2 .servicio-ventana{background:var(--black)}
+  .servicio-2 .servicio-foto{left:0}
+  .servicio-2 li{border-color:var(--white)}
+  .servicio-2 .servicio-cuerpo::before{display:block}
+  .servicio-2 .servicio-foto::after{display:none}
 }
+
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+    .servicio{view-timeline:--disciplina block;view-timeline-inset:0}
+    /* Al entrar y al salir la foto no se mueve: solo se abre y se cierra su ventana */
+    .servicio-fija{animation:queda linear both;animation-timeline:--disciplina}
+    .servicio-foto>:is(picture,.marco-video){position:absolute;inset:0;animation:acerca linear both;animation-timeline:--disciplina;animation-range:cover 0% cover 75%}
+    .servicio-1 .servicio-foto>*{transform-origin:72% 60%}
+    .servicio-2 .servicio-foto>*{transform-origin:50% 55%;animation-name:aleja;animation-range:cover 15% cover 100%}
+    .servicio-3 .servicio-foto>*{transform-origin:50% 45%}
+  }
+}
+/* Con movimiento reducido no hay fotos fijas: cada una abre su disciplina y el texto va debajo */
+@media(prefers-reduced-motion:reduce){.servicio-fija{position:absolute;inset:0 0 auto}}

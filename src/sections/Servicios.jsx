@@ -24,7 +24,7 @@ const servicios = [
   },
   {
     title: 'Obediencia', href: '/obediencia', e: 8.02, em: 5.76, wm: 85, lado: 'L',
-    media: <HeroVideo src="/video/obediencia.mp4" poster="poster-obediencia" alt="Adiestrador con un perro negro en posición de talón" pos="50% 20%" posMovil="38% 50%" prioridad={false} />,
+    media: <HeroVideo src="/video/obediencia.mp4" poster="poster-obediencia" alt="Adiestrador con un perro negro en posición de talón" pos="50% 20%" posMovil="53% 50%" prioridad={false} />,
     desc: 'La base de todo gran perro. Construimos comunicación real entre dueño y perro, logrando respuestas confiables en cualquier ambiente.',
     items: ['Obediencia básica y avanzada', 'Control de impulsos', 'Talón libre y distancia', 'Competencia deportiva'],
   },
@@ -34,19 +34,26 @@ function Servicio({ s, numero }) {
   const foto = useRef(null)
   const navigate = useNavigate()
   return (
-    <article className={`servicio con-foto servicio-${numero} tramo${numero === 2 ? ' crema' : ''}`}>
-      <Rastro lado={s.lado} gira={numero > 1} />
-      <div className="foto servicio-foto descubre" ref={foto}>{s.media}</div>
-      <Titulo as="h3" lineas={[s.title]} e={s.e} em={s.em} wm={s.wm} />
-      <div className="servicio-texto">
-        {s.tagline && <p className="fuerte">{s.tagline}</p>}
-        <p>{s.desc}</p>
+    <article className={`servicio servicio-${numero} tramo${numero === 2 ? ' crema' : ''}`}>
+      {/* Ventana al fondo: la foto queda fija en la pantalla mientras el texto avanza encima */}
+      <div className="servicio-ventana">
+        <div className="servicio-fija">
+          <div className="foto servicio-foto" ref={foto}>{s.media}</div>
+        </div>
       </div>
-      <div className="servicio-lista">
-        <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
-        <Link className="btn" to={s.href} aria-label={`Ver servicio completo: ${s.title}`} onClick={(ev) => { irConFoto(ev, navigate, s.href, foto.current) }}>
-          Ver servicio completo <MdArrowForward aria-hidden="true" />
-        </Link>
+      <Rastro lado={s.lado} gira={numero > 1} />
+      <Titulo as="h3" letras lineas={[s.title]} e={s.e} em={s.em} wm={s.wm} />
+      <div className="servicio-cuerpo">
+        <div className="servicio-texto">
+          {s.tagline && <p className="fuerte">{s.tagline}</p>}
+          <p>{s.desc}</p>
+        </div>
+        <div className="servicio-lista">
+          <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+          <Link className="btn" to={s.href} aria-label={`Ver servicio completo: ${s.title}`} onClick={(ev) => { irConFoto(ev, navigate, s.href, foto.current) }}>
+            Ver servicio completo <MdArrowForward aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </article>
   )
