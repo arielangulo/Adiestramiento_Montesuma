@@ -13,7 +13,7 @@ export default function Portada() {
   return (
     <>
       <Hero
-        titulo={{ lineas: ['ADIESTRAMIENTO', 'MONTESUMA'], e: [11.72, 8.7], em: [6.3, 5.53], wm: [62, 75], parte: 0.58 }}
+        titulo={{ lineas: ['ADIESTRAMIENTO', 'MONTESUMA'], e: 11.72, em: [6.3, 5.53], wm: [62, 75] }}
         media={<Foto n="dog-hero" movil="dog-hero-movil" alt="Pastor alemán de perfil, firme y atento, en el campo de entrenamiento" pos="50% 6%" posMovil="42% 0" prioridad />}
         texto="Transformamos perros en compañeros extraordinarios. Metodología profesional. Resultados reales. Desde Costa Rica para el mundo."
       />

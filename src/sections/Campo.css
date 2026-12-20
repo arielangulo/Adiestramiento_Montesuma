@@ -2,9 +2,9 @@
 .panorama-escena{position:relative;overflow:clip}
 .panorama img{width:100%;height:auto;aspect-ratio:1600/580;min-height:360px;object-fit:cover}
 .panorama-escena::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.85),transparent 60%)}
-.panorama p{position:absolute;z-index:2;left:var(--g);bottom:clamp(22px,3vw,48px);white-space:nowrap;font:900 calc(var(--ancho)/29.7)/1 var(--tit);font-stretch:125%;letter-spacing:-.03em}
+.panorama p{position:absolute;z-index:2;left:var(--g);bottom:clamp(22px,3cqw,48px);white-space:nowrap;font:900 calc(var(--ancho)/29.7)/1 var(--tit);font-stretch:125%;letter-spacing:-.03em}
 
-.campo{padding:var(--aire) var(--g);display:grid;grid-template-columns:4fr 8fr;gap:clamp(48px,6vw,100px) clamp(40px,6vw,110px)}
+.campo{padding:var(--aire) var(--g);display:grid;grid-template-columns:4fr 8fr;gap:clamp(48px,6cqw,100px) clamp(40px,6cqw,110px)}
 .campo>.t{grid-column:1/-1}
 .campo-texto{display:grid;gap:16px;align-content:start}
 /* Ubicación: lleva directo a Google Maps */
@@ -15,7 +15,7 @@
 .campo-lugar .btn:hover{background:var(--green-bright)}
 .campo-texto>p:not(.etiqueta),.campo-filas p{color:var(--dim)}
 .campo-filas>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;padding:24px 0 34px;border-top:4px solid var(--white)}
-.campo-filas h3{font-size:clamp(26px,2.5vw,42px)}
+.campo-filas h3{font-size:clamp(26px,2.5cqw,42px)}
 
 @media(max-width:960px){
   .panorama p{font-size:calc(var(--ancho)/16);font-stretch:62%;word-spacing:.08em}

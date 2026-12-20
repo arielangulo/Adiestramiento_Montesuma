@@ -1,12 +1,12 @@
 .equipo{padding:var(--aire) var(--g)}
 .equipo-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;margin-top:32px}
 .equipo .grande{max-width:none}
-.persona{--parte:.38;display:grid;gap:clamp(32px,4.4vw,80px);align-items:end}
+.persona{--parte:.38;display:grid;gap:clamp(32px,4.4cqw,80px);align-items:end}
 .persona .etiqueta{margin-top:16px}
 .persona-bio{max-width:52ch;margin-top:14px;font-size:18px}
-.persona-john{grid-template-columns:36% minmax(0,1fr);margin-top:clamp(64px,8vw,130px)}
+.persona-john{grid-template-columns:36% minmax(0,1fr);margin-top:clamp(64px,8cqw,130px)}
 .persona-john .foto{aspect-ratio:515/600}
-.persona-steven{grid-template-columns:minmax(0,1fr) 46%;margin-top:clamp(56px,6vw,100px)}
+.persona-steven{grid-template-columns:minmax(0,1fr) 46%;margin-top:clamp(56px,6cqw,100px)}
 .persona-steven .foto{order:2;aspect-ratio:960/1000;margin-right:calc(var(--g)*-1)}
 
 .cita{background:var(--green);--rastro:var(--white);--objeto:var(--black);padding:calc(var(--aire)*.7) var(--g)}
@@ -15,8 +15,8 @@
 @media(max-width:960px){
   .equipo-sub{display:grid;margin-top:20px;gap:10px}
   .persona{display:block;margin-top:64px}
-  .persona-john .foto{margin-right:18vw}
-  .persona-steven .foto{margin-left:14vw}
+  .persona-john .foto{margin-right:18cqw}
+  .persona-steven .foto{margin-left:14cqw}
   .persona .t{margin-top:22px}
   .persona-bio{font-size:17px}
   .cita{padding-block:76px 80px}

@@ -1,9 +1,9 @@
-.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:clamp(52px,5vw,84px) var(--g)}
-.cifras strong{display:block;font:900 clamp(64px,6.6vw,118px)/.78 var(--tit);font-stretch:125%;letter-spacing:-.03em}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:clamp(52px,5cqw,84px) var(--g)}
+.cifras strong{display:block;font:900 clamp(64px,6.6cqw,118px)/.78 var(--tit);font-stretch:125%;letter-spacing:-.03em}
 .cifras p:nth-of-type(1) strong{width:2.3em}
 .cifras p:nth-of-type(2) strong{width:.75em}
 .cifras p:nth-of-type(3) strong{width:3.42em;color:var(--green)}
-.cifras p>span{display:block;margin-top:.9em;font-weight:600;font-size:clamp(16px,1.3vw,21px);line-height:1.2;letter-spacing:-.01em}
+.cifras p>span{display:block;margin-top:.9em;font-weight:600;font-size:clamp(16px,1.3cqw,21px);line-height:1.2;letter-spacing:-.01em}
 
 @media(max-width:960px){
   .cifras{display:flex;justify-content:space-between;gap:6px;padding-block:52px 56px}
@@ -11,5 +11,5 @@
   .cifras p:nth-of-type(1) strong{width:1.92em}
   .cifras p:nth-of-type(2) strong{width:.65em}
   .cifras p:nth-of-type(3) strong{width:2.9em}
-  .cifras p>span{margin-top:12px;font-size:clamp(13px,3.7vw,16px);max-width:12ch}
+  .cifras p>span{margin-top:12px;font-size:clamp(13px,3.7cqw,16px);max-width:12ch}
 }

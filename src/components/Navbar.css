@@ -1,3 +1,5 @@
+/* Fija y fuera de main: el margen se mide en % de la ventana visible */
+.nav,.menu{--g:max(clamp(22px,4.4%,84px),calc((100% - 1800px)/2))}
 .nav{position:fixed;inset:0 0 auto;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);height:104px;color:var(--white);pointer-events:none;transition:color .2s}
 .nav>*{pointer-events:auto}
 /* Con scroll: barra crema. Borde y sombra la separan de las secciones crema. */

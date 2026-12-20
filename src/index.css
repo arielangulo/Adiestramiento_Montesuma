@@ -1,7 +1,7 @@
 @font-face{font-family:"Archivo";src:url("/fonts/archivo/archivo-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Archivo";src:url("/fonts/archivo/archivo-600.woff2") format("woff2");font-weight:600;font-display:swap}
 /* Títulos: una sola fuente variable, de angosta (62%) a expandida (125%) */
-@font-face{font-family:"Archivo Titulos";src:url("/fonts/archivo/archivo-titulos.woff2") format("woff2");font-weight:900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo Titulos";src:url("/fonts/archivo/archivo-titulos.woff2") format("woff2");font-weight:900;font-stretch:62% 125%;font-display:block}
 @font-face{font-family:"Respaldo ancho";src:local("Arial Bold"),local("Arial");size-adjust:122%}
 @font-face{font-family:"Respaldo angosto";src:local("Arial Bold"),local("Arial");size-adjust:74%}
 
@@ -12,9 +12,9 @@
   --whatsapp:#25D366;
   --archivo:"Archivo",Arial,sans-serif;
   --tit:"Archivo Titulos","Respaldo ancho",sans-serif;
-  --sb:0px;                        /* barra de desplazamiento del escritorio */
-  --g:max(clamp(22px,4.4vw,84px),calc((100vw - 1800px)/2)); /* margen lateral */
-  --ancho:calc(100vw - 2*var(--g) - var(--sb));
+  /* cqw = ancho real de main: a diferencia de vw, descuenta la barra de scroll y respeta el zoom */
+  --g:max(clamp(22px,4.4cqw,84px),calc((100cqw - 1800px)/2)); /* margen lateral */
+  --ancho:calc(100cqw - 2*var(--g));
   --rx:calc(var(--g)*.44);         /* centro del rastro dentro del margen */
   --rt:10px;--ro:24px;             /* grosor del rastro y tamaño del objeto */
   --btn:60px;--barra:62px;
@@ -23,7 +23,6 @@
   --escena:100svh;                 /* alto visible de la galería fija */
   --dim:var(--white-dim);--raya:rgba(245,245,240,.32);
 }
-@media(hover:hover) and (pointer:fine){:root{--sb:16px}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--arriba);scrollbar-color:var(--green) var(--black)}
 body{background:var(--black);color:var(--white);font:400 17px/1.55 var(--archivo);-webkit-font-smoothing:antialiased}
@@ -35,7 +34,7 @@ a{color:inherit}
 ul,ol{list-style:none}
 svg{flex:none}
 p{text-wrap:pretty}
-main{overflow:clip}
+main{overflow:clip;container-type:inline-size}
 .tramo{position:relative}
 
 .saltar{position:fixed;left:8px;top:-80px;z-index:30;background:var(--white);color:var(--black);padding:14px 20px;font-weight:600}
@@ -51,11 +50,11 @@ main{overflow:clip}
 .t-trozo{clip-path:inset(-.14em -1em -.06em -1em)}
 .t-trozo>span{display:inline-block}
 /* Títulos largos: varias líneas equilibradas */
-.titulo{font-size:clamp(40px,4.9vw,90px);font-stretch:125%;line-height:.94;letter-spacing:-.03em;text-wrap:balance}
+.titulo{font-size:clamp(40px,4.9cqw,90px);font-stretch:125%;line-height:.94;letter-spacing:-.03em;text-wrap:balance}
 h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;text-wrap:balance}
 .etiqueta{font-weight:600;font-size:16px;line-height:1.4;color:var(--dim)}
-.grande{font-size:clamp(22px,2.3vw,36px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:24ch}
-.fuerte{font-size:clamp(20px,1.6vw,25px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.grande{font-size:clamp(22px,2.3cqw,36px);line-height:1.2;font-weight:600;letter-spacing:-.015em;max-width:24ch}
+.fuerte{font-size:clamp(20px,1.6cqw,25px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--btn);padding:0 28px;white-space:nowrap;border:0;background:var(--green);color:var(--white);font:600 17px/1 var(--archivo);text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
 .btn:hover{background:var(--white);color:var(--black)}
@@ -81,9 +80,14 @@ h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;te
 .marco-video{position:absolute;inset:0}
 .hero-video{opacity:0;transition:opacity .4s}
 .hero-video.listo{opacity:1}
+/* Miniatura borrosa de la foto mientras llega la de verdad */
+.foto-lq{background:var(--color) var(--lq) var(--pos,50% 50%)/cover no-repeat}
+@media(max-width:960px){.foto-lq{background-position:var(--pos-movil,var(--pos,50% 50%))}}
+@media(max-width:600px){.foto-lq{background-image:var(--lq-movil,var(--lq))}}
 .logo-crema{filter:brightness(0) invert(.965)}
 
 @keyframes sube{from{transform:translateY(106%)}}
+@keyframes destapa-titulo{from{clip-path:inset(-.14em 100% -.06em 0)}to{clip-path:inset(-.14em -.1em -.06em -.1em)}}
 @keyframes destapa{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes borde{from{left:0;opacity:0}2%,98%{opacity:1}to{left:100%;opacity:0}}
 
@@ -92,14 +96,15 @@ h3:not(.t){font-stretch:var(--ws,112%);letter-spacing:-.025em;line-height:.94;te
   .t{line-height:.92}
   .t-linea{font-size:calc(var(--ancho)*var(--parte-movil,1)/var(--em));font-stretch:var(--wm,85%)}
   .t-trozo{display:block}
-  .titulo{font-size:min(10.6vw,64px);font-stretch:85%;line-height:.97}
+  .titulo{font-size:min(10.6cqw,64px);font-stretch:85%;line-height:.97}
   .foto :is(img,video){object-position:var(--pos-movil,var(--pos,50% 50%))}
 }
 @media(max-width:600px){.acciones .btn{flex:1 1 100%}}
 
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .t-carga .t-trozo>span{animation:sube .75s calc(var(--i)*90ms) cubic-bezier(.16,1,.3,1) both}
+  /* Al cargar se destapa de izquierda a derecha, sin moverse: nunca pisa el párrafo */
+  .t-carga .t-linea{animation:destapa-titulo .7s calc(var(--i)*110ms) cubic-bezier(.65,0,.15,1) both}
   @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
     .t:not(.t-carga) .t-linea{view-timeline:--linea block}
     .t:not(.t-carga) .t-trozo>span{animation:sube linear both;animation-timeline:--linea;animation-range:cover 4% cover 24%}

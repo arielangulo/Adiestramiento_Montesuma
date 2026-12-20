@@ -2,17 +2,17 @@
 .resultados-escena{position:relative;display:flex;flex-direction:column;padding:var(--aire) 0 96px}
 .resultados .t{margin:0 var(--g)}
 .resultados-marco{margin-top:36px;overflow-x:auto;scrollbar-color:var(--green-bright) transparent}
-.resultados-fila{display:flex;gap:clamp(12px,1.4vw,22px);width:max-content;height:clamp(340px,56svh,640px);padding:0 var(--g)}
+.resultados-fila{display:flex;gap:clamp(12px,1.4cqw,22px);width:max-content;height:clamp(340px,56svh,640px);padding:0 var(--g)}
 .resultados-fila .foto{height:100%;aspect-ratio:var(--p)}
 .foto-dog-jump{--p:605/489}.foto-proteccion-ataque{--p:640/900}.foto-security-dog{--p:800/577}
 .foto-malinois-salto{--p:442/676}.foto-cachorro-aporte{--p:3/2}.foto-obediencia-negro-heel{--p:853/1120}.foto-dog-mad{--p:1/1}
 .resultados-fila .foto:nth-child(even){height:82%;align-self:flex-end}
 .resultados-rastro{display:none}
-@keyframes galeria{to{transform:translateX(calc(-100% + 100vw - var(--sb)))}}
+@keyframes galeria{to{transform:translateX(calc(-100% + 100cqw))}}
 
 @media(prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
-    .resultados{--bajo:46px;height:calc(var(--escena) + 125vw);view-timeline:--galeria block}
+    .resultados{--bajo:46px;height:calc(var(--escena) + 125cqw);view-timeline:--galeria block}
     .resultados-escena{position:sticky;top:0;height:var(--escena);min-height:560px;padding:calc(var(--arriba) + 24px) 0 calc(var(--bajo)*2);overflow:clip}
     .resultados-marco{flex:1;min-height:0;overflow:visible;margin-top:clamp(20px,3svh,40px)}
     .resultados-fila{height:100%;animation:galeria linear both;animation-timeline:--galeria;animation-range:contain 0% contain 100%}
@@ -23,11 +23,11 @@
   }
 }
 @media(max-width:960px){
-  .resultados-fila{height:min(104vw,50svh)}
+  .resultados-fila{height:min(104cqw,50svh)}
 }
 @media(max-width:960px) and (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()) and (animation-range:contain 0% contain 100%){
-    .resultados{--bajo:28px;height:calc(var(--escena) + 400vw)}
+    .resultados{--bajo:28px;height:calc(var(--escena) + 400cqw)}
     .resultados-escena{padding-top:calc(var(--arriba) + 14px);min-height:480px}
     .resultados-fila{height:100%}
   }

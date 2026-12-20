@@ -5,7 +5,7 @@ import './Hero.css'
 // `servicio` marca la foto que recibe la transición entre páginas.
 export default function Hero({ titulo, media, texto, servicio }) {
   return (
-    <section className="portada">
+    <section className={servicio ? 'portada' : 'portada portada-inicio'}>
       <div className={servicio ? 'portada-foto hero-media' : 'portada-foto'}>{media}</div>
       <Titulo as="h1" carga {...titulo} />
       {texto && <p className="portada-desc">{texto}</p>}
