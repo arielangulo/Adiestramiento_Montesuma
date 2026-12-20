@@ -10,4 +10,4 @@
 .campo-mapa iframe{flex:1;width:100%;min-height:340px;border:0;filter:grayscale(1);mix-blend-mode:multiply}
 .campo-mapa p{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e2);margin-top:12px}
 @media(max-width:900px){.campo-texto{grid-column:1/-1}.campo-mapa{grid-column:1/-1;margin-top:var(--e5)}.campo-mapa iframe{flex:none;height:380px}}
-@media(max-width:820px){.campo-mapa iframe{height:320px}.panorama p{bottom:var(--e4)}}
+@media(max-width:820px){.campo-mapa iframe{height:320px}.panorama img{min-height:280px}.panorama p{bottom:var(--e4)}}

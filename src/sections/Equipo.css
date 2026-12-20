@@ -8,5 +8,9 @@
   .equipo{display:block}
   .equipo-cabeza{padding:0 0 var(--e5)}
   .equipo-cabeza .lema{margin-top:var(--e2)}
-  .persona+.persona{margin-top:var(--e8)}
+  /* Retrato al tamaño que la foto aguanta nítida; nombre al lado, biografía debajo */
+  .persona{display:grid;grid-template-columns:44% 1fr;column-gap:20px;align-items:end}
+  .persona-bio{grid-column:1/-1;margin-top:var(--e3)}
+  .persona .etiqueta{margin-bottom:0}
+  .persona+.persona{margin-top:var(--e6)}
 }

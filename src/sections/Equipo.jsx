@@ -18,7 +18,7 @@ const equipo = [
 
 export default function Equipo() {
   return (
-    <section className="bloque equipo grilla" id="equipo">
+    <section className="bloque equipo grilla diferida" style={{ '--alto': '1008px' }} id="equipo">
       <div className="equipo-cabeza" data-entra>
         <h2 className="titulo">Nuestro Equipo</h2>
         <p className="lema">Dos profesionales. Un solo estándar.</p>
@@ -26,9 +26,11 @@ export default function Equipo() {
       </div>
       {equipo.map((p, i) => (
         <article className="persona" key={p.nombre} data-entra style={{ '--i': i + 1 }}>
-          <div className="foto"><Foto {...p.foto} sizes="(max-width: 820px) 100vw, 30vw" /></div>
-          <h3>{p.nombre}</h3>
-          <p className="etiqueta">{p.cargo}</p>
+          <div className="foto"><Foto {...p.foto} sizes="(max-width: 820px) 44vw, 30vw" /></div>
+          <div className="persona-nombre">
+            <h3>{p.nombre}</h3>
+            <p className="etiqueta">{p.cargo}</p>
+          </div>
           <p className="persona-bio">{p.bio}</p>
         </article>
       ))}

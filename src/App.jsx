@@ -10,6 +10,12 @@ import Proteccion from './pages/Proteccion'
 import Obediencia from './pages/Obediencia'
 import NoEncontrada from './pages/NoEncontrada'
 
+// Baja a una sección con la página ya diagramada entera (ver .diferida), para caer justo
+const irA = (hash, behavior) => {
+  document.documentElement.classList.add('completa')
+  document.getElementById(hash.slice(1))?.scrollIntoView({ behavior })
+}
+
 // Al navegar sin recargar: posición, foco, título, descripción y canonical
 function useNavegacion(main) {
   const { pathname, hash, key } = useLocation()
@@ -20,6 +26,7 @@ function useNavegacion(main) {
   useLayoutEffect(() => {
     if (primera.current) {
       primera.current = false
+      if (hash) irA(hash, 'instant')
       return
     }
     const mismaPagina = anterior.current === pathname
@@ -31,7 +38,7 @@ function useNavegacion(main) {
 
     if (tipo === 'POP') return
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: mismaPagina ? 'auto' : 'instant' })
+      irA(hash, mismaPagina ? 'auto' : 'instant')
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' })
       main.current?.focus({ preventScroll: true })

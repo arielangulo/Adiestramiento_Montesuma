@@ -10,7 +10,7 @@ const fotos = [
 
 export default function Resultados() {
   return (
-    <section className="bloque negro">
+    <section className="bloque negro diferida" style={{ '--alto': '981px' }}>
       <h2 className="titulo resultados-titulo" data-entra>Nuestros resultados hablan por sí solos</h2>
       <div className="galeria">
         {fotos.map((f, i) => <div className="foto" key={f.n} data-entra style={{ '--i': i }}><Foto {...f} /></div>)}

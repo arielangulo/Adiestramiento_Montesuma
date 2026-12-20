@@ -6,7 +6,12 @@ import { useEffect } from 'react'
 export function useEntradas(ruta) {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lista = [...document.querySelectorAll('main [data-entra]')].filter((el) => el.getBoundingClientRect().top > innerHeight)
+    const debajo = (el) => el.getBoundingClientRect().top > innerHeight
+    // Si la sección entera está abajo no hace falta medir lo de adentro
+    const lista = [...document.querySelectorAll('main > *')].flatMap((seccion) => {
+      const marcados = [...seccion.querySelectorAll('[data-entra]')]
+      return debajo(seccion) ? marcados : marcados.filter(debajo)
+    })
     const ver = new IntersectionObserver((entradas) => {
       for (const { isIntersecting, boundingClientRect, target } of entradas) {
         if (!isIntersecting && boundingClientRect.top > 0) continue
