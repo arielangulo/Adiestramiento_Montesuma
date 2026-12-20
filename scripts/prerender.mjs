@@ -11,7 +11,7 @@ const plantilla = fs
   .readFileSync(path.join(dist, 'index.html'), 'utf8')
   .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/, (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf8').trim()}</style>`)
 
-for (const marca of ['<!--seo-->', '<!--app-->', '<style>']) {
+for (const marca of ['<!--seo-->', '<!--portada-->', '<!--app-->', '<style>']) {
   if (!plantilla.includes(marca)) throw new Error(`Falta ${marca} en dist/index.html`)
 }
 
@@ -38,10 +38,25 @@ function cabeza({ title, description }, ruta) {
   ].join('\n    ')
 }
 
+// La foto de la portada se pide desde el <head>, antes que las fuentes y el JS
+function precargaPortada(app) {
+  const portada = app.match(/<picture>(?:(?!<\/picture>).)*fetchpriority="high".*?<\/picture>/is)?.[0]
+  if (!portada) throw new Error('La portada no tiene una foto prioritaria')
+  const avif = [...portada.matchAll(/<source[^>]*>/gi)].map(([s]) => s).filter((s) => s.includes('image/avif'))
+  const dato = (s, n) => s.match(new RegExp(`${n}="([^"]*)"`, 'i'))?.[1]
+  const conMovil = avif.some((s) => dato(s, 'media'))
+  return avif.map((s) => {
+    const media = dato(s, 'media') ?? (conMovil ? '(min-width: 601px)' : null)
+    return `<link rel="preload" as="image" type="image/avif" fetchpriority="high"${media ? ` media="${media}"` : ''} imagesrcset="${dato(s, 'srcset')}" imagesizes="${dato(s, 'sizes')}" />`
+  }).join('\n    ')
+}
+
 const escribir = (archivo, seo, ruta) => {
+  const app = render(ruta ?? '/404')
   const html = plantilla
     .replace('<!--seo-->', () => cabeza(seo, ruta))
-    .replace('<!--app-->', () => render(ruta ?? '/404'))
+    .replace('<!--portada-->', () => precargaPortada(app))
+    .replace('<!--app-->', () => app)
   fs.writeFileSync(path.join(dist, archivo), html)
   console.log(`${archivo.padEnd(18)} ${(html.length / 1024).toFixed(0)} KB`)
 }

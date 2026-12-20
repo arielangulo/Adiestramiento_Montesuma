@@ -6,7 +6,13 @@ const conjunto = (n, ext) => fotos[n].ws.map((w) => `/img/${n}-${w}.${ext} ${w}w
 export default function Foto({ n, alt, sizes = '100vw', pos, posMovil, prioridad = false, movil }) {
   const { w, h, ws } = fotos[n]
   const medio = ws.find((x) => x >= 640) ?? ws.at(-1)
-  const style = pos || posMovil ? { '--pos': pos, '--pos-movil': posMovil ?? pos } : undefined
+  const style = {
+    '--pos': pos,
+    '--pos-movil': posMovil ?? pos,
+    '--color': prioridad ? fotos[n].color : undefined,
+    '--lq': prioridad ? `url("${fotos[n].lq}")` : undefined,
+    '--lq-movil': prioridad && movil ? `url("${fotos[movil].lq}")` : undefined,
+  }
   return (
     <picture>
       {movil && <source media="(max-width: 600px)" type="image/avif" srcSet={conjunto(movil, 'avif')} sizes="100vw" />}
@@ -22,7 +28,8 @@ export default function Foto({ n, alt, sizes = '100vw', pos, posMovil, prioridad
         style={style}
         loading={prioridad ? undefined : 'lazy'}
         fetchPriority={prioridad ? 'high' : undefined}
-        decoding="async"
+        decoding={prioridad ? 'sync' : 'async'}
+        className={prioridad ? 'foto-lq' : undefined}
       />
     </picture>
   )
