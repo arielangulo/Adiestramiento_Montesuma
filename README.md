@@ -1,98 +1,45 @@
 # Adiestramiento Montesuma
 
-Official website for **Adiestramiento Montesuma**, a Costa Rican company specializing in high-performance dog training with over 30 years of experience in tracking, protection, and obedience under international IGP standards.
+Website for **Adiestramiento Montesuma**, a dog training company in Cartago, Costa Rica: tracking, protection and obedience under IGP standards, plus dog boarding.
 
-🌐 **Official Website:** https://adiestramientomontesuma.com
+🌐 https://adiestramientomontesuma.com
 
----
+## Stack
 
-## Overview
+- React 19, React Router 7, Vite 8
+- Plain CSS (no UI or animation libraries)
+- Self-hosted fonts: Anton, Barlow Condensed, Newsreader, Besley
+- Responsive AVIF/WebP images
+- Every route is prerendered to static HTML at build time
+- Hosted on Vercel
 
-Corporate website built to strengthen the company's digital presence and bring in enquiries by WhatsApp and phone, while reflecting the discipline of its training programs.
+## Run it
 
-Every route is prerendered to static HTML at build time and hydrated by React in the browser, so each service page has its own title, description and canonical URL.
-
----
-
-## Tech Stack
-
-- React 19
-- Vite 8
-- React Router 7
-- React Icons
-- Lenis (smooth scrolling, desktop only, loaded on demand)
-- CSS3 (custom styling)
-- Vercel
-
----
-
-## Commands
+Requires Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
-npm run dev      # development server
-npm run build    # client build + prerender of every route into dist/
+npm run dev       # development server at http://localhost:5173
+```
+
+## Build
+
+```bash
+npm run build     # output in dist/
+npm run preview   # serve the build locally
 npm run lint
 ```
 
-`npm run build` runs three steps: the client bundle, a server bundle in `build/ssr`, and `scripts/prerender.mjs`, which writes one HTML file per route plus `404.html` and `sitemap.xml`.
+`npm run build` makes the client bundle, a server bundle in `build/ssr`, and runs `scripts/prerender.mjs`, which writes one HTML file per route (`/`, `/rastreo`, `/proteccion`, `/obediencia`), `404.html` and `sitemap.xml`. Old `/#/…` links are redirected in the browser to the new routes.
 
----
+## Where things are
 
-## Key Features
-
-- Real routes for each service: `/rastreo`, `/proteccion`, `/obediencia` (old `/#/…` links are redirected)
-- "El rastro": a green line that draws itself as the page scrolls and ends at the WhatsApp button, built with CSS scroll-driven animations
-- The three disciplines: each photo stays pinned and zooms while its name and text move over it (CSS sticky + view timelines)
-- Titles that enter by line, by word or letter by letter when they reach the screen
-- Film grain, a moving strip with the three disciplines, magnetic buttons and a slight photo parallax on desktop
-- Fixed WhatsApp and phone bar on mobile
-- Responsive AVIF/WebP images and clips under 5 seconds that load after the page, play once and pause off screen
-- WhatsApp messages specific to each page
-- `prefers-reduced-motion` respected throughout
-
----
-
-## Project Structure
-
-```text
-originales/images/   Source photos and videos (not deployed)
-public/img, video    Optimized files served by the site
-scripts/prerender.mjs
-src/
-├── components/      Navbar, Hero, HeroVideo, Foto, Titulo, Frase, Rastro, Tira, BarraMovil, Footer,
-│                    ServicePageLayout, and the motion helpers (entrada, movimiento, puntero, transicion)
-├── data/            Contact details, SEO metadata, image sizes
-├── pages/           Home, Rastreo, Proteccion, Obediencia, NoEncontrada
-├── sections/        Portada, Servicios, Hoteleria, Equipo, Campo, Contacto
-├── entry-server.jsx
-└── main.jsx
-```
-
-Page titles and descriptions live in `src/data/seo.js`; phone, location and links in `src/data/contacto.js`.
-
----
-
-## Design
-
-Black background, full-color photography and very large condensed type.
-
-### Color Palette
-
-| Token | Value |
-|--------|-------|
-| Background | `#0A0A0A` |
-| Primary | `#2D7A4F` |
-| Accent | `#3A9E65` |
-
-### Typography
-
-- **Archivo** (variable width, 62–125%, self-hosted) — All titles, text, navigation and buttons
-
----
+- `src/sections/`: home page sections
+- `src/pages/`: service pages and 404
+- `src/data/contacto.js`: phone, WhatsApp, address and links
+- `src/data/seo.js`: page titles and descriptions
+- `src/data/fotos.json`: available sizes of each photo in `public/img/`
 
 ## Author
 
-**Ariel Angulo Méndez**
-
-Frontend Developer
+Designed and developed by [Ariel Angulo Méndez](https://www.arielangulo.com).
