@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { MdExpandMore } from 'react-icons/md'
 import Foto from './Foto'
+import { desplazar } from './movimiento'
 import { irConFoto } from './transicion'
 import { TELEFONO, TEL_HREF } from '../data/contacto'
 import './Navbar.css'
@@ -51,7 +52,7 @@ export default function Navbar() {
   const cerrar = () => { setAbierto(false); menu.current?.close() }
   const alInicio = () => {
     cerrar()
-    if (pathname === '/') window.scrollTo({ top: 0 })
+    if (pathname === '/') desplazar(0)
   }
 
   return (
@@ -67,8 +68,8 @@ export default function Navbar() {
           </button>
           <div className="nav-lista" id="nav-lista" hidden={!abierto}>
             <p>Nuestros Servicios</p>
-            {servicios.map((s) => (
-              <Link key={s.href} to={s.href} className="con-foto" onClick={(ev) => { if (!irConFoto(ev, navigate, s.href, ev.currentTarget.querySelector('.foto'), cerrar)) cerrar() }}>
+            {servicios.map((s, i) => (
+              <Link key={s.href} to={s.href} className="con-foto" style={{ '--i': i }} onClick={(ev) => { if (!irConFoto(ev, navigate, s.href, ev.currentTarget.querySelector('.foto'), cerrar)) cerrar() }}>
                 <span className="foto"><Foto {...s.foto} alt="" sizes="30vw" /></span>
                 <strong>{s.label}</strong> <span className="nav-desc">{s.desc}</span>
               </Link>

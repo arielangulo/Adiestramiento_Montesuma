@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import { SEO, NO_ENCONTRADA, canonica } from './data/seo'
 import { paginaLista } from './components/transicion'
+import { desplazar, iniciarMovimiento, saltar } from './components/movimiento'
 import Navbar from './components/Navbar'
 import BarraMovil from './components/BarraMovil'
 import Home from './pages/Home'
@@ -15,12 +16,15 @@ function useNavegacion(main) {
   const { pathname, hash, key } = useLocation()
   const tipo = useNavigationType()
   const primera = useRef(true)
+  const anterior = useRef(pathname)
 
   useLayoutEffect(() => {
     if (primera.current) {
       primera.current = false
       return
     }
+    const mismaPagina = anterior.current === pathname
+    anterior.current = pathname
     const seo = SEO[pathname] ?? NO_ENCONTRADA
     document.title = seo.title
     document.querySelector('meta[name=description]')?.setAttribute('content', seo.description)
@@ -31,9 +35,10 @@ function useNavegacion(main) {
       return
     }
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
+      const destino = document.getElementById(hash.slice(1))
+      if (destino) (mismaPagina ? desplazar : saltar)(destino)
     } else {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      saltar()
       main.current?.focus({ preventScroll: true })
     }
     paginaLista()
@@ -43,6 +48,7 @@ function useNavegacion(main) {
 export default function App() {
   const main = useRef(null)
   useNavegacion(main)
+  useEffect(() => { iniciarMovimiento() }, [])
 
   return (
     <>

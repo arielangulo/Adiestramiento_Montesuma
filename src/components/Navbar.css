@@ -17,12 +17,16 @@
 .nav-servicios [aria-expanded=true] svg{transform:rotate(180deg)}
 .nav-enlaces>a.nav-tel:not(.btn){font-size:20px}
 .nav-enlaces .btn{position:relative;min-height:50px;padding:0 24px}
-.nav-bajo .btn:hover{background:var(--black);color:var(--white)}
+.nav-bajo .btn{--relleno:var(--black);--sobre:var(--white)}
 .nav-bajo :focus-visible{outline-color:var(--black)}
 /* Servicios: panel a todo el ancho, una foto por disciplina */
-.nav-lista{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:minmax(120px,.42fr) repeat(3,1fr);gap:clamp(16px,1.8vw,32px);padding:34px var(--g) 38px;background:var(--white);color:var(--black);border-bottom:10px solid var(--green-bright);box-shadow:0 30px 50px rgba(10,10,10,.4);transition:clip-path .34s cubic-bezier(.16,1,.3,1);clip-path:inset(0 0 -90px)}
-@starting-style{.nav-lista{clip-path:inset(0 0 100%)}}
-.nav-lista[hidden]{display:none}
+.nav-lista{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:minmax(120px,.42fr) repeat(3,1fr);gap:clamp(16px,1.8vw,32px);padding:34px var(--g) 38px;background:var(--white);color:var(--black);border-bottom:10px solid var(--green-bright);box-shadow:0 30px 50px rgba(10,10,10,.4);transition:clip-path .5s cubic-bezier(.65,0,.15,1),display .5s allow-discrete;clip-path:inset(0 0 -90px)}
+.nav-lista[hidden]{display:none;clip-path:inset(0 0 100%);pointer-events:none}
+@starting-style{.nav-lista:not([hidden]){clip-path:inset(0 0 100%)}}
+/* Las fotos se destapan una tras otra y los nombres suben */
+.nav-lista .foto{clip-path:inset(0);transition:clip-path .6s calc(120ms + var(--i)*80ms) cubic-bezier(.65,0,.15,1)}
+.nav-lista strong{transition:translate .6s calc(180ms + var(--i)*80ms) cubic-bezier(.16,1,.3,1),opacity .3s calc(180ms + var(--i)*80ms),color .2s}
+@starting-style{.nav-lista:not([hidden]) .foto{clip-path:inset(0 100% 0 0)}.nav-lista:not([hidden]) strong{translate:0 26px;opacity:0}}
 .nav-lista p{font-size:16px;line-height:1.3;color:#454541}
 .nav-lista a{text-decoration:none}
 .nav-lista .foto{display:block;aspect-ratio:16/10;max-height:38svh;width:100%}
@@ -51,3 +55,10 @@
   .nav-logo{width:96px;margin-top:10px}
   .nav-bajo .nav-logo{transform:translateY(-6px) scale(.73)}
 }
+
+/* Menú del celular: baja como telón y las opciones entran en orden */
+.menu{clip-path:inset(0 0 100%);transition:clip-path .45s cubic-bezier(.65,0,.15,1),display .45s allow-discrete,overlay .45s allow-discrete}
+.menu[open]{clip-path:inset(0)}
+.menu nav>*{transition:translate .55s cubic-bezier(.16,1,.3,1),opacity .3s}
+@starting-style{.menu[open]{clip-path:inset(0 0 100%)}.menu[open] nav>*{translate:0 44px;opacity:0}}
+.menu nav>:nth-child(1){transition-delay:120ms}.menu nav>:nth-child(2){transition-delay:160ms}.menu nav>:nth-child(3){transition-delay:200ms}.menu nav>:nth-child(4){transition-delay:240ms}.menu nav>:nth-child(5){transition-delay:280ms}.menu nav>:nth-child(6){transition-delay:320ms}.menu nav>:nth-child(7){transition-delay:360ms}.menu nav>:nth-child(8){transition-delay:400ms}
