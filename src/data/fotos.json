@@ -18,7 +18,7 @@
 "poster-obediencia":{"w":1024,"h":576,"ws":[400,640,1024],"lq":"data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQCACdASpAACQAPqVCmUqmJCKhurzIAMAUiWUAwN9T3URFq9cA4jFuU/HUKGJxENK/sHFIb1MaGWiSPq9g3/hB/h2edQ/pbQFbCJ8KAAD+0yZiiwTDEbhPB8vFLGDabdQp6khb4XpuRDJY2t5pvdbOeHscwTPwwSH6Uzz/bzRPMWoCNgWYS8YiUe2bIJX/ozxe10Uv3s/iX9OqH7WZaYe0v+gwsEh+Tndlk2DoP3SO4kr2Ik3GUmD1x8AAAA==","color":"#5b6060"},
 "malinois-salto":{"w":442,"h":676,"ws":[400,442]},
 "security-dog":{"w":800,"h":577,"ws":[400,640,800]},
-"dog-hero":{"w":1280,"h":853,"ws":[400,640,960,1280],"lq":"data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAAAQCgCdASpAACsAPq1KnEqmJKMht/VdUMAViWUAskxNbDLewscIAFwaRLL+YR3iramT+Be63ZdLRPIfUvpfCJ749P9pSYOyhg2yIjHjrp8JzY6HcgJ9/MBl4AD+os9XGqmYj7ZUOzx2wzVvgEKmghph1qMLm3FHinbuw7O9xrqZI11xPUjcgP/N/8wGz2CCp0DYIU60FjXpe8zXN86JIMzYlal+KLYRx2qcfQnzfzsS+ibVmUF5kuWQCBjxY2bmSmDW5l8e4WZGwzT/Ho99iq2ylx13lARjBG2CWE01Ylv+vyrggAA=","color":"#695b42"},
+"dog-hero":{"w":1280,"h":853,"ws":[640,960,1280],"lq":"data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAAAQCgCdASpAACsAPq1KnEqmJKMht/VdUMAViWUAskxNbDLewscIAFwaRLL+YR3iramT+Be63ZdLRPIfUvpfCJ749P9pSYOyhg2yIjHjrp8JzY6HcgJ9/MBl4AD+os9XGqmYj7ZUOzx2wzVvgEKmghph1qMLm3FHinbuw7O9xrqZI11xPUjcgP/N/8wGz2CCp0DYIU60FjXpe8zXN86JIMzYlal+KLYRx2qcfQnzfzsS+ibVmUF5kuWQCBjxY2bmSmDW5l8e4WZGwzT/Ho99iq2ylx13lARjBG2CWE01Ylv+vyrggAA=","color":"#695b42"},
 "cachorro-aporte":{"w":1600,"h":1066,"ws":[400,640,960,1280,1600]},
 "dog-resting":{"w":1280,"h":853,"ws":[400,640,960,1280]},
 "tracking-dog":{"w":480,"h":320,"ws":[400,480]},
@@ -26,10 +26,10 @@
 "obediencia-blanco-sit":{"w":958,"h":1280,"ws":[400,640,958]},
 "dog-security":{"w":1070,"h":633,"ws":[400,640,960,1070]},
 "retrato-john":{"w":490,"h":613,"ws":[400,490]},
-"portada-rastreo":{"w":640,"h":800,"ws":[400,640]},
+"portada-rastreo":{"w":432,"h":540,"ws":[432]},
 "portada-proteccion":{"w":640,"h":800,"ws":[400,640]},
 "portada-obediencia":{"w":712,"h":890,"ws":[400,640,712]},
 "retrato-steven":{"w":709,"h":886,"ws":[400,640,709]},
 "galeria-malinois":{"w":424,"h":522,"ws":[424]},
-"galeria-proteccion":{"w":740,"h":638,"ws":[400,640,740]}
+"galeria-proteccion":{"w":860,"h":742,"ws":[400,640,860]}
 }

@@ -15,7 +15,7 @@ export default function Portada() {
       <Hero
         titulo="Adiestramiento Montesuma"
         texto="Transformamos perros en compañeros extraordinarios. Metodología profesional. Resultados reales. Desde Costa Rica para el mundo."
-        media={<Foto n="dog-hero" movil="dog-hero-movil" alt="Pastor alemán de perfil, firme y atento, en el campo de entrenamiento" prioridad />}
+        media={<Foto n="dog-hero" movil="dog-hero-movil" alt="Pastor alemán de perfil, firme y atento, en el campo de entrenamiento" sizes="max(100vw, 150vh)" prioridad />}
         className="hero-inicio"
       >
         <Link className="btn" to="/#servicios">Ver Servicios</Link>
